@@ -23,3 +23,8 @@ Render check: `soffice --headless --convert-to pdf deck.pptx && pdftoppm -r 28 -
 
 ## tests/ — PsychInterview regression tests
 `bash tools/tests/run_all.sh /path/to/case-psychinterview` runs the main tests against an app checkout (fictional fixture `tests/fixtures/case_full.json`, outputs in `tests/out/`, not committed). Needs python3 + Playwright/Chromium, python-docx, node. See HANDOFF.md §5.
+
+## Release helpers (PsychInterview app, added 2026-11-13)
+- `bump.py <app folder> <entry file>`: reads the live `CACHE` number in sw.js and the top What's new `id` in index.html, adds one to each, and puts the entry (text with `ID` and `VER` placeholders) at the top of `CHANGELOG`. Run after `git fetch` + rebase.
+- `release.sh "<main subject>" "<body>" "<dev-tools subject>"`: commits the app clone (amends a commit named `wip`), refuses to push if `origin/main` moved, pushes `main`, then commits and pushes this branch. Paths come from `APP` and `DT` (defaults `/home/claude/work/case-psychinterview` and `/home/claude/work/dt`); set `SESSION` to the session URL for the attribution line.
+- `tests/run_all.sh <app folder>`: the full suite; see HANDOFF.md §5 for a passing result.
