@@ -3644,8 +3644,9 @@ const DocxGen = (() => {
   const OC = { head:'1F4E5F', label:'EEF4F6', line:'B8C7CC', grey:'555555' }, OSZ = 18;
   const opRuns = (s, o={}) => opdRich(s).map(r=>({text:r.text, b:r.b||o.b, i:r.i||o.i, color:o.color, sz:r.sub?Math.round((o.sz||OSZ)*0.7):(o.sz||OSZ)}));
   function opP(s, o={}){
-    const pp = (o.keepNext?'<w:keepNext/>':'')+(o.pageBreak?'<w:pageBreakBefore/>':'')+(o.shade?`<w:shd w:val="clear" w:color="auto" w:fill="${o.shade}"/>`:'')+
-      `<w:spacing w:before="${o.before||0}" w:after="${o.after==null?0:o.after}" w:line="${o.line||268}" w:lineRule="auto"/>`+(o.ind?`<w:ind w:left="${o.ind}" w:hanging="${o.hang||0}"/>`:'')+(o.tabs?`<w:tabs><w:tab w:val="left" w:pos="${o.ind}"/></w:tabs>`:'');
+    // element order follows the Word schema: keepNext, pageBreakBefore, shd, tabs, spacing, ind
+    const pp = (o.keepNext?'<w:keepNext/>':'')+(o.pageBreak?'<w:pageBreakBefore/>':'')+(o.shade?`<w:shd w:val="clear" w:color="auto" w:fill="${o.shade}"/>`:'')+(o.tabs?`<w:tabs><w:tab w:val="left" w:pos="${o.ind}"/></w:tabs>`:'')+
+      `<w:spacing w:before="${o.before||0}" w:after="${o.after==null?0:o.after}" w:line="${o.line||268}" w:lineRule="auto"/>`+(o.ind?`<w:ind w:left="${o.ind}" w:hanging="${o.hang||0}"/>`:'');
     return `<w:p><w:pPr>${pp}</w:pPr>${(o.pre||[]).concat(opRuns(s,o)).map(run).join('')}</w:p>`;
   }
   const opH = t => opP(ox(t), {b:true, color:OC.head, sz:20, keepNext:true, before:100, after:40});
@@ -4077,6 +4078,9 @@ const DocxImport = (() => {
   /* ----- What's new. Newest entry FIRST; id goes up by one each release (it is the key for the unseen badge).
      Add an entry on every release, with the cache number from sw.js as v. Types: feature (New), update (Improved), fix (Fixed). ----- */
   const CHANGELOG=[
+    {id:28, v:'v45', date:'2026-12-07', title:'OPD Word files open everywhere', items:[
+      ['fix','OPD Word files (one visit or a case summary) now follow Word\'s file rules exactly, so Microsoft Word opens them without a repair message.']
+    ]},
     {id:27, v:'v44', date:'2026-12-07', title:'OPD notes and case summaries', items:[
       ['feature','New OPD note on the home screen, for an initial consult or a follow-up. Follow-ups start from the patient\'s last OPD note, case or progress note, so the name, diagnosis and medicines carry over.'],
       ['feature','Scan a handwritten chart page with the iPad\'s own Scan Text (offline; the page stays on the iPad) and tap Sort into note: vital signs, chief complaint, S/O/A/P, diagnosis, medicines and follow-up go to their sections. Lines it cannot place stay in the box, and every scanned medicine is marked [check] until you compare it with the chart.'],
