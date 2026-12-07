@@ -1,0 +1,27 @@
+{
+  "title": "Case Summary: OPD Follow-up Course",
+  "subtitle": "SAMPLE (fictional) · Mariveles Mental Wellness and General Hospital · Out-Patient Unit",
+  "header": [["Patient", "X.Y., 30-year-old female"],
+             ["Working diagnosis", "Major depressive disorder, single episode, moderate (F32.1)"],
+             ["Visits covered", "01 Jan 2027 · next follow-up 01 Feb 2027"]],
+  "initial_consult": {
+    "hpi": ["<b>2 weeks PTC:</b> fictional example paragraph."],
+    "checklist_title": "Features Elicited",
+    "checklist": ["(+) Depressed mood", "(+) Poor sleep", "(+) Poor appetite"],
+    "mse_table": [["Appearance", "Adult female, average build", "Concentration", "Fair"],
+                  ["Mood / affect", "Sad mood, congruent affect", "Insight", "Fair"]],
+    "mse_notes": ["Denied suicidal and homicidal ideation, intent, or plan."],
+    "diagnosis": "<b>Major depressive disorder</b> (F32.1)",
+    "plan": ["Psychoeducation", "Sertraline 50 mg 1 tab OD"],
+    "disposition": "Out-patient follow-up."
+  },
+  "visits": [{
+    "header": "01 Feb 2027 · came in alone · Sample, MD",
+    "vitals": "BP 110/70 · T 36.5 · PR 80 · RR 18 · O<sub>2</sub> sat 98% · Wt 60 kg",
+    "subjective": ["Improved mood; compliant with meds."],
+    "mse": "Calm, cooperative, euthymic mood, congruent affect. <b>Good insight.</b>",
+    "objective_extra": ["<b>12-lead ECG (date):</b> example finding."],
+    "assessment": "<b>MDD</b> (F32.1)",
+    "plan": ["Continue meds", "Follow-up 01 Mar 2027"]
+  }]
+}

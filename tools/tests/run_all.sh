@@ -15,4 +15,5 @@ echo "== family editor, relationship lines, Word reopen, genogram slide"; timeou
 echo "== home screen: sizes, search, delete one + undo, What's new";  timeout 300 python3 t_home.py "$T" "$APP" "$FX" "$OUT" 2>&1 | tail -1
 echo "== navigation: resume, back, find, blanks, patient documents";      timeout 300 python3 t_nav.py "$T" "$APP" "$FX" "$OUT" 2>&1 | tail -1
 echo "== Word file without the name, backup reminder";                   timeout 300 python3 t_more.py "$T" "$APP" "$FX" "$OUT" 2>&1 | tail -1
+echo "== OPD notes: sort chart text, Word, course summary, reopen";  timeout 300 python3 t_opd.py "$T" "$APP" "$OUT" 2>&1 | tail -1
 echo "Passing = every 'errors' line is [] and no Traceback."

@@ -1,4 +1,4 @@
-# PsychInterview — handoff (updated 2026-12-06)
+# PsychInterview — handoff (updated 2026-12-07)
 
 Detail lives in `REFERENCE.md` on this branch (architecture of every form, field type, export, genogram, lock, navigation and scales; full release history; test details). Read this file first, then the part of REFERENCE.md you need.
 
@@ -20,7 +20,7 @@ Detail lives in `REFERENCE.md` on this branch (architecture of every form, field
 - Her preference: use subagents for simpler tasks; Claude keeps design, clinical content and final review.
 
 ## 3. Architecture (short; full version in REFERENCE.md §1)
-- Records: `localStorage['psyCaseApp.v1'] = {cases:{id:{id,kind,created,updated,data,at,exported}}, last:{settings}}`. Kinds: `case`, `pn`, `dc`, `mc`, `ca`, `ho`, `sp`. Forms: `SCHEMAS[kind] = {sections,…}`; a section is `{id, num, title, fields:[…]}`; a field e.g. `{t:'radio', id:'progRating', label:'Prognosis', o:['Good','Fair','Guarded','Poor']}`.
+- Records: `localStorage['psyCaseApp.v1'] = {cases:{id:{id,kind,created,updated,data,at,exported}}, last:{settings}}`. Kinds: `case`, `pn`, `dc`, `mc`, `ca`, `ho`, `sp`, `op` (OPD note, v44). Forms: `SCHEMAS[kind] = {sections,…}`; a section is `{id, num, title, fields:[…]}`; a field e.g. `{t:'radio', id:'progRating', label:'Prognosis', o:['Good','Fair','Guarded','Poor']}`.
 - Word: `DocxGen.build(d, kind, {layout, geno})` (case layouts `protocol` and `form`); data is embedded as JSON so files reopen exactly. Import: `DocxImport.fileToData(file)`.
 - Screens: `renderHome`, `renderNews`, `renderEditor` → `renderRail` + `renderSection`. Address `#/r/<id>/<section>` / `#/news`; all section moves go through `goSec(i, fieldId)`.
 - Genogram: shared block between `BEGIN shared block` / `END shared block` in index.html. **Edit it only in the Genogram repo** (`js/genogram-engine.js`) and copy with `python3 tools/sync_engine.py ../case-psychinterview` from a genogram clone (`--check` compares).
@@ -41,7 +41,7 @@ git worktree add ../dt origin/dev-tools && (cd ../dt && git checkout -B dev-tool
 pip install python-docx --break-system-packages     # playwright + Chromium preinstalled
 bash ../dt/tools/tests/run_all.sh "$PWD"
 ```
-Passing (v43, re-checked 2026-12-06 on main `101ffc3`): **nine `errors []` lines**, no Traceback, "screens visited: 85 across 7 records". A blank line under a `==` heading means that test crashed. Genogram side (from a genogram clone with its dev-tools at `../gdt`): `python3 -I ../gdt/tools/tests/t_psych.py ../case-psychinterview` (9 of 9), `t_couples.py "$PWD" ../case-psychinterview` (14 of 14), `python3 tools/sync_engine.py ../case-psychinterview --check` ("In step"). More in REFERENCE.md §3.
+Passing (v44, 2026-12-07 on main `176e636`): **ten `errors []` lines** (t_opd.py added), no Traceback, "screens visited: 85 across 7 records". A blank line under a `==` heading means that test crashed. Genogram side (from a genogram clone with its dev-tools at `../gdt`): `python3 -I ../gdt/tools/tests/t_psych.py ../case-psychinterview` (9 of 9), `t_couples.py "$PWD" ../case-psychinterview` (14 of 14), `python3 tools/sync_engine.py ../case-psychinterview --check` ("In step"). More in REFERENCE.md §3.
 
 ## 6. Status
 | Area | State |
@@ -52,20 +52,22 @@ Passing (v43, re-checked 2026-12-06 on main `101ffc3`): **nine `errors []` lines
 | v41 Word file with initials / "Patient A", backup reminder | Live 2026-11-13 |
 | v43 PHQ-9 and GAD-7 with automatic totals (case §6 ROS, progress note Objective; Word, slides, "Last documented") | Live 2026-11-13, commit 26bcc8a |
 | v37, v38, v40, v42 | Genogram chat's releases (shared genogram, in step with Genogram 1.7.0) |
+| **v44 OPD notes** (kind `op`): initial consult / follow-up, Scan Text + "Sort into note", Claude case JSON import, case summary PDF (on-device, `OpdPDF`) / Word / text from one case JSON (`opdCaseJSON`), initials by default + privacy scan | Live 2026-12-07, main `176e636`; ported to `store` `29476f2`. Detail: REFERENCE.md §1 "OPD notes" and `tools/opd/HANDOFF-opd.md` |
 | `privacy.html` on main | Added 2026-11-26 by the App Store chat (commit 101ffc3); no app change, cache still v43 |
-| **`store` branch** (App Store version) | Built by another chat 2026-11-26, branched from v43: Capacitor 8 wrapper (`native/`, app ID `com.isaymotion.psychinterview`), monthly subscription with 2 free patients, sample patient, Face ID unlock, daily automatic backups, own slide templates and letterhead, listing text and screenshots, cloud build workflow `.github/workflows/ios.yml`. Its `index.html` differs from main (+250 lines). Read `native/README.md` on that branch before touching it. |
+| **`store` branch** (App Store version) | Built by another chat 2026-11-26, branched from v43: Capacitor 8 wrapper (`native/`, app ID `com.isaymotion.psychinterview`), monthly subscription with 2 free patients, sample patient, Face ID unlock, daily automatic backups, own slide templates and letterhead, listing text and screenshots, cloud build workflow `.github/workflows/ios.yml`. Its `index.html` differs from main (+250 lines). Read `native/README.md` on that branch before touching it. **Owner decision 2026-12-07: features go to both the website and the App Store copy**; port by patch (`git diff` of the main release, `git apply -3` on store; never merge main). On `store`, `t_home.py` and `t_family.py` fail before and after the port (first-launch sample patient); all other tests pass. |
 | Genogram app | main 1.8.1 + landing page (web app replaced by a landing page 2026-11; phone version on its `store` branch; Apple developer membership active 2026-11-24). Owned by the Genogram chat. |
-| Not yet seen by her on a real iPad | v30–v43 (back swipe, `zoom` text sizes in Safari, share sheet for several files, lock keypad), Google export with her Gmail |
+| Not yet seen by her on a real iPad | v30–v44 (back swipe, `zoom` text sizes in Safari, share sheet for several files, lock keypad, Scan Text into the chart box, PDF share, clipboard copy), Google export with her Gmail |
 | Filipino safety-plan wording | Awaiting review by a Filipino-speaking clinician |
 
 ## 7. Next steps
-- Nothing is in progress in this chat. Ask her what she wants next, and how v39–v43 feel on her iPad (especially the back swipe and the rating-scale item wording, which cannot be reworded later without a migration).
-- Next release number: **do not trust a number here.** Live is cache `v43`, What's new id 26; use `bump.py` after fetching.
-- **Website vs App Store version:** the `store` README says "never merge main into store". Any feature released on main that should also reach the App Store version must be ported to `store` by hand (or the store chat must be told). Ask her which chat owns the store version before changing either, and record the answer here.
+- Nothing is in progress. OPD next steps are in `tools/opd/HANDOFF-opd.md` §7. Ask her what she wants next, and how v39–v43 feel on her iPad (especially the back swipe and the rating-scale item wording, which cannot be reworded later without a migration).
+- Next release number: **do not trust a number here.** Live is cache `v44`, What's new id 27; use `bump.py` after fetching.
+- **Website vs App Store version:** she wants features in both (2026-12-07). Port each main release to `store` by patch, keep the subscription rule (new patients go through `patientAllowed()`/`patientCounted()`), run the suite on the store folder, push `store`. The App Store chat still owns builds/listing; note ports in `native/README.md`.
 - Ideas not yet offered: more free-to-use scales (AUDIT-C, C-SSRS screener need a licence check), a chart of scale scores across progress notes, name choice for progress-note and discharge Word files, Back closing an open sheet first, Filipino scale labels, a custom lock keypad, encrypting stored records with the passcode (large change).
 - Older follow-ups (Google Slides fonts check, slide text floor, genogram limits) are in REFERENCE.md §4.
 
 ## 8. Pitfalls learned
+- `release.sh` writes a "Claude Fable 5.2" co-author line: use the attribution the session gives you (commit by hand, or edit `TAIL`).
 - Other chats release to main often (Genogram chat, App Store chat). Fetch before planning and right before pushing; rebasing always conflicts in `CHANGELOG` (and sometimes `sw.js`): keep both entries, yours gets the next id and cache number.
 - While the Genogram chat is mid-release, `sync_engine.py --check` can say DIFFERENT for a few minutes: fetch again, never copy the block yourself.
 - Write access must be attached to the session (`add_repo`, `access: push`); `register_repo_root` wants the path it names (`/home/claude/<repo>`), or omit `directory`. `gh pr create` fails (GraphQL blocked); use `gh api` REST if a PR is ever needed. Pages build status API is blocked: tell her to wait 1–2 min and reopen.
