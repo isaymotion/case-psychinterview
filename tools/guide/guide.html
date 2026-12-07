@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>PsychInterview User Guide</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+@page :first { margin: 0; }
+:root { --navy:#1c2b44; --blue:#2f5d8f; --soft:#eef3f8; --ink:#1d2433; --muted:#5d6878; --line:#d8dee7; --warn:#fbeaea; --warnline:#c0504d; --tip:#eaf4ec; --tipline:#3c8a52; }
+* { box-sizing: border-box; }
+body { font-family: Inter, sans-serif; color: var(--ink); font-size: 10.6pt; line-height: 1.5; margin: 0; }
+h1, h2, h3 { color: var(--navy); line-height: 1.2; }
+h2 { font-size: 19pt; margin: 0 0 4pt; padding-bottom: 6pt; border-bottom: 2px solid var(--navy); break-before: page; }
+h2 .n { color: var(--blue); margin-right: 6pt; }
+h3 { font-size: 12.5pt; margin: 16pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 7pt; }
+ol, ul { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin-bottom: 3pt; }
+.lead { color: var(--muted); font-size: 11pt; margin-bottom: 10pt; }
+b, strong { font-weight: 650; }
+.btn { display: inline-block; font-weight: 600; font-size: 9.2pt; border: 1px solid #9fb0c6; border-radius: 5px; padding: 0 5px; background: #fff; color: var(--navy); white-space: nowrap; line-height: 1.45; }
+figure { margin: 8pt 0 12pt; break-inside: avoid; }
+figure img { width: 100%; max-height: 108mm; object-fit: contain; object-position: left; border: 1px solid var(--line); border-radius: 6px; display: block; }
+figure.half { width: 66%; margin-left: auto; margin-right: auto; }
+figcaption { font-size: 8.8pt; color: var(--muted); margin-top: 4pt; }
+figcaption b { color: var(--navy); }
+.pair { display: flex; gap: 10pt; break-inside: avoid; }
+.pair figure { flex: 1; margin-bottom: 6pt; }
+.box { border-left: 4px solid var(--blue); background: var(--soft); padding: 7pt 10pt; margin: 8pt 0 10pt; border-radius: 0 6px 6px 0; break-inside: avoid; }
+.box.warn { border-color: var(--warnline); background: var(--warn); }
+.box.tip { border-color: var(--tipline); background: var(--tip); }
+.box p:last-child, .box ul:last-child, .box ol:last-child { margin-bottom: 0; }
+.box .t { font-weight: 700; display: block; margin-bottom: 2pt; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 9.8pt; break-inside: avoid; }
+th, td { border: 1px solid var(--line); padding: 4pt 6pt; text-align: left; vertical-align: top; }
+th { background: var(--soft); color: var(--navy); }
+.steps { counter-reset: s; list-style: none; padding-left: 0; }
+.steps > li { counter-increment: s; position: relative; padding-left: 24pt; margin-bottom: 5pt; }
+.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 16pt; height: 16pt; border-radius: 50%; background: var(--blue); color: #fff; font-size: 8.5pt; font-weight: 700; text-align: center; line-height: 16pt; }
+/* cover */
+.cover { height: 297mm; background: var(--navy); color: #fff; padding: 34mm 22mm 20mm; display: flex; flex-direction: column; }
+.cover img.icon { width: 30mm; height: 30mm; border-radius: 7mm; }
+.cover h1 { color: #fff; font-size: 38pt; margin: 14mm 0 3mm; letter-spacing: -0.5pt; }
+.cover .sub { font-size: 16pt; color: #c9d6e8; margin: 0 0 12mm; }
+.cover .for { font-size: 11.5pt; color: #dfe7f2; max-width: 140mm; }
+.cover .shot { margin-top: auto; }
+.cover .shot img { width: 100%; border-radius: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+.cover .meta { margin-top: 9mm; font-size: 9.5pt; color: #b5c4d9; }
+/* contents */
+.toc { break-before: page; }
+.toc h2 { break-before: avoid; }
+.toc ol { list-style: none; padding: 0; columns: 1; }
+.toc li { display: flex; border-bottom: 1px dotted #b9c3d1; padding: 5pt 0; font-size: 11pt; }
+.toc li span.n { width: 24pt; color: var(--blue); font-weight: 700; }
+.toc li span.d { color: var(--muted); margin-left: auto; font-size: 9.5pt; }
+.small { font-size: 9pt; color: var(--muted); }
+.dots span { display:inline-block; width:9pt; height:9pt; border-radius:50%; border:1.5px solid var(--blue); vertical-align:-1pt; margin-right:3pt; }
+.dots .h { background: linear-gradient(90deg, var(--blue) 50%, #fff 50%); }
+.dots .f { background: var(--blue); }
+</style></head>
+<body>
+
+<section class="cover">
+  <img class="icon" src="icon.png" alt="">
+  <h1>PsychInterview</h1>
+  <p class="sub">User guide for new users</p>
+  <p class="for">A step-by-step guide for psychiatry residents of Mariveles Mental Wellness and General Hospital: how to write a case, notes and patient documents on the iPad, and how to export them as Word files, slides and PDFs.</p>
+  <div class="shot"><img src="img/02-home-records.jpg" alt=""></div>
+  <p class="meta">For app version 45 (December 7, 2026) · Prepared by Ma. Isabella P. Navarro, MD · isaymotion@gmail.com<br>All patient details in the screenshots are fictional.</p>
+</section>
+
+<section class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><span class="n">1</span>Before you start: what the app is and where your data lives</li>
+    <li><span class="n">2</span>Installing the app on your iPad</li>
+    <li><span class="n">3</span>The home screen</li>
+    <li><span class="n">4</span>Writing a case: the interview and MSE</li>
+    <li><span class="n">5</span>Helpers inside a record</li>
+    <li><span class="n">6</span>Exporting the case as a Word file</li>
+    <li><span class="n">7</span>Case presentation slides</li>
+    <li><span class="n">8</span>Progress notes, discharge summaries and patient documents</li>
+    <li><span class="n">9</span>OPD notes and case summaries</li>
+    <li><span class="n">10</span>Keeping records safe: backup, passcode, clean-up</li>
+    <li><span class="n">11</span>Text size, theme and What's new</li>
+    <li><span class="n">12</span>Quick answers</li>
+  </ol>
+  <div class="box tip"><span class="t">How to use this guide</span>
+  <p>Read sections 1 to 6 before your first interview. Use the rest when you need it. Button names appear like this: <span class="btn">Export Word file</span>.</p></div>
+</section>
+
+<!-- 1 -->
+<section>
+<h2><span class="n">1</span>Before you start</h2>
+<p class="lead">PsychInterview is an iPad app for entering psychiatric interview data and turning it into hospital documents.</p>
+<h3>What it does</h3>
+<ul>
+  <li><b>Case:</b> the full initial interview and mental status examination (MSE), following the hospital's case presentation protocol. It has 29 numbered sections plus the MSE, and a genogram the app draws for you.</li>
+  <li><b>Exports:</b> the case presentation protocol as a Word file, a labelled case form, and case presentation slides (PowerPoint, PDF, Keynote or Google Slides).</li>
+  <li><b>Other documents:</b> progress notes, discharge summaries, OPD notes, handover sheets, medical certificates, clinical abstracts and safety plans. Each one can take data from the patient's earlier records so you do not retype it.</li>
+</ul>
+<h3>Where your data lives</h3>
+<p>Records are saved <b>only in the app on your iPad</b>. Nothing is uploaded anywhere, and the app works without internet once it has been opened once. Each change is saved as you type (the top bar says <b>Saved on this iPad</b>).</p>
+<div class="box warn"><span class="t">Your responsibility for patient data</span>
+<ul>
+  <li>Export the Word file to your hospital's approved storage, then delete the record from the iPad (section 10).</li>
+  <li>Keep the iPad's own passcode on. The app's passcode lock is extra protection, not encryption.</li>
+  <li>Deleting the app, or clearing Safari's website data, erases the records. Save a backup file regularly.</li>
+  <li>Use initials or “Patient A” for anything shown outside the care team, such as case conferences and teaching.</li>
+</ul></div>
+</section>
+
+<!-- 2 -->
+<section>
+<h2><span class="n">2</span>Installing the app on your iPad</h2>
+<p class="lead">PsychInterview is a web app. You add it to your Home Screen once from Safari, and after that it opens like any other app.</p>
+<ol class="steps">
+  <li>Open <b>Safari</b> on the iPad and go to <b>isaymotion.github.io/case-psychinterview</b></li>
+  <li>Tap the <b>Share</b> button (the square with an arrow pointing up) in Safari's toolbar.</li>
+  <li>Scroll down and tap <b>Add to Home Screen</b>, then tap <b>Add</b>.</li>
+  <li>Open PsychInterview from its new icon on the Home Screen. Always open it from this icon, because records saved in the icon version are separate from records in a Safari tab.</li>
+  <li>Open the app once while you have internet. After that it works offline, for example on the ward.</li>
+</ol>
+<div class="box"><span class="t">Updates</span>
+<p>The app updates itself the next time you open it with internet. A number on <span class="btn">What's new</span> in the top bar shows updates you have not read yet (section 11).</p></div>
+<p>The first time you open the app, the home screen looks like this:</p>
+<figure><img src="img/01-home-empty.jpg" alt=""><figcaption><b>Figure 1.</b> The home screen before any record is saved. New documents are on the left; saved records will appear on the right.</figcaption></figure>
+</section>
+
+<!-- 3 -->
+<section>
+<h2><span class="n">3</span>The home screen</h2>
+<p class="lead">Everything starts here: new documents on the left, your saved records on the right.</p>
+<figure><img src="img/02-home-records.jpg" alt=""><figcaption><b>Figure 2.</b> Home screen with one patient's records, grouped on a patient card.</figcaption></figure>
+<h3>Start something new (left side)</h3>
+<table>
+<tr><th style="width:30%">Tile</th><th>Use it for</th></tr>
+<tr><td><b>New case</b></td><td>The initial interview and MSE of an admitted patient.</td></tr>
+<tr><td><b>Progress note</b></td><td>A follow-up visit (SOAP format, with MSE and risk assessment).</td></tr>
+<tr><td><b>Discharge summary</b></td><td>End of admission. Built from the case and the progress notes.</td></tr>
+<tr><td><b>OPD note</b></td><td>An outpatient initial consult or follow-up; can read a scanned chart page.</td></tr>
+<tr><td><b>Handover sheet</b></td><td>The on-call list of active inpatients on one printed page.</td></tr>
+<tr><td><b>Medical certificate</b></td><td>Diagnosis, dates of care and signatures.</td></tr>
+<tr><td><b>Clinical abstract</b></td><td>For claims, referrals and transfers.</td></tr>
+<tr><td><b>Safety plan</b></td><td>Six steps the patient takes home, printed in English or Filipino.</td></tr>
+</table>
+<h3>Saved records (right side)</h3>
+<ul>
+  <li><b>By patient / All documents:</b> by patient shows one card per patient listing all of their documents. All documents shows a flat list.</li>
+  <li><b>Search:</b> type a patient name, MRN or document type. The chips under it (Cases, Progress notes, …) show one type only.</li>
+  <li><b>Sort by:</b> last edited, patient name or date created.</li>
+  <li><b>Progress bar:</b> how many sections of each record have something in them (for example 36 of 37 sections).</li>
+  <li><b>Patient card buttons:</b> <span class="btn">+ Progress note</span> starts a note pre-filled from the newest case or note. <span class="btn">Export all</span> makes the Word files of all that patient's documents at once.</li>
+  <li><b>Exported marks:</b> each record shows when its Word file was last exported, or “Edited since export”.</li>
+  <li><b>Continue card:</b> at the top, it reopens the record you were last working on, at the same section.</li>
+  <li><b>Delete one record:</b> tap the bin beside it. <span class="btn">Undo</span> stays on screen for 15 seconds.</li>
+</ul>
+<figure><img src="img/02b-home-bottom.jpg" alt=""><figcaption><b>Figure 3.</b> Lower part of the home screen: Backup, Passcode lock, Delete all records, and the version line. These are covered in section 10.</figcaption></figure>
+<div class="box"><span class="t">Holding the iPad upright</span><p>In portrait the new-document tiles become a compact block above your records, so both fit without much scrolling.</p></div>
+</section>
+
+<!-- 4 -->
+<section>
+<h2><span class="n">4</span>Writing a case</h2>
+<p class="lead">Tap <span class="btn">New case</span> on the home screen. The case opens at section A.</p>
+<figure><img src="img/03-case-A.jpg" alt=""><figcaption><b>Figure 4.</b> Inside a case. Left: the section list. Right: the fields of the current section. Top bar: record actions.</figcaption></figure>
+<h3>Find your way around</h3>
+<ul>
+  <li><b>Section list (left):</b> tap any section to go there. Sections follow the hospital protocol: A and B (encounter and presentation details), 1 to 17 (history and examination), 18A to 18G (MSE), 19 to 29 (impression to discussion).</li>
+  <li class="dots"><b>Dots beside each section:</b> <span></span> empty, <span class="h"></span> partly filled, <span class="f"></span> every field filled. Risk sections, such as Safety &amp; lethality history, have a red dot so they are easy to find.</li>
+  <li><b>Next and back buttons</b> at the bottom of every section move to the next or previous section.</li>
+  <li><span class="btn">‹ Records</span> (or the iPad's back swipe) returns to the home screen. The record reopens at the section you left.</li>
+  <li>The top bar shows the patient's name and the document type. <b>Saved on this iPad</b> means your typing is stored.</li>
+</ul>
+<h3>Start with section A</h3>
+<ol class="steps">
+  <li>Type the <b>Patient name</b> as Surname, First name Middle initial (for example: Santos, Maria Clara R.).</li>
+  <li>Type the <b>MRN / hospital no.</b> as written on the chart. The app uses it to group the patient's records. If another case on this iPad has the same MRN, the app offers to open that case instead, so you do not make a duplicate.</li>
+  <li>Fill in date and time, age and sex, location, interviewer and attending. Then go through the sections in any order.</li>
+</ol>
+<div class="box tip"><span class="t">Hints under each field</span><p>The grey text under a field label says what to write and gives an example. Every field is optional: leave out what does not apply to this patient.</p></div>
+</section>
+
+<section>
+<h3 style="margin-top:0">Kinds of fields</h3>
+<p><b>Text boxes</b> for narratives (history of present illness, formulation). <b>Chips</b> you tap to select, such as endorsed symptoms; a selected chip turns blue, and tapping it again clears it. <b>Lists</b> for one choice from many.</p>
+<figure><img src="img/05-ros.jpg" alt=""><figcaption><b>Figure 5.</b> Section 6, Psychiatric review of systems: tap the symptoms the patient endorses, then write details in the box.</figcaption></figure>
+<h3>Mental status examination (18A to 18G)</h3>
+<p>Each MSE part has chips for what you observed and a narrative box for detail. Section <b>18G</b> holds the one-paragraph MSE, ready to paste into an electronic record.</p>
+<figure><img src="img/06-mse-appearance.jpg" alt=""><figcaption><b>Figure 6.</b> 18A Appearance &amp; behavior. Describe what you saw; interpretation belongs in the formulation.</figcaption></figure>
+</section>
+
+<section>
+<h3 style="margin-top:0">Rating scales: PHQ-9 and GAD-7 (optional)</h3>
+<p>At the bottom of section 6 (and in a progress note's Objective section). Tap the score for each item exactly as the patient answered the questionnaire: 0 not at all, 1 several days, 2 more than half the days, 3 nearly every day. The app adds the total and names the range (for example 14 of 27, moderate). Tap a score again to clear it.</p>
+<figure><img src="img/05b-phq9.jpg" alt=""><figcaption><b>Figure 7.</b> PHQ-9 item scores. The total prints in the Word file and on the slides; a later progress note shows the last documented score.</figcaption></figure>
+<div class="box warn"><span class="t">PHQ-9 item 9</span><p>When item 9 is above 0 the app reminds you to ask directly about thoughts of death, self-harm and suicide and to record your risk assessment. A screening score supports the clinical assessment; it does not replace it.</p></div>
+</section>
+
+<section>
+<h3 style="margin-top:0">Family profile and genogram (section 13)</h3>
+<ol class="steps">
+  <li>Choose the parents' relationship and the patient's relationship with a spouse or partner.</li>
+  <li>Add each family member once: relationship, name shown (initials are enough), age or year of birth, occupation, and chips for psychiatric disorder, substance use or medical illness.</li>
+  <li>Mark who lives with the patient, and add relationship lines (for example hostile, neglect or caregiver) where they matter.</li>
+  <li>Scroll down: the genogram is drawn automatically, with a key that explains every symbol it uses. Siblings and children are placed oldest to youngest.</li>
+</ol>
+<figure><img src="img/07-genogram.jpg" alt=""><figcaption><b>Figure 8.</b> The family list. “Name shown” is what appears on the genogram.</figcaption></figure>
+<figure><img src="img/07b-genogram-picture.jpg" alt=""><figcaption><b>Figure 9.</b> The genogram the app draws from the list, with its key. It goes into the Word file and the slides, and can be saved as a picture.</figcaption></figure>
+</section>
+
+<section>
+<h3 style="margin-top:0">Biopsychosocial formulation (section 25)</h3>
+<p>The formulation grid has rows for predisposing, precipitating, perpetuating and protective factors, and columns for biological, psychological, socio-cultural and spiritual. Tap <span class="btn">Suggest from this case</span> to see suggestions drawn from earlier sections. Nothing is added until you tap a suggestion.</p>
+<figure><img src="img/08-formulation.jpg" alt=""><figcaption><b>Figure 10.</b> The formulation grid. The differentials from section 23 are shown below it for reference.</figcaption></figure>
+</section>
+
+<!-- 5 -->
+<section>
+<h2><span class="n">5</span>Helpers inside a record</h2>
+<p class="lead">Four tools help you move around a long case and check it before exporting.</p>
+<div class="pair">
+<figure><img src="img/09-find.jpg" alt=""><figcaption><b>Figure 11. Find in this record.</b> Type a word or a field name; every match is listed with its section. Tap one to go there.</figcaption></figure>
+<figure><img src="img/10-blanks.jpg" alt=""><figcaption><b>Figure 12. What's still blank.</b> Sections with nothing in them, and the empty fields of partly filled ones. A section that does not apply can stay blank.</figcaption></figure>
+</div>
+<div class="pair">
+<figure><img src="img/04-patient-docs.jpg" alt=""><figcaption><b>Figure 13. This patient's documents.</b> Tap the patient's name in the top bar to jump to another document of the same patient, or to add a progress note.</figcaption></figure>
+<figure><img src="img/13-reminders.jpg" alt=""><figcaption><b>Figure 14. Reminders.</b> A short checklist of interview and MSE good practice, for a glance during the interview.</figcaption></figure>
+</div>
+</section>
+
+<!-- 6 -->
+<section>
+<h2><span class="n">6</span>Exporting the case as a Word file</h2>
+<p class="lead">Tap <span class="btn">Export Word file</span> in the top bar of the case.</p>
+<figure><img src="img/11-export-word.jpg" alt=""><figcaption><b>Figure 15.</b> The export sheet: first choose how to show the patient, then the layout.</figcaption></figure>
+<h3>1. Show the patient as</h3>
+<table>
+<tr><th style="width:24%">Choice</th><th>What it does</th><th style="width:28%">Use it for</th></tr>
+<tr><td><b>Full name</b> (default)</td><td>The full name and MRN appear in the file.</td><td>The patient's chart.</td></tr>
+<tr><td><b>Initials</b></td><td>Name and MRN are replaced everywhere, including the genogram and the file name.</td><td>Case conferences.</td></tr>
+<tr><td><b>“Patient A”</b></td><td>Same as initials, with an alias instead.</td><td>Teaching copies.</td></tr>
+</table>
+<div class="box warn"><span class="t">Read before sharing</span><p>Initials and “Patient A” replace only the patient's name and MRN. Names of relatives, places, schools or employers that you typed into the text stay as typed. A file made without the name does not count as the chart copy, so the record is not marked as exported.</p></div>
+<h3>2. Choose the layout</h3>
+<ul>
+  <li><b>Case presentation protocol:</b> the hospital's format with the letterhead, for printing and case conferences.</li>
+  <li><b>Case form (app format):</b> every field in labelled tables. Best for checking entries, or for editing in Word before opening the file in the app again.</li>
+</ul>
+<h3>3. Share or save the file</h3>
+<p>When the file is ready, tap <span class="btn">Share</span> to save it to Files, send it with AirDrop, or open it in Word. <span class="btn">Save to Google Docs</span> puts it in your Google Drive (sign in when asked).</p>
+<figure class="half"><img src="img/11b-word-ready.jpg" alt=""><figcaption><b>Figure 16.</b> The file is ready to share.</figcaption></figure>
+</section>
+
+<section>
+<div class="pair">
+<figure><img src="img/doc-1.jpg" alt=""><figcaption><b>Figure 17.</b> First page of the case presentation protocol, with the hospital letterhead.</figcaption></figure>
+<figure><img src="img/doc-3.jpg" alt=""><figcaption><b>Figure 18.</b> The genogram as it prints in the protocol.</figcaption></figure>
+</div>
+<h3>Continue a case later from its Word file</h3>
+<p>Every Word file the app makes carries the case data inside it. On any iPad with the app, tap <span class="btn">Open Word file</span> on the home screen and choose the file: the case reopens exactly as it was, ready to edit. This is also how you continue a case after deleting it from the iPad.</p>
+<div class="box tip"><span class="t">Good habit</span><p>Export the full-name protocol for the chart as soon as the case is complete, save it to your hospital's approved storage, then delete the record from the iPad.</p></div>
+</section>
+
+<!-- 7 -->
+<section>
+<h2><span class="n">7</span>Case presentation slides</h2>
+<p class="lead">Tap <span class="btn">Slides</span> in the top bar of a case. The app builds a slide deck from the case, in the order of the protocol.</p>
+<div class="pair">
+<figure><img src="img/12-slides.jpg" alt=""><figcaption><b>Figure 19.</b> Format, slide design, text size, title and presenter.</figcaption></figure>
+<figure><img src="img/12c-slides-ready.jpg" alt=""><figcaption><b>Figure 20.</b> Sections to include, extras, and the finished file.</figcaption></figure>
+</div>
+<ol class="steps">
+  <li><b>Save as:</b> PowerPoint, PDF, Keynote or Google Slides.</li>
+  <li><b>Slide design:</b> Colorful, Purple, Spheres, Unicorn or Pedia.</li>
+  <li><b>Text size:</b> Normal, or Large for a big room. Text grows to fill each slide.</li>
+  <li><b>Title and presenter:</b> filled in from the case; edit if needed.</li>
+  <li><b>Show the patient as:</b> starts on <b>Initials</b>. Full name is there for presentations within the care team only.</li>
+  <li><b>Sections:</b> tap a section to leave it out. <b>Also include:</b> outline and part dividers, and the full text you typed in the speaker notes.</li>
+  <li>Tap <span class="btn">Create PowerPoint</span> (or PDF, Keynote), then <span class="btn">Share</span>.</li>
+</ol>
+<div class="pair">
+<figure><img src="img/slide-01.jpg" alt=""><figcaption><b>Figure 21.</b> Title slide (Colorful design, initials).</figcaption></figure>
+<figure><img src="img/slide-05.jpg" alt=""><figcaption><b>Figure 22.</b> Identifying data slide.</figcaption></figure>
+</div>
+<p class="small">Slides show your entries in short blocks; long sections continue on extra slides. Check the slides before presenting: names of relatives or places typed into the text are not replaced.</p>
+</section>
+
+<!-- 8 -->
+<section>
+<h2><span class="n">8</span>Progress notes, discharge summaries and patient documents</h2>
+<p class="lead">These documents start from the patient's earlier records, so identifiers, diagnosis, medicines and plan carry over.</p>
+<h3>Progress note</h3>
+<ol class="steps">
+  <li>Tap <span class="btn">Progress note</span> on the home screen, or <span class="btn">+ Progress note</span> on the patient card (fastest).</li>
+  <li>Choose the case or the most recent progress note to start from. You can also start from a Word file, or start blank.</li>
+  <li>Fill in A (note information), 1 Subjective / interval history, 2 Objective (with PHQ-9 and GAD-7), 3 MSE, 4 Risk assessment, 5 Assessment &amp; diagnosis, 6 Plan.</li>
+  <li>Tap <span class="btn">Export Word file</span>.</li>
+</ol>
+<div class="pair">
+<figure><img src="img/14-new-pn.jpg" alt=""><figcaption><b>Figure 23.</b> Choosing what the progress note starts from.</figcaption></figure>
+<figure><img src="img/15-pn.jpg" alt=""><figcaption><b>Figure 24.</b> A progress note, with its own section list.</figcaption></figure>
+</div>
+<h3>Discharge summary</h3>
+<p>Tap <span class="btn">Discharge summary</span> and choose the patient's admission case. The patient's progress notes on this iPad are added automatically. Working from Word files instead? Choose the case and the progress notes together with <span class="btn">Choose Word files</span>.</p>
+</section>
+
+<section>
+<h3 style="margin-top:0">Medical certificate and clinical abstract</h3>
+<p>Choose the record to build from. A <b>discharge summary</b> gives the best start: inpatient dates, final diagnosis and signing physicians. For a clinical abstract, the case, the latest progress note and the discharge summary of the same patient are all used. The hospital, department and address you enter are remembered for the next certificate. Each has a <b>Preview</b> section showing the finished wording.</p>
+<figure><img src="img/17b-medcert.jpg" alt=""><figcaption><b>Figure 25.</b> Medical certificate: institution, patient, treatment setting and dates, diagnosis, request, signing physicians, preview.</figcaption></figure>
+<h3>Safety plan</h3>
+<p>Choose any record for the patient: their name, your name and the hospital's numbers are filled in, and relevant notes from the chart are shown for reference. Work through the six steps <b>with the patient</b>: warning signs, things I can do on my own, people and places that take my mind off things, people I can ask for help, professionals and crisis lines, and making my surroundings safer, plus what matters most to me. Choose the <b>printout language</b>: English or Filipino.</p>
+<figure><img src="img/16-safety.jpg" alt=""><figcaption><b>Figure 26.</b> Safety plan. The app stays in English; only the printout changes language.</figcaption></figure>
+</section>
+
+<section>
+<h3 style="margin-top:0">Handover sheet (on call)</h3>
+<ol class="steps">
+  <li>Tap <span class="btn">Handover sheet</span>. Enter the date, unit, who is handing over and receiving, and the attending on call.</li>
+  <li>In <b>1 Patients</b>, tap <span class="btn">Add patients</span> to add the active inpatients saved on this iPad. Keep each entry to a line or two so the sheet fits on one printed page.</li>
+  <li>Check <b>2 Print preview</b>, then export the Word file to print.</li>
+  <li>The next morning, <b>3 Next morning: progress notes</b> helps you start progress notes for the patients on the sheet.</li>
+</ol>
+<figure><img src="img/17-handover.jpg" alt=""><figcaption><b>Figure 27.</b> Handover sheet, section A.</figcaption></figure>
+</section>
+
+<!-- 9 -->
+<section>
+<h2><span class="n">9</span>OPD notes and case summaries</h2>
+<p class="lead">For outpatient initial consults and follow-ups. You can type the note, or scan a handwritten chart page and let the app sort it into sections.</p>
+<h3>Start an OPD note</h3>
+<p>Tap <span class="btn">OPD note</span>. For a <b>follow-up</b>, choose the patient's last OPD note, case or progress note: the name, diagnosis and medicines carry over. For a new patient, tap <span class="btn">New patient (initial consult)</span>. <span class="btn">Import from Claude</span> and <span class="btn">Choose Word file</span> bring in notes made elsewhere.</p>
+<div class="pair">
+<figure><img src="img/18-new-op.jpg" alt=""><figcaption><b>Figure 28.</b> Starting an OPD note.</figcaption></figure>
+<figure><img src="img/19-op-first.jpg" alt=""><figcaption><b>Figure 29.</b> Patient &amp; visit. For a file that will be shared, write the companion's relationship (mother), not the name.</figcaption></figure>
+</div>
+<h3>Scan a handwritten chart page</h3>
+<ol class="steps">
+  <li>Go to <b>B Scan or paste chart text</b>. Tap inside the Chart text box, then tap it again.</li>
+  <li>Choose <b>Scan Text</b> (on some iPads it is the camera button on the bar above the keyboard). Hold the iPad over the page until the text is highlighted, then tap <b>Insert</b>. This works offline and the page never leaves the iPad.</li>
+  <li>Scan the next page the same way, then tap <span class="btn">Sort into note</span>.</li>
+  <li>The app places vital signs, chief complaint, history, MSE, diagnosis, medicines and follow-up in their sections and lists what went where. Lines it cannot place stay in the box. <span class="btn">Undo</span> puts everything back.</li>
+</ol>
+<div class="pair">
+<figure><img src="img/20-op-scan.jpg" alt=""><figcaption><b>Figure 30.</b> Scanned chart text in the box. <span class="btn">How to scan</span> repeats the steps.</figcaption></figure>
+<figure><img src="img/21-op-sorted.jpg" alt=""><figcaption><b>Figure 31.</b> What was sorted into each section.</figcaption></figure>
+</div>
+<div class="box warn"><span class="t">Always check scanned text</span><p>Handwriting is often misread. Compare every section with the chart, especially medicine names, doses and suicidal or homicidal ideation. Each scanned medicine is marked <b>[check]</b> until you compare it with the chart and remove the mark.</p></div>
+</section>
+
+<section>
+<h3 style="margin-top:0">Very messy pages: ask Claude</h3>
+<p>Send the chart photos in a Claude chat and ask for the <i>case JSON</i>. Copy the reply, paste it into the Chart text box and tap <span class="btn">Sort into note</span> (or use <span class="btn">Import from Claude</span> when starting an OPD note). Every visit becomes its own OPD note. Photos sent to Claude leave the iPad, so follow your hospital's rules for patient data.</p>
+<h3>Export one visit or the whole OPD course</h3>
+<p>Tap <span class="btn">Export</span> in the OPD note. Choose one visit or the <b>case summary</b> of all visits, how to show the patient, and the format.</p>
+<div class="pair">
+<figure><img src="img/22-op-mse.jpg" alt=""><figcaption><b>Figure 32.</b> The OPD mental status examination, filled from the scan.</figcaption></figure>
+<figure><img src="img/23-op-export.jpg" alt=""><figcaption><b>Figure 33.</b> The OPD export sheet.</figcaption></figure>
+</div>
+<ul>
+  <li><b>PDF:</b> the compact case summary layout, ready to print or send.</li>
+  <li><b>Word file:</b> the same layout, to edit first. It opens in this app again.</li>
+  <li><b>Copy as text:</b> plain text for the chart or a message.</li>
+</ul>
+<div class="box"><span class="t">Initials first, every time</span><p>OPD exports start on <b>Initials</b>. For the patient's chart, tap <b>Full name</b> before choosing the format; the app reminds you it is for the chart only. Before a file leaves the iPad, a privacy check lists phone numbers, ID and record numbers, addresses, birth dates, workplaces and names of relatives, so you can change them first.</p></div>
+</section>
+
+<!-- 10 -->
+<section>
+<h2><span class="n">10</span>Keeping records safe</h2>
+<h3>Backup and restore</h3>
+<p>A backup file holds <b>every record</b> on the iPad, with every patient detail in it. Use it as a safety copy or to move records to another iPad.</p>
+<ol class="steps">
+  <li>On the home screen, scroll to <b>Backup</b> and tap <span class="btn">Save a backup file</span>.</li>
+  <li>Type a password twice (recommended). Without it, the file cannot be opened; a forgotten password cannot be recovered.</li>
+  <li>Tap <span class="btn">Create backup</span> and save the file to your hospital's approved storage.</li>
+</ol>
+<p>To bring records back, tap <span class="btn">Restore from a backup file</span>. Restoring only adds records or replaces older copies, and can be undone. The home screen reminds you when records have changed and the last backup is 14 or more days old.</p>
+<div class="pair">
+<figure><img src="img/24-backup.jpg" alt=""><figcaption><b>Figure 34.</b> Save a backup file.</figcaption></figure>
+<figure><img src="img/25-lock.jpg" alt=""><figcaption><b>Figure 35.</b> Turn on the passcode lock.</figcaption></figure>
+</div>
+<h3>Passcode lock (optional)</h3>
+<p>Tap <span class="btn">Turn on passcode lock</span> and choose 4 to 8 digits. The app then asks for it when it opens and after 1, 5 or 15 minutes without use. It keeps a casual look out on a shared iPad; it does not encrypt the records.</p>
+<div class="box warn"><span class="t">Forgotten passcode</span><p>The only way back in is to erase the records on the iPad. Save a backup file before you turn the lock on.</p></div>
+<h3>Clean-up</h3>
+<p>Records exported 7 or more days ago and not edited since are flagged <b>ready to delete</b>, with a chip that shows only those. Delete them with the bin; the Word file you exported is the record that stays. <span class="btn">Delete all records</span> at the bottom of the home screen clears the iPad, with Undo for 15 seconds.</p>
+</section>
+
+<!-- 11 -->
+<section>
+<h2><span class="n">11</span>Text size, theme and What's new</h2>
+<p>Tap <span class="btn">Aa</span> in the top bar for <b>text size</b> (Small, Normal, Large, Larger) and <b>theme</b> (Match this device, Light, Dark). The settings apply to every screen and are remembered on this iPad. Exported files are not affected. On the home screen, the round button beside Aa switches the theme directly.</p>
+<figure class="half"><img src="img/26-aa.jpg" alt=""><figcaption><b>Figure 36.</b> Text size and theme.</figcaption></figure>
+<p><span class="btn">What's new</span> lists every update, newest first. Entries added since you last opened the page are marked <b>NEW</b>.</p>
+<figure class="half"><img src="img/27-news.jpg" alt=""><figcaption><b>Figure 37.</b> What's new.</figcaption></figure>
+</section>
+
+<!-- 12 -->
+<section>
+<h2><span class="n">12</span>Quick answers</h2>
+<table>
+<tr><th style="width:38%">Question</th><th>Answer</th></tr>
+<tr><td>Do I need internet?</td><td>Only the first time, and for updates or Google export. Everything else works offline.</td></tr>
+<tr><td>Did my typing save?</td><td>Yes, as you type. The top bar says <b>Saved on this iPad</b>.</td></tr>
+<tr><td>How do I keep the full name for the chart?</td><td>Case Word file: <b>Full name</b> is the default. OPD export and slides: tap <b>Full name</b> under “Show the patient as”. Progress notes and other documents always use the full name.</td></tr>
+<tr><td>I deleted a record by mistake.</td><td>Tap <span class="btn">Undo</span> within 15 seconds. Later, open its Word file with <span class="btn">Open Word file</span>, or restore a backup.</td></tr>
+<tr><td>How do I continue a case on another iPad?</td><td>Send yourself the Word file and use <span class="btn">Open Word file</span>, or move everything with a backup file.</td></tr>
+<tr><td>Can I edit the Word file in Word and bring it back?</td><td>Yes. The case form layout is best for this. Open it again with <span class="btn">Open Word file</span>.</td></tr>
+<tr><td>My records disappeared.</td><td>Make sure you opened the app from the Home Screen icon, not a Safari tab. Records are also lost if Safari's website data is cleared; restore your latest backup.</td></tr>
+<tr><td>Microsoft Word shows a repair message.</td><td>Update the app (open it with internet) and export again.</td></tr>
+<tr><td>Something looks wrong, or I have an idea.</td><td>Email isaymotion@gmail.com with what you tapped and a screenshot. Do not include patient details.</td></tr>
+</table>
+<div class="box"><span class="t">Summary of good practice</span>
+<ul>
+  <li>Open the app from the Home Screen icon; keep the iPad passcode on.</li>
+  <li>Check scanned text and every [check] medicine against the chart.</li>
+  <li>Full name for the chart; initials or “Patient A” for anything shared.</li>
+  <li>Export, file in approved storage, then delete from the iPad. Back up regularly.</li>
+</ul></div>
+<p class="small" style="margin-top:14pt">PsychInterview web app developed in 2026 by Isabella Navarro, MD. This guide describes version 45 (December 7, 2026). Screens may change slightly in later versions; see What's new.</p>
+</section>
+</body></html>
