@@ -1,4 +1,4 @@
-# PsychInterview — handoff (updated 2026-12-07)
+# PsychInterview — handoff (updated 2026-12-07, user guide)
 
 Detail lives in `REFERENCE.md` on this branch (architecture of every form, field type, export, genogram, lock, navigation and scales; full release history; test details). Read this file first, then the part of REFERENCE.md you need.
 
@@ -59,12 +59,14 @@ OPD extras (not in run_all): `node ../dt/tools/tests/t_opd_json.js "$PWD/index.h
 | Genogram app | main 1.8.1 + landing page (web app replaced by a landing page 2026-11; phone version on its `store` branch; Apple developer membership active 2026-11-24). Owned by the Genogram chat. |
 | Not yet seen by her on a real iPad | v30–v44 (back swipe, `zoom` text sizes in Safari, share sheet for several files, lock keypad, Scan Text into the chart box, PDF share, clipboard copy), Google export with her Gmail |
 | Filipino safety-plan wording | Awaiting review by a Filipino-speaking clinician |
+| **User guide PDF** (new users, 27 pages, 37 screenshots, sample protocol and slides) | Made 2026-12-07 for v45 and sent to her in chat. Sources and rebuild steps: `tools/guide/` on this branch (fictional fixture only). Rebuild after big UI changes. |
 
 ## 7. Next steps
 - Nothing is in progress. Offered to her on 2026-12-07, not yet answered: (1) an "OPD summary" button on the home screen's patient card (beside "Export all", for patients with OPD notes) that opens the same export sheet with scope = case summary; (2) choosing which visits go into a case summary (tick boxes or a date range). The compilation itself already exists: Export in any OPD note > "Case summary (N visits)" > PDF / Word / text (`opdExportSheet`, `opdMake`). Any OPD change goes to main and then to `store` by patch.
 - OPD next steps are also in `tools/opd/HANDOFF-opd.md` §7 (her real-iPad checks, one real case via Import from Claude). Ask her what she wants next, and how v39–v43 feel on her iPad (especially the back swipe and the rating-scale item wording, which cannot be reworded later without a migration).
 - Next release number: **do not trust a number here.** Live is cache `v45`, What's new id 28; use `bump.py` after fetching.
 - **Website vs App Store version:** she wants features in both (2026-12-07). Port each main release to `store` by patch, keep the subscription rule (new patients go through `patientAllowed()`/`patientCounted()`), run the suite on the store folder, push `store`. The App Store chat still owns builds/listing; note ports in `native/README.md`.
+- 2026-12-07 she asked whether the full name can stay in exports for the chart: yes (case Word file defaults to Full name; OPD export and slides have a Full name choice; other documents always use it). Offered, not yet answered: OPD export sheet remembering the last name choice like the slides do, or a "chart copy" shortcut. No code changed.
 - Ideas not yet offered: more free-to-use scales (AUDIT-C, C-SSRS screener need a licence check), a chart of scale scores across progress notes, name choice for progress-note and discharge Word files, Back closing an open sheet first, Filipino scale labels, a custom lock keypad, encrypting stored records with the passcode (large change).
 - Older follow-ups (Google Slides fonts check, slide text floor, genogram limits) are in REFERENCE.md §4.
 
