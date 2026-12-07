@@ -80,6 +80,15 @@ textarea.big{min-height:180px}
 .cases .who .kind.ca{color:#4E5A96}
 .cases .who .kind.ho{color:#9E3A38}
 .cases .who .kind.sp{color:#2F7A6B}
+.cases .who .kind.op{color:#3D7A35}
+.scantools{margin-top:-6px}
+.scandone{margin:6px 0 20px;border:1px dashed var(--line);border-radius:10px;padding:10px 14px;background:var(--wash)}
+.scandone summary{cursor:pointer;font-weight:600;color:var(--ink-2);min-height:32px}
+.copytext{width:100%;min-height:260px;font-size:14px}
+.scandone pre{white-space:pre-wrap;font:inherit;font-size:14.5px;color:var(--ink-2);margin:8px 0}
+ul.sorted{list-style:none;padding:0;margin:0 0 14px}
+ul.sorted li{padding:8px 0;border-bottom:1px solid var(--line)}
+ul.sorted li span{display:block;color:var(--ink-2);font-size:14.5px}
 .refs{background:var(--wash);border:1px dashed var(--line);border-radius:10px;padding:12px 16px;margin:0 0 22px;font-size:15px;color:var(--ink-2)}
 .refs p{margin:4px 0}
 .refs .refs-h{font-size:13px;font-weight:600;color:var(--ink-3);margin-top:0}
@@ -358,8 +367,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .btn.ghost:active{background:rgba(255,255,255,.12)}
 .btn.ghost .ic{width:20px;height:20px}
 .badge{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--gold);color:#1B2A3A;font:700 12px/20px var(--sans);text-align:center}
-.k-case{--k:var(--blue)} .k-pn{--k:#2F7A6B} .k-dc{--k:#7A4E7E} .k-mc{--k:#8A5A12} .k-ca{--k:#4E5A96} .k-ho{--k:#9E3A38} .k-sp{--k:#1F7A8C}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .k-pn{--k:#7FCBB9} :root:not([data-theme="light"]) .k-dc{--k:#D2A6D6} :root:not([data-theme="light"]) .k-mc{--k:#E0B66C} :root:not([data-theme="light"]) .k-ca{--k:#A9B4EA} :root:not([data-theme="light"]) .k-ho{--k:#E39A97} :root:not([data-theme="light"]) .k-sp{--k:#7CC7D6} }
+.k-case{--k:var(--blue)} .k-pn{--k:#2F7A6B} .k-dc{--k:#7A4E7E} .k-mc{--k:#8A5A12} .k-ca{--k:#4E5A96} .k-ho{--k:#9E3A38} .k-sp{--k:#1F7A8C} .k-op{--k:#3D7A35}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .k-pn{--k:#7FCBB9} :root:not([data-theme="light"]) .k-dc{--k:#D2A6D6} :root:not([data-theme="light"]) .k-mc{--k:#E0B66C} :root:not([data-theme="light"]) .k-ca{--k:#A9B4EA} :root:not([data-theme="light"]) .k-ho{--k:#E39A97} :root:not([data-theme="light"]) .k-sp{--k:#7CC7D6} :root:not([data-theme="light"]) .k-op{--k:#9BD08F} }
 .kic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none;color:var(--k);background:color-mix(in srgb,var(--k) 14%,transparent)}
 .home{max-width:1180px;padding:26px 20px 60px}
 .hero{margin:0 0 18px}
@@ -2445,6 +2454,553 @@ function safetyParts(d){
 }
 if (typeof module !== 'undefined') module.exports = { SP_SECTIONS, safetyFromSources, safetyParts, DEFAULT_HOTLINES, SP_TEXT, spSwapDefaults };
 
+/* ---------- OPD note (outpatient initial consult or follow-up) ---------- */
+const OPD_VISITS = ['Initial consult','Follow-up'];
+const OPD_VITALS = ['BP','Temp','PR','RR','O₂ sat','Wt'];
+const OPD_MSE_LEFT = ['Appearance','Behavior','Speech','Mood / affect','Thought process','Thought content','Perception','Orientation'];
+const OPD_MSE_RIGHT = ['Concentration','Memory','Abstract thinking','General knowledge','Insight','Judgment'];
+const OPD_SECTIONS = [
+  { id:'opInfo', num:'A', title:'Patient & visit', fields:[
+    {t:'radio', id:'visit', label:'Visit', o:OPD_VISITS},
+    {t:'text', id:'patient', label:'Patient name', hint:'Surname, First name Middle initial. For example: Santos, Maria Clara R.'},
+    {t:'text', id:'mrn', label:'MRN / hospital no.', hint:'As written on the chart. Spaces and dashes are ignored when the app matches records of the same patient.'},
+    {t:'text', id:'agesex', label:'Age / sex'},
+    {t:'text', id:'datetime', label:'Visit date'},
+    {t:'text', id:'location', label:'Clinic / unit', hint:'For example: OPD, ER.'},
+    {t:'text', id:'companion', label:'Accompanied by / informants', hint:'Write the relationship (mother, sister), not the name, if the file will be shared.'},
+    {t:'text', id:'author', label:'Seen by'},
+    {t:'text', id:'attending', label:'Attending / consultant'}
+  ]},
+  { id:'opScan', num:'B', aside:true, title:'Scan or paste chart text', note:'Optional. Put the chart page in as text, then tap "Sort into note" to fill in the sections below. You check everything: handwriting is often misread, and medicines are always marked [check].', fields:[
+    {t:'area', id:'scanRaw', label:'Chart text', big:true, opt:true, notesOnly:true, hint:'To scan: tap inside this box, tap it again, then choose Scan Text (or the camera button on the keyboard bar). Hold the iPad over the page and tap Insert. You can also paste text that Claude wrote from your photos.'}
+  ]},
+  { id:'opVit', num:'1', title:'Vital signs', fields:[
+    {t:'parts', id:'vitals', label:'Vitals', p:OPD_VITALS, inline:true},
+    {t:'text', id:'seenTime', label:'Seen (start – end)', hint:'For example: 9:10 – 9:35 AM.'}
+  ]},
+  { id:'opHx', num:'2', title:'Chief complaint & history', when:d=>d.visit!=='Follow-up', fields:[
+    {t:'area', id:'cc', label:'Chief complaint', quote:true, hint:"In the patient's or informant's words, as written on the chart."},
+    {t:'area', id:'hpi', label:'History of present illness', big:true, hint:'One paragraph per time point, for example "1 month PTC …", then "1 day PTC …".'},
+    {t:'area', id:'pastHx', label:'Past psychiatric & medical history'},
+    {t:'area', id:'subst', label:'Substance use'},
+    {t:'area', id:'otherHx', label:'Family, personal & social history'},
+    {t:'text', id:'featuresTitle', label:'Checklist title', opt:true, hint:'Optional. For example: Substance use disorder features elicited. Leave blank for "Features elicited".'},
+    {t:'area', id:'features', label:'Features elicited (checklist)', opt:true, hint:'One per line, for example "(+) Craving". Printed as a two-column table.'}
+  ]},
+  { id:'opS', num:'2', title:'Subjective', when:d=>d.visit==='Follow-up', fields:[
+    {t:'area', id:'interval', label:'Since the last visit', big:true, hint:"What the patient and companion report: symptoms, response to treatment, concerns."},
+    {t:'area', id:'quote', label:"Patient's or companion's words", quote:true},
+    {t:'parts', id:'sleepEtc', label:'Sleep, appetite & activities', p:['Sleep','Appetite','Daily activities / work']},
+    {t:'radio', id:'adherence', label:'Medication adherence', o:['Adherent','Partial','Not taking'], detail:'Details'},
+    {t:'area', id:'sideEffects', label:'Side effects'}
+  ]},
+  { id:'opO', num:'3', title:'Mental status examination', risk:true, note:'Ask about suicidal and homicidal thoughts at every visit.', fields:[
+    {t:'area', id:'mseNarr', label:'MSE', big:true, hint:'One compact paragraph: appearance, behavior, speech, mood and affect, thought process and content, perception, sensorium.'},
+    {t:'parts', id:'mseParts', label:'MSE by item (optional)', long:true, opt:true, hint:'For an initial consult, filled items print as the four-column MSE table, and the paragraph above prints under it as notes.', p:OPD_MSE_LEFT.concat(OPD_MSE_RIGHT.slice(0,4))},
+    {t:'radios', id:'si', label:'Suicide — current', p:[['SI',['Denied','Passive','Active']],['Plan',['None','Present']],['Intent',['None','Present']],['Actions taken',['None','Present']]]},
+    {t:'radios', id:'hi', label:'Homicide / violence — current', p:[['HI',['Denied','Present']],['Plan',['None','Present']],['Intent',['None','Present']],['Actions / access',['None','Present']]]},
+    {t:'radio', id:'insight', label:'Insight', o:['Good','Fair','Poor'], detail:'Details'},
+    {t:'radio', id:'judgment', label:'Judgment', o:['Good','Fair','Poor'], detail:'Details'},
+    {t:'area', id:'objExtra', label:'Labs, ECG and other results', opt:true, hint:'One per line, for example "12-lead ECG (Oct 23, 2026): sinus rhythm".'}
+  ]},
+  { id:'opA', num:'4', title:'Assessment & diagnosis', fields:[
+    {t:'area', id:'primaryDx', label:'Diagnosis', hint:'With the ICD-10 code, for example: Major depressive disorder, single episode, moderate (F32.1).'},
+    {t:'area', id:'otherDx', label:'Other diagnoses'},
+    {t:'area', id:'assessment', label:'Assessment', hint:'Response to treatment and what changed since the last visit.'},
+    {t:'radio', id:'suicideRisk', label:'Suicide risk', o:['Low','Moderate','High'], prev:'suicideRisk'}
+  ]},
+  { id:'opP', num:'5', title:'Plan', fields:[
+    {t:'table', id:'meds', label:'Medications', hint:'Full sig, as on the prescription. Remove [check] once you have compared a line with the chart.', c:['Medication','Dose','Sig / frequency','Qty / remarks'], rows:3},
+    {t:'area', id:'plan', label:'Other plan', hint:'Labs, referrals, psychoeducation, counseling.'},
+    {t:'radio', id:'dispo', label:'Disposition', o:['Home, OPD follow-up','Admitted','Referred','Other'], detail:'Details'},
+    {t:'text', id:'nextFu', label:'Next follow-up'}
+  ]}
+];
+SCHEMAS.op = { sections:OPD_SECTIONS, title:'OPD Note', name:'OPD note', file:'OPD' };
+const opdSections = d => OPD_SECTIONS.filter(s=>!s.when || s.when(d||{}));
+function opdTime(d){ const t=str(d && d.datetime); const p=parseLooseDate(t); if(p) return +p;
+  const m=t.match(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/); if(m){ let y=+m[3]; if(y<100) y+=2000; return +new Date(y,+m[1]-1,+m[2]); } return null; }
+const opdVisitName = d => (d && d.visit)==='Follow-up' ? 'OPD follow-up' : (d && d.visit)==='Initial consult' ? 'OPD initial consult' : 'OPD note';
+
+/* A new OPD note from an earlier OPD note, case or progress note: identifiers, diagnosis and medicines carry over */
+function opdFromSource(src, srcKind, now, author){
+  const d = { visit: srcKind==='blank' ? 'Initial consult' : 'Follow-up', datetime: now.toLocaleDateString('en-US',{dateStyle:'medium'}), author: author || '' };
+  if(srcKind==='blank') return { data:d, prev:{} };
+  ['patient','mrn','agesex','attending','primaryDx','otherDx'].forEach(k=>{ if(str(src[k])) d[k]=src[k]; });
+  if(srcKind==='op'){ ['location','companion'].forEach(k=>{ if(str(src[k])) d[k]=src[k]; }); }
+  else d.location = 'OPD';
+  const rows = t => (t||[]).filter(r=>Array.isArray(r) && r.some(c=>str(c)));
+  d.meds = srcKind==='op' ? rows(src.meds).map(r=>[r[0]||'', r[1]||'', r[2]||'', '']) : rows(src.meds).map(r=>[r[0]||'', r[1]||'', '', '']);
+  return { data:d, prev:{ suicideRisk: src.suicideRisk||'' } };
+}
+
+/* "Sort into note": reads chart text (scanned with the iPad or written by Claude) and says which field each line belongs to.
+   Pure function: returns {set:{field:text}, vitals:{}, meds:[[…]], radio:{}, left:[lines]}; the editor applies it. */
+const OPD_LABELS = [
+  [/^(visit|visit type|type of visit)$/, 'visit'],
+  [/^(patient|patient name|name|pt)$/, 'patient'],
+  [/^(mrn|hrn|hospital no|hosp no|record no|case no)$/, 'mrn'],
+  [/^(age ?\/ ?sex|age|age and sex|sex)$/, 'agesex'],
+  [/^(date|visit date|date of visit|dov)$/, 'datetime'],
+  [/^(unit|clinic|location|ward)$/, 'location'],
+  [/^(accompanied by|companion|informants?|with)$/, 'companion'],
+  [/^(seen by|physician|resident|doctor|examined by|md)$/, 'author'],
+  [/^(attending|consultant|attending physician)$/, 'attending'],
+  [/^(seen|time seen|time|start ?- ?end|start ?– ?end)$/, 'seenTime'],
+  [/^(vitals|vital signs|vs|bp)$/, '#vitals'],
+  [/^(cc|chief complaints?|c\/o)$/, 'cc'],
+  [/^(hpi|history of present illness|history)$/, 'hpi'],
+  [/^(pph|pmh|past history|past psychiatric history|past medical history|past psychiatric (and|&) medical history)$/, 'pastHx'],
+  [/^(substance|substance use|substances|sud)$/, 'subst'],
+  [/^(fh|family history|personal history|social history|family, personal (and|&) social history)$/, 'otherHx'],
+  [/^(s|subj|subjective|interval|interval history|since the last visit|since last visit)$/, 'interval'],
+  [/^(quote|patient'?s words)$/, 'quote'],
+  [/^(sleep)$/, '#sleep'], [/^(appetite)$/, '#appetite'],
+  [/^(compliance|adherence|medication adherence)$/, '#adherence'],
+  [/^(side effects?|se|adverse effects?)$/, 'sideEffects'],
+  [/^(o|obj|objective|mse|mental status|mental status exam|mental status examination)$/, 'mseNarr'],
+  [/^(insight)$/, '#insight'], [/^(judg(e)?ment)$/, '#judgment'],
+  [/^(si|suicidal ideation)$/, '#si'], [/^(hi|homicidal ideation)$/, '#hi'],
+  [/^(suicide risk|risk)$/, '#suicideRisk'],
+  [/^(labs?|laboratory|results?|ecg|12-lead ecg|ekg|diagnostics)$/, 'objExtra'],
+  [/^(features|features elicited|checklist)$/, 'features'],
+  [/^(dx|diagnosis|diagnoses|imp|impression|working diagnosis|working dx)$/, 'primaryDx'],
+  [/^(other dx|other diagnoses|comorbid(ities)?)$/, 'otherDx'],
+  [/^(a|assessment|ass)$/, 'assessment'],
+  [/^(p|plan|tx|mgt|management|plan of management)$/, 'plan'],
+  [/^(rx|meds?|medications?|medicines?|home meds)$/, '#meds'],
+  [/^(dispo|disposition)$/, '#dispo'],
+  [/^(next f ?\/? ?u|next follow[- ]?up|f ?\/ ?u|follow[- ]?up|rtc|return|next visit)$/, 'nextFu']
+];
+const OPD_ONE_LINE = new Set(['visit','patient','mrn','agesex','datetime','location','companion','author','attending','seenTime','nextFu','#insight','#judgment','#suicideRisk','#dispo','#sleep','#appetite','#adherence','#si','#hi']);
+function opdVitalsIn(line){
+  const v = {}; let rest = line;
+  const take = (re, k, f) => { const m = rest.match(re); if(m){ v[k] = f ? f(m) : m[1]; rest = rest.replace(m[0], ' '); } };
+  take(/\bBP\s*[:=\-]?\s*(\d{2,3}\s*\/\s*\d{2,3})(\s*mm\s*hg)?/i, 'BP', m=>m[1].replace(/\s+/g,''));
+  take(/\b(?:T|Temp|Temperature)\s*[:=\-]?\s*(3\d(?:[.,]\d)?)\s*(?:°?\s*C)?\b/i, 'Temp', m=>m[1].replace(',','.'));
+  take(/\b(?:PR|HR|CR|pulse)\s*[:=\-]?\s*(\d{2,3})\b(\s*bpm)?/i, 'PR');
+  take(/\bRR\s*[:=\-]?\s*(\d{1,2})\b(\s*cpm)?/i, 'RR');
+  take(/\b(?:O2\s*sat|O₂\s*sat|SpO2|SpO₂|O2|sat)\s*[:=\-]?\s*(\d{2,3})\s*%?/i, 'O₂ sat', m=>m[1]+'%');
+  take(/\b(?:Wt|Weight)\s*[:=\-]?\s*(\d{2,3}(?:[.,]\d)?)\s*(kg|lbs?)?/i, 'Wt', m=>m[1].replace(',','.')+(m[2]?' '+m[2]:' kg'));
+  return { v, rest: rest.replace(/[,;|·\s]+/g,' ').trim() };
+}
+const OPD_MED = /\b\d+(?:\.\d+)?\s*(?:mg|mcg|µg|g|ml|mL|iu|IU)\b|\b(?:tab|tabs|cap|caps)\b|^#\s*\d|\b(?:OD|BID|TID|QID|HS|PRN|ODHS|q\d+h)\b/;
+function opdMedRow(line){
+  let t = line.replace(/^\s*(?:\d+[.)]|[-•*])\s*/,'').trim();
+  let qty = ''; const q = t.match(/(?:^|\s)#\s*(\d+)\b/); if(q){ qty = '#'+q[1]; t = t.replace(q[0],' ').trim(); }
+  const dm = t.match(/(\d+(?:\.\d+)?\s*(?:mg|mcg|µg|g|ml|mL|iu|IU)(?:\s*\/\s*(?:tab|cap|ml|mL))?)/);
+  let name = t, dose = '', sig = '';
+  if(dm){ name = t.slice(0, dm.index).replace(/[,\-–]+\s*$/,'').trim(); dose = dm[1].replace(/\s+/g,' '); sig = t.slice(dm.index + dm[0].length).replace(/^[\s,\-–]+/,'').trim();
+    const form = sig.match(/^(tabs?|caps?|tablets?|capsules?)\b[\s,]*/i); if(form){ dose += ' '+form[1].toLowerCase(); sig = sig.slice(form[0].length).trim(); } }
+  return [name || t, dose, sig, (qty ? qty+'; ' : '') + '[check]'];
+}
+function opdChoice(val, opts){
+  const v = String(val||'').toLowerCase().trim(); if(!v) return '';
+  const hit = opts.find(o=>o.toLowerCase()===v) || opts.find(o=>v.startsWith(o.toLowerCase().slice(0,4))); return hit || '';
+}
+function sortChartText(raw){
+  const out = { set:{}, vitals:{}, meds:[], radio:{}, radios:{}, parts:{}, left:[] };
+  const add = (k, t) => { t = String(t||'').trim(); if(!t) return; out.set[k] = out.set[k] ? out.set[k]+'\n'+t : t; };
+  const lines = String(raw||'').replace(/\r/g,'').split('\n');
+  let bucket = null;
+  const label = l => {
+    const tries = [l.match(/^\s*(?:[-•*]\s*)?([A-Za-z][A-Za-z0-9 ,\/.&'’()–-]{0,40}?)\s*(?::|\s[-–—]\s|\/(?=\s)|>)\s*(.*)$/), l.match(/^\s*([SOAP])\s*[\/:>)]\s*(.*)$/), l.match(/^\s*(c\/o|cc|f\/u|rtc|rx|dx|bp)\b\.?\s*(.*)$/i)];
+    for(const m of tries){ if(!m) continue;
+      const key = m[1].toLowerCase().replace(/[’]/g,"'").replace(/\.$/,'').replace(/\s+/g,' ').trim();
+      const hit = OPD_LABELS.find(([re])=>re.test(key)); if(hit) return { k:hit[1], v: key==='bp' ? 'BP '+m[2] : hit[1]==='objExtra' && !/^(labs?|laboratory|results?)$/.test(key) && m[2] ? m[1].trim()+': '+m[2] : m[2] }; }
+    return null;
+  };
+  const one = (k, v) => {
+    v = String(v||'').trim(); if(!v) return;
+    if(k==='visit'){ const c = /follow|f ?\/ ?u|\bfu\b|return/i.test(v) ? 'Follow-up' : /initial|new|consult|first|er\b/i.test(v) ? 'Initial consult' : ''; if(c) out.radio.visit = c; return; }
+    if(k==='#insight' || k==='#judgment'){ const c = opdChoice(v, ['Good','Fair','Poor']); if(c) out.radio[k.slice(1)] = c; else add('mseNarr', k.slice(1).replace(/^./,x=>x.toUpperCase())+': '+v); return; }
+    if(k==='#suicideRisk'){ const c = opdChoice(v, ['Low','Moderate','High']); if(c) out.radio.suicideRisk = c; else add('assessment', 'Risk: '+v); return; }
+    if(k==='#dispo'){ const c = /admit/i.test(v) ? 'Admitted' : /refer/i.test(v) ? 'Referred' : /home|opd|f ?\/ ?u|follow/i.test(v) ? 'Home, OPD follow-up' : 'Other'; out.radio.dispo = c; out.radio.dispo__d = v; return; }
+    if(k==='#adherence'){ const c = /not|non|stop|refus|none/i.test(v) ? 'Not taking' : /partial|some|missed|irreg|poor/i.test(v) ? 'Partial' : /good|yes|adher|compl|regular|taking/i.test(v) ? 'Adherent' : ''; if(c) out.radio.adherence = c; out.radio.adherence__d = v; return; }
+    if(k==='#sleep'){ (out.parts.sleepEtc = out.parts.sleepEtc||{}).Sleep = v; return; }
+    if(k==='#appetite'){ (out.parts.sleepEtc = out.parts.sleepEtc||{}).Appetite = v; return; }
+    if(k==='#si'){ out.radios.si = { SI: /den|no|neg|none|\(-\)/i.test(v) ? 'Denied' : /active/i.test(v) ? 'Active' : /passive/i.test(v) ? 'Passive' : '' }; if(!out.radios.si.SI){ delete out.radios.si; add('mseNarr', 'SI: '+v); } return; }
+    if(k==='#hi'){ if(/den|no|neg|none|\(-\)/i.test(v)) out.radios.hi = { HI:'Denied' }; else add('mseNarr', 'HI: '+v); return; }
+    add(k, v);
+  };
+  for(const rawLine of lines){
+    const l = rawLine.replace(/\s+$/,''); if(!l.trim()){ continue; }
+    if(/^\s*(psychinterview opd (note|block)|---+|```)\s*$/i.test(l)) continue;
+    const lab = label(l);
+    let k = lab ? lab.k : bucket, text = lab ? lab.v : l.trim();
+    // vital signs can sit anywhere on the page
+    const vs = opdVitalsIn(text);
+    if(Object.keys(vs.v).length){ Object.assign(out.vitals, vs.v); text = (k==='#vitals' || !/[a-z]{3}/i.test(vs.rest)) ? '' : text; }
+    if(lab){ if(OPD_ONE_LINE.has(k)){ one(k, text); if(!/^#(insight|judgment|si|hi|sleep|appetite|adherence|suicideRisk)$/.test(k)) bucket = null; continue; } bucket = k; }
+    if(!text) continue;
+    if(!k){
+      // a heading line such as "11/12/26  F/U" before anything else: the visit date and type
+      const dt = text.match(/^\s*(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}|[A-Za-z]{3,9}\.?\s+\d{1,2},?\s+\d{4})\b\s*(.*)$/);
+      if(dt && !out.set.datetime){ out.set.datetime = dt[1]; const r = dt[2].trim(); if(r){ const before = out.radio.visit; one('visit', r); if(out.radio.visit===before) out.left.push(r); } continue; }
+      out.left.push(l.trim()); continue; }
+    if(k==='#vitals') continue;
+    if(k==='#meds' || ((k==='plan') && OPD_MED.test(text))){ out.meds.push(opdMedRow(text)); continue; }
+    if(k==='assessment' && /\bF\d{2}(\.\d+)?\b/.test(text)){ add('primaryDx', text.replace(/^\s*(?:[-•*])\s*/,'')); continue; }
+    if(OPD_ONE_LINE.has(k)){ one(k, text); continue; }
+    add(k, text.replace(/^\s*[-•*]\s+/,'• '));
+  }
+  // insight / judgment written inside the MSE paragraph
+  const mse = out.set.mseNarr || '';
+  [['insight',/insight\s*[:\-]?\s*(good|fair|poor)/i],['judgment',/judg(?:e)?ment\s*[:\-]?\s*(good|fair|poor)/i]].forEach(([k,re])=>{ const m=mse.match(re); if(m && !out.radio[k]) out.radio[k]=m[1][0].toUpperCase()+m[1].slice(1).toLowerCase(); });
+  return out;
+}
+if (typeof module !== 'undefined') module.exports = { OPD_SECTIONS, opdTime, opdSections, opdFromSource, sortChartText, opdVitalsIn, opdMedRow };
+
+/* ---------- OPD case summary model: the case JSON of the opd-case-summary builder ----------
+   Every OPD output (PDF, Word, copy-paste text) is drawn from this one object, and a case JSON written by Claude
+   imports back into OPD notes. Strings may hold <b>, <i> and <sub> only. */
+const OPD_HOSPITAL = 'Mariveles Mental Wellness and General Hospital';
+const ox = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+/* "<b>x</b> y" -> [{text:'x', b:true}, {text:' y'}]; anything that is not b/i/sub is shown as typed */
+function opdRich(s){
+  const out=[]; let b=0, i=0, sub=0; const re=/<(\/?)(b|i|sub)>/gi; let last=0, m;
+  const push = t => { if(t) out.push({text:t.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&'), b:b>0, i:i>0, sub:sub>0}); };
+  s=String(s==null?'':s).replace(/<br\s*\/?>/gi,'\n');
+  while((m=re.exec(s))){ push(s.slice(last,m.index)); const d=m[1]?-1:1, t=m[2].toLowerCase(); if(t==='b') b=Math.max(0,b+d); else if(t==='i') i=Math.max(0,i+d); else sub=Math.max(0,sub+d); last=re.lastIndex; }
+  push(s.slice(last)); return out;
+}
+const opdPlain = s => opdRich(s).map(r=>r.text).join('');
+const opdLines = t => String(t||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+function opdPatientLine(d){
+  const m = str(d.agesex).match(/(\d+)\s*(?:y\/?o|yo|years?(?: old)?|-year-old)?\s*[\/,]?\s*(m|f|male|female)?/i);
+  const sex = m && m[2] ? (/^f/i.test(m[2]) ? 'female' : 'male') : '';
+  const age = m ? m[1]+'-year-old'+(sex?' '+sex:'') : str(d.agesex);
+  return [str(d.patient), age].filter(Boolean).join(', ');
+}
+function opdVitalsLine(d){
+  const v=d.vitals||{}, L={BP:'BP', Temp:'T', PR:'PR', RR:'RR', 'O₂ sat':'O<sub>2</sub> sat', Wt:'Wt'};
+  const p = OPD_VITALS.filter(k=>str(v[k])).map(k=>L[k]+' '+ox(str(v[k])));
+  if(str(d.seenTime)) p.push('seen '+ox(str(d.seenTime)));
+  return p.join(' · ');
+}
+const opdBoldPTC = l => { const m=l.match(/^((?:\d+|a|an|one|two|three|few|several)\s+[\w ]{0,20}?(?:PTC|PTA|prior to (?:consult|admission))|\d+\s*(?:d|wk|mo|yr)s?\s*PTC)\s*[:,.-]\s*(.*)$/i); return m ? '<b>'+ox(m[1])+':</b> '+ox(m[2]) : ox(l); };
+const opdSafety = d => { const r=(o,keys)=>keys.map(k=>o&&o[k]?k+' '+o[k].toLowerCase():'').filter(Boolean).join(', '); return [r(d.si,['SI','Plan','Intent']), r(d.hi,['HI','Plan','Intent'])].filter(Boolean).join('; '); };
+function opdMseLine(d, withIJ){
+  const said=str(d.mseNarr).toLowerCase(), parts=[];
+  if(str(d.mseNarr)) parts.push(ox(str(d.mseNarr).replace(/\s*\n\s*/g,' ')).replace(/\b(?:(?:good|fair|poor|limited|partial|no|impaired|intact)\s+(?:insight|judg(?:e)?ment)|(?:insight|judg(?:e)?ment)\s*(?:is\s+|[:\-]\s*)?(?:good|fair|poor|limited|partial|impaired|intact))\b\.?/gi, m=>'<b>'+m+'</b>'));
+  const sf=opdSafety(d); if(sf) parts.push('<b>'+ox(sf.replace(/^./,x=>x.toUpperCase()))+'.</b>');
+  if(withIJ){ const ij=[d.insight && !/insight/.test(said) && d.insight+' insight', d.judgment && !/judg(e)?ment/.test(said) && d.judgment.toLowerCase()+' judgment'].filter(Boolean).join(', ');
+    if(ij) parts.push('<b>'+ox(ij.replace(/^./,x=>x.toUpperCase()))+'.</b>'); }
+  return parts.join(' ');
+}
+const opdMedLine = r => [ox([str(r[0]), str(r[1])].filter(Boolean).join(' ')), str(r[2]) && ox(str(r[2])), str(r[3]) && '('+ox(str(r[3]))+')'].filter(Boolean).join(' ').replace(/^(.)/,'$1');
+function opdPlanItems(d){
+  const meds=(d.meds||[]).filter(r=>Array.isArray(r) && r.some(c=>str(c))).map(opdMedLine);
+  const it=meds.concat(opdLines(d.plan).map(l=>ox(l.replace(/^[•\-*]\s*/,''))));
+  if((d.dispo || str(d.dispo__d)) && !d._ic) it.push('Disposition: '+ox(str(d.dispo__d) || d.dispo));
+  if(str(d.nextFu)) it.push('Follow-up <b>'+ox(str(d.nextFu))+'</b>');
+  return it;
+}
+const opdDxShort = d => opdPlain(opdLines(d.primaryDx)[0]||'').replace(/\s*\(?\b(?:ICD-10\s*)?F\d{2}(?:\.\d+)?\)?\s*$/i,'').trim();
+const opdDxHTML = t => ox(t).replace(/\(?\b(ICD-10\s*)?(F\d{2}(?:\.\d+)?)\)?/g, '($1$2)').replace(/^(.*?)(\s*\((?:ICD-10\s*)?F\d)/, '<b>$1</b>$2');
+/* list: OPD notes (data objects) of one patient; o.preparedBy for the footer */
+function opdCaseJSON(list, o={}){
+  const vs=list.slice().sort((a,b)=>{ const x=opdTime(a), y=opdTime(b); return x!=null && y!=null ? x-y : 0; });
+  const first=vs[0]||{}, last=vs[vs.length-1]||{}, icD = first.visit==='Initial consult' ? first : null, fus = icD ? vs.slice(1) : vs;
+  const pt = vs.slice().reverse().find(d=>str(d.patient)) || first, ptLine = ox(opdPatientLine({...pt, agesex: str(last.agesex)||str(pt.agesex)}));
+  const unit = str(first.location)||str(last.location);
+  const J = { title:'', subtitle:[OPD_HOSPITAL, unit && !/^opd$/i.test(unit) ? unit : 'Out-Patient Unit'].join(' · '), header:[], visits:[], visits_on_new_page:true, font_size:8.9 };
+  const dxs=[]; vs.forEach(d=>{ const t=opdLines(d.primaryDx)[0]; if(t && (!dxs.length || dxs[dxs.length-1].t!==t)) dxs.push({t, w:str(d.datetime)}); });
+  if(icD){
+    const d={...icD, _ic:true};
+    J.title = 'Case Summary: '+(opdDxShort(d) || 'OPD Initial Consult');
+    J.header = [['Patient', ptLine], ['Unit', ox([unit||'OPD', str(d.datetime)].filter(Boolean).join(', '))], ['Informants', ox(str(d.companion))], ['Chief complaints', ox(opdLines(d.cc).join(' '))]];
+    if(fus.length) J.header.push(['Follow-up visits', ox(fus.length+' ('+fus.map(x=>str(x.datetime)).filter(Boolean).join('; ')+')')+(str(last.nextFu)?' · next follow-up '+ox(str(last.nextFu)):'')]);
+    const ic = {};
+    const vit=opdVitalsLine(d); if(vit) ic.vitals=vit;
+    if(str(d.hpi)) ic.hpi = opdLines(d.hpi).map(opdBoldPTC);
+    const more=[['Past Psychiatric and Medical History','pastHx'],['Substance Use','subst'],['Family, Personal and Social History','otherHx']].filter(([,k])=>str(d[k])).map(([t,k])=>[t, opdLines(d[k]).map(ox)]);
+    if(more.length) ic.sections = more;
+    if(str(d.features)){ ic.checklist_title = str(d.featuresTitle) || 'Features Elicited'; ic.checklist = opdLines(d.features).map(ox); }
+    const mp=d.mseParts||{}, L=OPD_MSE_LEFT.filter(k=>str(mp[k])), R=OPD_MSE_RIGHT.filter(k=>str(mp[k]) || (k==='Insight'&&d.insight) || (k==='Judgment'&&d.judgment));
+    const ijv = (c, det) => { det=str(det); return det && c && det.toLowerCase().startsWith(c.toLowerCase()) ? det : [c, det].filter(Boolean).join(', '); };
+    const rv = k => ox(str(mp[k]) || (k==='Insight' ? ijv(d.insight, d.insight__d) : k==='Judgment' ? ijv(d.judgment, d.judgment__d) : ''));
+    if(L.length){ const n=Math.max(L.length, R.length); ic.mse_table=[]; for(let i=0;i<n;i++) ic.mse_table.push([L[i]||'', L[i]?rv(L[i]):'', R[i]||'', R[i]?rv(R[i]):'']); }
+    const notes=[]; const ml=opdMseLine(d, !L.length); if(ml) notes.push(ml); if(notes.length) ic.mse_notes=notes;
+    if(str(d.objExtra)) ic.objective_extra = opdLines(d.objExtra).map(opdBoldLabel);
+    const dx=[...opdLines(d.primaryDx).map(opdDxHTML), ...opdLines(d.otherDx).map(ox)]; if(dx.length) ic.diagnosis = dx.join('<br/>');
+    if(str(d.assessment)) ic.assessment = opdLines(d.assessment).map(ox).join(' ');
+    const pl=opdPlanItems(d); if(pl.length) ic.plan=pl;
+    if(d.dispo || str(d.dispo__d)) ic.disposition = ox(str(d.dispo__d) || d.dispo);
+    if(d.suicideRisk) ic.risk = 'Suicide risk: <b>'+ox(d.suicideRisk)+'</b>';
+    J.initial_consult = ic;
+  } else {
+    J.title = vs.length===1 ? 'OPD Progress Note: Follow-up'+(str(first.datetime)?', '+ox(str(first.datetime)):'') : 'Case Summary: OPD Follow-up Course';
+    J.header = [['Patient', ptLine], ['Working diagnosis', dxs.map((x,i)=>opdDxHTML(x.t)+(dxs.length>1 && x.w ? ' ('+(i?'since ':'from ')+ox(x.w)+')' : '')).join('<br/>')],
+      ['Visits covered', ox([vs.length>1 ? vs.length+' visits, '+[str(first.datetime), str(last.datetime)].filter(Boolean).join(' to ') : str(first.datetime)].join(''))+(str(last.nextFu)?' · next follow-up '+ox(str(last.nextFu)):'')]];
+  }
+  J.header = J.header.filter(r=>str(r[1]));
+  J.visits = fus.map(d=>{
+    const v = { header: ox([str(d.datetime)||'Undated visit', str(d.companion) ? (/^(alone|came in alone)$/i.test(str(d.companion)) ? 'came in alone' : 'with '+str(d.companion)) : '', str(d.author)].filter(Boolean).join(' · ')) };
+    const vit=opdVitalsLine(d); if(vit) v.vitals=vit;
+    const se=d.sleepEtc||{}, sub=opdLines(d.interval).map(l=>ox(l.replace(/^[•\-*]\s*/,'')));
+    if(str(d.quote)) sub.push('<i>'+ox(opdLines(d.quote).join(' '))+'</i>');
+    const sl=['Sleep','Appetite','Daily activities / work'].filter(k=>str(se[k])).map(k=>k.replace(' / work','')+': '+ox(str(se[k]))); if(sl.length) sub.push(sl.join('. ')+'.');
+    if(d.adherence || str(d.adherence__d)) sub.push('Medication adherence: '+ox([d.adherence, str(d.adherence__d)].filter(Boolean).join(', ')));
+    if(str(d.sideEffects)) sub.push('Side effects: '+ox(str(d.sideEffects)));
+    if(sub.length) v.subjective = sub;
+    const ml=opdMseLine(d, true); if(ml) v.mse=ml;
+    if(str(d.objExtra)) v.objective_extra = opdLines(d.objExtra).map(opdBoldLabel);
+    const as=[...opdLines(d.primaryDx).map(opdDxHTML), ...opdLines(d.otherDx).map(ox), ...opdLines(d.assessment).map(ox)];
+    if(d.suicideRisk && d.suicideRisk!=='Low') as.push('Suicide risk: <b>'+ox(d.suicideRisk)+'</b>');
+    if(as.length) v.assessment = as.join('<br/>');
+    const pl=opdPlanItems(d); if(pl.length) v.plan=pl;
+    return v;
+  });
+  if(!J.visits.length) delete J.visits_on_new_page;
+  const blob = JSON.stringify(J);
+  J.footnote = /\[(?!check\])[^\]"\n]{1,40}\]/.test(blob) ? '[Brackets] = unclear in the chart; verify against the original.'+(o.deid?' Identifying details omitted.':'') : (o.deid ? 'Identifying details omitted.' : '');
+  if(o.preparedBy) J.prepared_by = o.preparedBy;
+  return J;
+}
+const opdBoldLabel = l => { const m=l.match(/^([^:]{2,50}):\s*(.+)$/); return m ? '<b>'+ox(m[1])+':</b> '+ox(m[2]) : ox(l); };
+
+/* Copy-paste text of the same summary */
+function opdCaseText(J){
+  const P=opdPlain, br=s=>P(String(s).replace(/<br\/?>/g,'\n')), L=[];
+  L.push(P(J.title).toUpperCase()); if(J.subtitle) L.push(P(J.subtitle)); L.push('');
+  (J.header||[]).forEach(([k,v])=>L.push(k+': '+br(v).replace(/\n/g,'; ')));
+  const ic=J.initial_consult;
+  if(ic){
+    if(ic.vitals) L.push('', 'Vitals: '+P(ic.vitals));
+    if(ic.hpi) L.push('', 'HISTORY OF PRESENT ILLNESS', ...ic.hpi.map(P));
+    (ic.sections||[]).forEach(([t,ps])=>L.push('', t.toUpperCase(), ...ps.map(P)));
+    if(ic.checklist) L.push('', (ic.checklist_title||'Features Elicited').toUpperCase(), ...ic.checklist.map(P));
+    if(ic.mse_table || ic.mse_notes){ L.push('', 'MENTAL STATUS EXAMINATION'); (ic.mse_table||[]).forEach(r=>{ if(r[0]) L.push(r[0]+': '+P(r[1])); }); (ic.mse_table||[]).forEach(r=>{ if(r[2]) L.push(r[2]+': '+P(r[3])); }); (ic.mse_notes||[]).forEach(x=>L.push(P(x))); }
+    (ic.objective_extra||[]).forEach(x=>L.push(P(x)));
+    if(ic.diagnosis) L.push('', 'DIAGNOSIS', br(ic.diagnosis)); if(ic.assessment) L.push(P(ic.assessment)); if(ic.risk) L.push(P(ic.risk));
+    if(ic.plan) L.push('', 'PLAN OF MANAGEMENT', ...ic.plan.map(x=>'- '+P(x)));
+    if(ic.disposition) L.push('', 'DISPOSITION', P(ic.disposition));
+  }
+  (J.visits||[]).forEach(v=>{
+    L.push('', '— '+P(v.header)+' —'); if(v.vitals) L.push('Vitals: '+P(v.vitals));
+    if(v.subjective) L.push('S: '+v.subjective.map(P).join(' '));
+    if(v.mse || v.objective_extra) L.push('O: '+[v.mse, ...(v.objective_extra||[])].filter(Boolean).map(P).join(' '));
+    if(v.assessment) L.push('A: '+br(v.assessment).replace(/\n/g,'; '));
+    if(v.plan) L.push('P: '+v.plan.map(P).join('; '));
+  });
+  if(J.footnote) L.push('', J.footnote);
+  return L.join('\n').replace(/\n{3,}/g,'\n\n').trim()+'\n';
+}
+
+/* A case JSON (from Claude or another iPad) -> OPD note data objects, oldest first */
+function opdFromCaseJSON(J){
+  if(!J || typeof J!=='object' || !(J.initial_consult || Array.isArray(J.visits))) return null;
+  const P=s=>opdPlain(String(s==null?'':s).replace(/<br\s*\/?>/gi,'\n')).trim(), hd={};
+  (Array.isArray(J.header)?J.header:[]).forEach(r=>{ if(Array.isArray(r)) hd[String(r[0]).toLowerCase().trim()]=P(r[1]); });
+  const ptRaw = hd['patient']||'', pm = ptRaw.match(/^(.*?),\s*(\d+)[- ]?(?:year|yr|y)[- ]?old\s*(male|female|m|f)?/i);
+  const base = { patient: pm ? pm[1].trim() : ptRaw.split(',')[0].trim(), agesex: pm ? pm[2]+'/'+(pm[3]?pm[3][0].toUpperCase():'') : '' };
+  base.agesex = base.agesex.replace(/\/$/,'');
+  const vit = s => { const r=opdVitalsIn(P(s)); const seen=P(s).match(/seen\s+(.+)$/i); return { vitals:r.v, seenTime: seen?seen[1].trim():'' }; };
+  const plan = (items, d) => { const lines=[]; (items||[]).map(P).forEach(l=>{ const f=l.match(/^(?:next\s+)?(?:follow[- ]?up|f\/u|rtc)\s*[:\-]?\s*(.+)$/i); if(f && !d.nextFu) d.nextFu=f[1]; else if(/^disposition\s*:/i.test(l)) d.dispo__d=l.replace(/^disposition\s*:\s*/i,''); else lines.push('• '+l); }); if(lines.length) d.plan=lines.join('\n'); };
+  const dxSplit = (s, d) => { const ls=P(s).split('\n').map(x=>x.trim()).filter(Boolean); const i=ls.findIndex(x=>/\bF\d{2}/.test(x)); if(i>=0){ d.primaryDx=ls[i]; const rest=ls.filter((_,k)=>k!==i); if(rest.length) d.assessment=rest.join('\n'); } else if(ls.length) d.assessment=ls.join('\n'); };
+  const out=[], ic=J.initial_consult;
+  if(ic && typeof ic==='object'){
+    const d={ visit:'Initial consult', ...base };
+    const u=hd['unit']||''; const um=u.match(/^(.*?),\s*(.+\d{4}.*)$/); if(um){ d.location=um[1]; d.datetime=um[2]; } else if(u) d.location=u;
+    if(!d.datetime && hd['visits covered']){ const m=hd['visits covered'].match(/\d{1,2}\s+[A-Za-z]{3,9}\.?\s+\d{4}|[A-Za-z]{3,9}\.?\s+\d{1,2},?\s+\d{4}|\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}/); if(m) d.datetime=m[0]; }
+    if(hd['informants']) d.companion=hd['informants']; if(hd['chief complaints']||hd['chief complaint']) d.cc=hd['chief complaints']||hd['chief complaint'];
+    if(ic.vitals) Object.assign(d, vit(ic.vitals));
+    if(Array.isArray(ic.hpi)) d.hpi=ic.hpi.map(P).join('\n');
+    (Array.isArray(ic.sections)?ic.sections:[]).forEach(([t,ps])=>{ const k=/substance/i.test(t)?'subst':/past/i.test(t)?'pastHx':'otherHx'; d[k]=[d[k], ...(ps||[]).map(P)].filter(Boolean).join('\n'); });
+    if(Array.isArray(ic.checklist)){ d.features=ic.checklist.map(P).filter(Boolean).join('\n'); if(ic.checklist_title && !/^features elicited$/i.test(ic.checklist_title)) d.featuresTitle=P(ic.checklist_title); }
+    if(Array.isArray(ic.mse_table)){ const mp={}, other=[]; const put=(k,v)=>{ k=P(k); v=P(v); if(!k||!v) return; const key=OPD_MSE_LEFT.concat(OPD_MSE_RIGHT).find(x=>x.toLowerCase()===k.toLowerCase() || x.toLowerCase().startsWith(k.toLowerCase().slice(0,6))); if(key) mp[key]=v; else other.push(k+': '+v); };
+      ic.mse_table.forEach(r=>{ if(Array.isArray(r)){ put(r[0],r[1]); put(r[2],r[3]); } }); d.mseParts=mp; if(other.length) d.mseNarr=other.join('. ');
+      ['Insight','Judgment'].forEach(k=>{ if(!mp[k]) return; const c=opdChoice(mp[k].split(/[\s,(]/)[0],['Good','Fair','Poor']); if(c) d[k.toLowerCase()]=c; if(!c || mp[k].toLowerCase()!==c.toLowerCase()) d[k.toLowerCase()+'__d']=mp[k]; delete mp[k]; }); }
+    if(Array.isArray(ic.mse_notes)) d.mseNarr=[d.mseNarr, ...ic.mse_notes.map(P)].filter(Boolean).join(' ');
+    if(Array.isArray(ic.objective_extra)) d.objExtra=ic.objective_extra.map(P).join('\n');
+    if(ic.diagnosis) dxSplit(ic.diagnosis, d);
+    if(ic.assessment) d.assessment=[d.assessment, P(ic.assessment)].filter(Boolean).join('\n');
+    plan(ic.plan, d);
+    if(ic.disposition){ const t=P(ic.disposition); d.dispo = /admit/i.test(t)?'Admitted':/refer/i.test(t)?'Referred':/out-?patient|opd|home|follow/i.test(t)?'Home, OPD follow-up':'Other'; d.dispo__d=t; }
+    out.push(d);
+  }
+  (Array.isArray(J.visits)?J.visits:[]).forEach(v=>{
+    if(!v || typeof v!=='object') return;
+    const d={ visit:'Follow-up', ...base }, h=P(v.header).split(/\s*·\s*/);
+    if(h[0]) d.datetime=h[0];
+    h.slice(1).forEach(x=>{ if(/\b(md|dr\.?|doc)\b/i.test(x) || /, ?md$/i.test(x)) d.author=x; else if(/^(came in )?alone$/i.test(x)) d.companion='alone'; else if(/^(with|accompanied by)\s+/i.test(x)) d.companion=x.replace(/^(with|accompanied by)\s+/i,''); else if(!d.companion) d.companion=x; else d.author=d.author||x; });
+    if(v.vitals) Object.assign(d, vit(v.vitals));
+    if(Array.isArray(v.subjective)) d.interval=v.subjective.map(P).join('\n');
+    if(v.mse){ d.mseNarr=P(v.mse); const m=d.mseNarr.match(/\b(good|fair|poor)\s+insight|insight\s*[:\-]?\s*(good|fair|poor)/i); if(m){ const c=(m[1]||m[2]); d.insight=c[0].toUpperCase()+c.slice(1).toLowerCase(); } }
+    if(Array.isArray(v.objective_extra)) d.objExtra=v.objective_extra.map(P).join('\n');
+    if(v.assessment) dxSplit(v.assessment, d);
+    plan(v.plan, d);
+    out.push(d);
+  });
+  if(!out.some(d=>str(d.primaryDx)) && hd['working diagnosis']){ const t=hd['working diagnosis'].split('\n')[0].replace(/\s*\((from|since)[^)]*\)\s*$/,''); out.forEach(d=>{ d.primaryDx=t; }); }
+  return out.length ? out : null;
+}
+
+/* Privacy scan before an OPD file leaves the iPad: rules in one list so they can be extended. Runs on the iPad only. */
+const OPD_PRIVACY_RULES = [
+  { why:'Phone number', re:/(?:\+?63[\s-]?|0)9\d{2}[\s-]?\d{3}[\s-]?\d{4}\b/g },
+  { why:'Email address', re:/[\w.+-]+@[\w-]+\.[\w.]+/g },
+  { why:'ID number (PhilHealth, SSS, TIN, PhilSys or similar)', re:/\b\d{2}-\d{7,9}-\d\b|\b\d{3}-\d{3}-\d{3}(?:-\d{3,5})?\b|\b\d{4}-\d{4}-\d{4}(?:-\d{4})?\b|\b(?:philhealth|sss|gsis|tin|philsys|national id)\s*(?:no\.?|number|#)?\s*[:#]?\s*[\d-]{6,}/gi },
+  { why:'Record number', re:/\b(?:hrn|mrn|case no\.?|record no\.?|hosp(?:ital)? no\.?)\s*[:#]?\s*[\w-]{3,}/gi },
+  { why:'Exact birth date', re:/\b(?:born|birth ?date|dob|date of birth|ipinanganak)\b[^.\n]{0,25}\d{1,2}[\/,\s-]+\d{1,2}?[^.\n]{0,12}\d{4}/gi },
+  { why:'Address (barangay, street, sitio, purok)', re:/\b(?:[Bb]rgy\.?|BRGY\.?|[Bb]arangay|[Pp]urok|[Ss]itio|[Ss]treet|[Ss]t\.|[Bb]lk\.?|[Bb]lock\s+\d|[Ll]ot\s+\d|[Ss]ubd(?:ivision)?\.?|[Vv]illage|[Pp]hase\s+\d)\s*[A-Z0-9][\w.'-]*(?:\s+[A-Z0-9][\w.'-]*){0,3}/g },
+  { why:'Name of a relative or other person', re:/\b(?:mother|father|mama|papa|nanay|tatay|inay|itay|sister|brother|ate|kuya|bunso|tita|tito|lola|lolo|husband|wife|asawa|partner|boyfriend|girlfriend|bf|gf|ex-partner|friend|kaibigan|cousin|pinsan|son|daughter|anak|neighbor|kapitbahay|employer|boss|named|si|ni|kay)\s+(?:(?:Mr|Mrs|Ms|Dr|Atty|Engr)\.?\s+)?[A-Z][a-zñ]{2,}(?:\s+[A-Z][a-zñ]{2,})?/g },
+  { why:'Workplace or school', re:/\b(?:works? (?:at|in|for)|employed (?:at|by)|nagtatrabaho sa|studies at|studying at|enrolled at|nag-aaral sa)\s+[A-Z][\w&.'-]*(?:\s+[A-Z][\w&.'-]*){0,4}|\b[A-Z][\w.'-]*(?:\s+[A-Z][\w.'-]*){0,4}\s+(?:Elementary School|National High School|High School|University|College|Academy|Integrated School)\b/g },
+  { why:'Social media handle', re:/(?:^|\s)@[A-Za-z0-9_.]{3,}/g },
+  { why:'Age over 89', re:/\b(?:9\d|1[01]\d)\s*(?:-?\s*years?[- ]old|y\/?o|yo)\b/gi }
+];
+/* records: [{label, d}] -> [{where, text, why}] */
+function opdPrivacyScan(records){
+  const flags=[], seen=new Set();
+  const field = (where, t) => { t=String(t||''); OPD_PRIVACY_RULES.forEach(r=>{ (t.match(r.re)||[]).forEach(x=>{ x=x.trim(); const k=where+'|'+x; if(!seen.has(k)){ seen.add(k); flags.push({where, text:x, why:r.why}); } }); }); };
+  records.forEach(({label, d})=>{
+    OPD_SECTIONS.forEach(s=>s.fields.forEach(f=>{
+      if(f.id==='scanRaw' || f.id==='patient' || f.id==='mrn') return;
+      const v=d[f.id]; if(v==null) return;
+      const flat = typeof v==='string' ? v : Array.isArray(v) ? v.map(r=>Array.isArray(r)?r.join(' '):r).join(' ') : typeof v==='object' ? Object.values(v).join(' ') : '';
+      field(label+' · '+f.label, flat);
+      if(f.detail) field(label+' · '+f.label, d[f.id+'__d']);
+    }));
+    if(/[A-Z][a-z]{2,}\s+[A-Z][a-z]{2,}/.test(str(d.companion))) flags.push({where:label+' · Accompanied by', text:str(d.companion), why:'Looks like a person\'s name; write the relationship instead'});
+  });
+  return flags;
+}
+if (typeof module !== 'undefined') module.exports = Object.assign(module.exports||{}, { opdRich, opdCaseJSON, opdCaseText, opdFromCaseJSON, opdPrivacyScan, OPD_PRIVACY_RULES });
+
+/* ---------- OPD case summary PDF: the layout of case_summary_pdf.py, drawn on the iPad ----------
+   A4, Helvetica 8.9 on 1.25 leading, teal headings and visit bars. Uses the PDF's built-in Helvetica (nothing to download). */
+const OpdPDF = (() => {
+  const MM = 72/25.4, PW = 595.2756, PH = 841.8898, FP = 6, ML = 14*MM+FP, MT = 11*MM+FP, MB = 12*MM+FP, W = 182*MM;   // FP: reportlab's frame padding
+  const TEAL = [31,78,95], LIGHT = [238,244,246], GRID = [184,199,204], GREY55 = [85,85,85], GREY = [128,128,128], WHITE = [255,255,255], BLACK = [0,0,0];
+  /* Helvetica widths (1/1000 em) for WinAnsi codes 32–255: regular, bold */
+  const WR = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,350,556,350,222,556,333,1000,556,556,333,1000,667,333,1000,350,611,350,350,222,222,333,333,350,556,1000,333,1000,500,333,944,350,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500], WB = [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,350,556,350,278,556,500,1000,556,556,333,1000,667,333,1000,350,611,350,350,278,278,500,500,350,556,1000,333,1000,556,333,944,350,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556];
+  const WIN = {'€':128,'‚':130,'ƒ':131,'„':132,'…':133,'†':134,'‡':135,'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'˜':152,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159};
+  const SUBS = {'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','≥':'>=','≤':'<=','→':'->','←':'<-','×':'x','✓':'+','√':'+','≈':'~'};
+  const code = ch => { const c = ch.charCodeAt(0); if(c>=32 && c<127) return c; if(c>=160 && c<=255) return c; return WIN[ch] || 63; };
+  const norm = s => String(s).replace(/[₀-₉≥≤→←×✓√≈]/g, m=>SUBS[m]||m).replace(/\t/g,' ').replace(/[​­]/g,'');
+  const tw = (t, b, fs) => { let w=0; for(const ch of t){ const c=code(ch); w += (b?WB:WR)[c-32]||556; } return w*fs/1000; };
+  const ST = {
+    B:{fs:8.9, lead:11.125, color:BLACK}, H:{fs:10, lead:11.125, b:true, color:TEAL, before:5, after:2}, BAR:{fs:10, lead:11.125, b:true, color:WHITE},
+    L:{fs:9, lead:11.125, b:true, color:TEAL, before:2, after:1}, T:{fs:14, lead:17, b:true, color:BLACK}, S:{fs:8.5, lead:11.125, color:GREY55},
+    N:{fs:7.8, lead:10, color:GREY55}
+  };
+  /* runs [{text,b,i,sub}] -> lines of placed pieces, width-limited */
+  function wrap(runs, width, st){
+    const lines=[[]]; let x=0;
+    const pieces=[]; runs.forEach(r=>{ norm(r.text).split(/(\n| +)/).forEach(p=>{ if(p) pieces.push({...r, text:p, b:!!(r.b||st.b)}); }); });
+    const fsOf = p => p.sub ? st.fs*0.7 : st.fs;
+    for(const p of pieces){
+      if(p.text==='\n'){ lines.push([]); x=0; continue; }
+      const w = tw(p.text, p.b, fsOf(p)), sp = /^ +$/.test(p.text);
+      if(sp){ if(lines[lines.length-1].length){ lines[lines.length-1].push({...p, x, w}); x+=w; } continue; }
+      if(x + w > width + 0.01 && lines[lines.length-1].length){ const L=lines[lines.length-1]; while(L.length && /^ +$/.test(L[L.length-1].text)){ x-=L.pop().w; } lines.push([]); x=0; }
+      if(w > width){ let chunk=''; for(const ch of p.text){ if(tw(chunk+ch, p.b, fsOf(p)) > width - x && chunk){ lines[lines.length-1].push({...p, text:chunk, x, w:tw(chunk,p.b,fsOf(p))}); lines.push([]); x=0; chunk=''; } chunk+=ch; } if(chunk){ const cw=tw(chunk,p.b,fsOf(p)); lines[lines.length-1].push({...p, text:chunk, x, w:cw}); x+=cw; } continue; }
+      lines[lines.length-1].push({...p, x, w}); x+=w;
+    }
+    lines.forEach(L=>{ while(L.length && /^ +$/.test(L[L.length-1].text)) L.pop(); });
+    return lines;
+  }
+  const esc = t => { let o=''; for(const ch of t){ const c=code(ch); o += c===40||c===41||c===92 ? '\\'+String.fromCharCode(c) : c>126 ? '\\'+c.toString(8).padStart(3,'0') : String.fromCharCode(c); } return o; };
+  const rgb = (c, s) => (c[0]/255).toFixed(3)+' '+(c[1]/255).toFixed(3)+' '+(c[2]/255).toFixed(3)+' '+s;
+  function make(J){
+    const pages=[]; let ops=null, y=0, top=true;
+    const newPage = () => { ops=[]; pages.push(ops); y=PH-MT; top=true; };
+    const room = () => y - MB;
+    const text = (pieces, x0, base, st, color) => pieces.forEach(p=>{ const fs=p.sub?st.fs*0.7:st.fs, f=p.b?(p.i?'F4':'F2'):(p.i?'F3':'F1');
+      ops.push('BT '+rgb(color||st.color,'rg')+' /'+f+' '+fs.toFixed(2)+' Tf '+(x0+p.x).toFixed(2)+' '+(base-(p.sub?st.fs*0.18:0)).toFixed(2)+' Td ('+esc(p.text)+') Tj ET'); });
+    const rect = (x, yb, w, h, c) => ops.push(rgb(c,'rg')+' '+x.toFixed(2)+' '+yb.toFixed(2)+' '+w.toFixed(2)+' '+h.toFixed(2)+' re f');
+    const line = (x1,y1,x2,y2) => ops.push(rgb(GRID,'RG')+' 0.4 w '+x1.toFixed(2)+' '+y1.toFixed(2)+' m '+x2.toFixed(2)+' '+y2.toFixed(2)+' l S');
+    const space = h => { if(h>room()) newPage(); else y-=h; };
+    function para(s, st, o={}){
+      const ind = o.ind||0, lines = wrap(opdRich(s), W-ind, st);
+      if(!top && st.before) { if(st.before >= room()) newPage(); else y -= st.before; }
+      const keep = o.keepNext ? 2 : 1;
+      if(lines.length*st.lead > room() && Math.min(lines.length,keep)*st.lead > room()) newPage();
+      lines.forEach((L,k)=>{
+        if(st.lead > room()) newPage();
+        if(k===0 && o.bullet){ text([{text:'•', x:0, w:0}], ML+(o.bulletX||2), y-st.fs, st); }
+        text(L, ML+ind, y-st.fs, st, o.color); y -= st.lead; top=false;
+      });
+      if(st.after) y -= st.after;
+    }
+    function table(rows, widths, shade){
+      const pad=6, vp=2.5, st=ST.B;
+      rows.forEach(r=>{
+        const cells = r.map((c,i)=>wrap(opdRich(c), widths[i]-2*pad, st));
+        const h = Math.max(...cells.map(c=>Math.max(1,c.length)))*st.lead + 2*vp;
+        if(h > room()) newPage();
+        const X0 = ML + (W - 2*FP - widths.reduce((a,b)=>a+b,0))/2, TW = widths.reduce((a,b)=>a+b,0);   // reportlab centres a table in the frame
+        let x=X0; const yt=y;
+        widths.forEach((w,i)=>{ if(shade.includes(i)) rect(x, yt-h, w, h, LIGHT); x+=w; });
+        x=X0; cells.forEach((c,i)=>{ c.forEach((L,k)=>text(L, x+pad, yt-vp-st.fs-k*st.lead, st)); x+=widths[i]; });
+        x=X0; line(X0, yt, X0+TW, yt); line(X0, yt-h, X0+TW, yt-h); line(X0, yt, X0, yt-h); widths.forEach(w=>{ x+=w; line(x, yt, x, yt-h); });
+        y -= h; top=false;
+      });
+    }
+    function bar(s){
+      const st=ST.BAR, lines=wrap(opdRich(s), W-12, st), h=lines.length*st.lead+6;
+      if(h + 3*ST.B.lead > room()) newPage();
+      rect(ML-FP, y-h, W, h, TEAL); lines.forEach((L,k)=>text(L, ML-FP+6, y-3-st.fs-k*st.lead, st)); y-=h; top=false;
+    }
+    const bullets = (items) => (items||[]).forEach(t=>para(t, ST.B, {ind:10, bullet:true}));
+    const P = (s, k='B', o) => para(s, ST[k], o);
+    newPage();
+    P(J.title||'Case summary', 'T'); P(J.subtitle || OPD_HOSPITAL, 'S'); y-=4;
+    if((J.header||[]).length) table(J.header.map(r=>[ox(r[0]), String(r[1]==null?'':r[1])]), [38*MM, W-38*MM], [0]);
+    const ic = J.initial_consult;
+    if(ic){
+      if(ic.vitals){ y-=3; P('<b>Vitals:</b> '+ic.vitals); }
+      if(ic.hpi && ic.hpi.length){ P('History of Present Illness', 'H', {keepNext:true}); ic.hpi.forEach(t=>{ P(t); y-=2; }); }
+      (ic.sections||[]).forEach(([t,ps])=>{ P(ox(t), 'H', {keepNext:true}); (ps||[]).forEach(x=>P(x)); });
+      if(ic.checklist && ic.checklist.length){ P(ox(ic.checklist_title||'Features Elicited'), 'H', {keepNext:true}); const it=ic.checklist.concat(ic.checklist.length%2?['']:[]); const rows=[]; for(let i=0;i<it.length;i+=2) rows.push([it[i],it[i+1]]); table(rows, [W/2, W/2], []); }
+      if(ic.mse_table && ic.mse_table.length){ P('Mental Status Examination', 'H', {keepNext:true}); table(ic.mse_table.map(r=>[ox(r[0]), r[1], ox(r[2]), r[3]]), [27*MM, 74*MM, 30*MM, 51*MM], [0,2]); }
+      else if(ic.mse_notes && ic.mse_notes.length) P('Mental Status Examination', 'H', {keepNext:true});
+      (ic.mse_notes||[]).forEach(t=>P(t));
+      (ic.objective_extra||[]).forEach(t=>P(t));
+      if(ic.diagnosis){ P('Diagnosis', 'H', {keepNext:true}); P(ic.diagnosis); }
+      if(ic.assessment) P(ic.assessment); if(ic.risk) P(ic.risk);
+      if(ic.plan && ic.plan.length){ P('Plan of Management', 'H', {keepNext:true}); bullets(ic.plan); }
+      if(ic.disposition){ P('Disposition', 'H', {keepNext:true}); P(ic.disposition); }
+    }
+    const vs = J.visits||[];
+    if(vs.length && ic && J.visits_on_new_page!==false) newPage();
+    vs.forEach(v=>{
+      space(4); bar(v.header||''); y-=2;
+      P('<b>Vitals:</b> '+(v.vitals||'—'));
+      if(v.subjective && v.subjective.length){ P('Subjective', 'L', {keepNext:true}); bullets(v.subjective); }
+      if(v.mse){ P('Objective (MSE)', 'L', {keepNext:true}); P(v.mse); }
+      (v.objective_extra||[]).forEach(t=>P(t));
+      if(v.assessment){ P('Assessment', 'L', {keepNext:true}); P(v.assessment); }
+      if(v.plan && v.plan.length){ P('Plan', 'L', {keepNext:true}); bullets(v.plan); }
+    });
+    const fn = J.footnote===undefined ? '[Brackets] = unclear in the chart; verify against the original. Identifying details omitted.' : J.footnote;
+    if(fn){ space(4); P(fn, 'N'); }
+    // footer on every page
+    const foot = 'Confidential clinical document'+(J.prepared_by ? ' · Prepared by '+J.prepared_by : '');
+    pages.forEach((o,i)=>{ ops=o; const st={fs:7.5, lead:9, color:GREY};
+      text([{text:foot, x:0}], 14*MM, 7*MM, st); const pg='Page '+(i+1); text([{text:pg, x:0}], 196*MM - tw(pg,false,7.5), 7*MM, st); });
+    return write(pages, opdPlain(J.title||'Case summary'));
+  }
+  function write(pages, title){
+    const objs=[]; const add = s => { objs.push(s); return objs.length; };
+    const cat = add(''), pagesId = add('');
+    const fonts = ['Helvetica','Helvetica-Bold','Helvetica-Oblique','Helvetica-BoldOblique'].map(n=>add('<< /Type /Font /Subtype /Type1 /BaseFont /'+n+' /Encoding /WinAnsiEncoding >>'));
+    const kids = pages.map(o=>{ const s=o.join('\n'); const c=add('<< /Length '+s.length+' >>\nstream\n'+s+'\nendstream');
+      return add('<< /Type /Page /Parent '+pagesId+' 0 R /MediaBox [0 0 '+PW.toFixed(2)+' '+PH.toFixed(2)+'] /Resources << /Font << /F1 '+fonts[0]+' 0 R /F2 '+fonts[1]+' 0 R /F3 '+fonts[2]+' 0 R /F4 '+fonts[3]+' 0 R >> >> /Contents '+c+' 0 R >>'); });
+    objs[cat-1] = '<< /Type /Catalog /Pages '+pagesId+' 0 R >>';
+    objs[pagesId-1] = '<< /Type /Pages /Kids ['+kids.map(k=>k+' 0 R').join(' ')+'] /Count '+kids.length+' >>';
+    const info = add('<< /Title ('+esc(title)+') /Producer (PsychInterview) >>');
+    let out='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n'; const offs=[];
+    objs.forEach((o,i)=>{ offs.push(out.length); out += (i+1)+' 0 obj\n'+o+'\nendobj\n'; });
+    const x = out.length;
+    out += 'xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n'+offs.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+(objs.length+1)+' /Root '+cat+' 0 R /Info '+info+' 0 R >>\nstartxref\n'+x+'\n%%EOF\n';
+    const b=new Uint8Array(out.length); for(let i=0;i<out.length;i++) b[i]=out.charCodeAt(i)&255; return b;
+  }
+  return { make, wrap, tw };
+})();
+if (typeof module !== 'undefined') module.exports = Object.assign(module.exports||{}, { OpdPDF });
+
 /* ---------- Google Docs and Slides export: the app's Google sign-in key (an OAuth client ID, which is not a secret).
    Leave it empty to hide the Google buttons. ---------- */
 const GOOGLE_CLIENT_ID = '1068943143553-1gs63rn2kklavbpoe8krsg652o81av0u.apps.googleusercontent.com';
@@ -3083,8 +3639,77 @@ const DocxGen = (() => {
     return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">`+
       prop(2,'CaseAppKind',kind)+prop(3,'CaseAppPrint',textPrint(docXml))+(layout?prop(9999,'CaseAppLayout',layout):'')+chunks.map((c,i)=>prop(4+i,'CaseAppData'+String(i).padStart(3,'0'),c)).join('')+`</Properties>`;
   }
+  /* ---- OPD note and OPD case summary in Word: drawn from the same case JSON as the PDF (A4, compact, teal) ---- */
+  const OA = { w:11909, h:16834, l:794, r:794, t:624, b:680 }, OCW = OA.w - OA.l - OA.r;
+  const OC = { head:'1F4E5F', label:'EEF4F6', line:'B8C7CC', grey:'555555' }, OSZ = 18;
+  const opRuns = (s, o={}) => opdRich(s).map(r=>({text:r.text, b:r.b||o.b, i:r.i||o.i, color:o.color, sz:r.sub?Math.round((o.sz||OSZ)*0.7):(o.sz||OSZ)}));
+  function opP(s, o={}){
+    const pp = (o.keepNext?'<w:keepNext/>':'')+(o.pageBreak?'<w:pageBreakBefore/>':'')+(o.shade?`<w:shd w:val="clear" w:color="auto" w:fill="${o.shade}"/>`:'')+
+      `<w:spacing w:before="${o.before||0}" w:after="${o.after==null?0:o.after}" w:line="${o.line||268}" w:lineRule="auto"/>`+(o.ind?`<w:ind w:left="${o.ind}" w:hanging="${o.hang||0}"/>`:'')+(o.tabs?`<w:tabs><w:tab w:val="left" w:pos="${o.ind}"/></w:tabs>`:'');
+    return `<w:p><w:pPr>${pp}</w:pPr>${(o.pre||[]).concat(opRuns(s,o)).map(run).join('')}</w:p>`;
+  }
+  const opH = t => opP(ox(t), {b:true, color:OC.head, sz:20, keepNext:true, before:100, after:40});
+  const opL = t => opP(ox(t), {b:true, color:OC.head, sz:18, keepNext:true, before:40, after:20});
+  const opBullet = s => opP(s, {ind:200, hang:160, tabs:true, pre:[{text:'•\t', sz:OSZ}]});
+  function opTable(rows, widths, shade){
+    const bd = `<w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(b=>`<w:${b} w:val="single" w:sz="4" w:space="0" w:color="${OC.line}"/>`).join('')}</w:tblBorders>`;
+    const c = (w, s, fill) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${fill?`<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>`:''}</w:tcPr>${opP(s)}</w:tc>`;
+    return `<w:tbl><w:tblPr><w:tblW w:w="${OCW}" w:type="dxa"/>${bd}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${widths.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>`+
+      rows.map(r=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${r.map((s,i)=>c(widths[i], s, shade.includes(i)?OC.label:null)).join('')}</w:tr>`).join('')+`</w:tbl>`;
+  }
+  const mm = n => Math.round(n*56.693);
+  function buildSummary(J){
+    const B=[];
+    B.push(opP(J.title||'Case summary', {b:true, sz:28, line:240}));
+    B.push(opP(J.subtitle||OPD_HOSPITAL, {sz:17, color:OC.grey, after:80}));
+    if((J.header||[]).length) B.push(opTable(J.header.map(r=>[ox(r[0]), String(r[1])]), [mm(38), OCW-mm(38)], [0]));
+    const ic=J.initial_consult;
+    if(ic){
+      if(ic.vitals) B.push(opP('<b>Vitals:</b> '+ic.vitals, {before:60}));
+      if(ic.hpi && ic.hpi.length){ B.push(opH('History of Present Illness')); ic.hpi.forEach(t=>B.push(opP(t, {after:40}))); }
+      (ic.sections||[]).forEach(([t,ps])=>{ B.push(opH(t)); (ps||[]).forEach(x=>B.push(opP(x))); });
+      if(ic.checklist && ic.checklist.length){ B.push(opH(ic.checklist_title||'Features Elicited')); const it=ic.checklist.concat(ic.checklist.length%2?['']:[]), rows=[]; for(let i=0;i<it.length;i+=2) rows.push([it[i], it[i+1]]); B.push(opTable(rows, [Math.floor(OCW/2), OCW-Math.floor(OCW/2)], [])); }
+      if(ic.mse_table && ic.mse_table.length){ B.push(opH('Mental Status Examination')); B.push(opTable(ic.mse_table.map(r=>[ox(r[0]), r[1], ox(r[2]), r[3]]), [mm(27), mm(74), mm(30), OCW-mm(131)], [0,2])); }
+      else if(ic.mse_notes && ic.mse_notes.length) B.push(opH('Mental Status Examination'));
+      (ic.mse_notes||[]).forEach(t=>B.push(opP(t)));
+      (ic.objective_extra||[]).forEach(t=>B.push(opP(t)));
+      if(ic.diagnosis){ B.push(opH('Diagnosis')); B.push(opP(ic.diagnosis)); }
+      if(ic.assessment) B.push(opP(ic.assessment)); if(ic.risk) B.push(opP(ic.risk));
+      if(ic.plan && ic.plan.length){ B.push(opH('Plan of Management')); ic.plan.forEach(t=>B.push(opBullet(t))); }
+      if(ic.disposition){ B.push(opH('Disposition')); B.push(opP(ic.disposition)); }
+    }
+    (J.visits||[]).forEach((v,k)=>{
+      B.push(opP(v.header||'', {b:true, color:'FFFFFF', sz:20, shade:OC.head, keepNext:true, before:k===0&&ic?0:80, after:40, pageBreak:k===0 && !!ic && J.visits_on_new_page!==false}));
+      B.push(opP('<b>Vitals:</b> '+(v.vitals||'—'), {keepNext:true}));
+      if(v.subjective && v.subjective.length){ B.push(opL('Subjective')); v.subjective.forEach(t=>B.push(opBullet(t))); }
+      if(v.mse){ B.push(opL('Objective (MSE)')); B.push(opP(v.mse)); }
+      (v.objective_extra||[]).forEach(t=>B.push(opP(t)));
+      if(v.assessment){ B.push(opL('Assessment')); B.push(opP(v.assessment)); }
+      if(v.plan && v.plan.length){ B.push(opL('Plan')); v.plan.forEach(t=>B.push(opBullet(t))); }
+    });
+    if(J.footnote) B.push(opP(ox(J.footnote), {sz:15, color:OC.grey, before:120}));
+    const sect = `<w:sectPr><w:footerReference w:type="default" r:id="rId2"/><w:pgSz w:w="${OA.w}" w:h="${OA.h}"/><w:pgMar w:top="${OA.t}" w:right="${OA.r}" w:bottom="${OA.b}" w:left="${OA.l}" w:header="340" w:footer="397" w:gutter="0"/></w:sectPr>`;
+    return wrapDoc(B.join('')+sect);
+  }
+  /* footer: "Confidential clinical document · Prepared by …" on the left, page number on the right */
+  function opFooter(by){
+    const rp = '<w:rPr><w:rFonts w:ascii="Helvetica" w:hAnsi="Helvetica"/><w:color w:val="808080"/><w:sz w:val="15"/><w:szCs w:val="15"/></w:rPr>';
+    const t = s => `<w:r>${rp}<w:t xml:space="preserve">${esc(s)}</w:t></w:r>`, fld = f => `<w:r>${rp}<w:fldChar w:fldCharType="begin"/></w:r><w:r>${rp}<w:instrText xml:space="preserve"> ${f} </w:instrText></w:r><w:r>${rp}<w:fldChar w:fldCharType="separate"/></w:r><w:r>${rp}<w:t>1</w:t></w:r><w:r>${rp}<w:fldChar w:fldCharType="end"/></w:r>`;
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr ${W}><w:p><w:pPr><w:tabs><w:tab w:val="right" w:pos="${OCW}"/></w:tabs>${rp}</w:pPr>${t('Confidential clinical document'+(by?' · Prepared by '+by:''))}<w:r>${rp}<w:tab/></w:r>${t('Page ')}${fld('PAGE')}</w:p></w:ftr>`;
+  }
+  const OSTYLES = () => STYLES.replace(/w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/, 'w:ascii="Helvetica" w:hAnsi="Helvetica" w:eastAsia="Helvetica" w:cs="Helvetica"');
+  function opdFiles(doc, kind, data, by){
+    const ct = CT.replace('</Types>','<Override PartName="/docProps/custom.xml" ContentType="application/vnd.openxmlformats-officedocument.custom-properties+xml"/></Types>');
+    const rels = RELS.replace('</Relationships>','<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/custom-properties" Target="docProps/custom.xml"/></Relationships>');
+    return zip([['[Content_Types].xml',ct],['_rels/.rels',rels],['word/_rels/document.xml.rels',DOCRELS],['word/document.xml',doc],['word/styles.xml',OSTYLES()],['word/footer1.xml',opFooter(by)],['docProps/custom.xml',customProps(kind,data,doc)]]);
+  }
+  /* one visit (kind op, reopens as that note) or several (kind opcourse, reopens as separate notes); o = {deid, preparedBy} */
+  const opdDoc = (list, o={}) => { const J=opdCaseJSON(list, o), doc=buildSummary(J);
+    return list.length===1 && !o.asCourse ? opdFiles(doc, 'op', list[0], o.preparedBy) : opdFiles(doc, 'opcourse', { visits:list }, o.preparedBy); };
+  const course = (list, o) => opdDoc(list, {...(o||{}), asCourse:true});
   function build(d, kind, ex){
     ex = ex || {};
+    if(kind==='op') return opdDoc([d], ex);
     if((kind||'case')==='case'){
       const protocol = ex.layout==='protocol';
       const built = protocol ? buildProtocol(d, ex) : { xml: buildDocument(d, 'case', ex), nums:[] };
@@ -3110,7 +3735,7 @@ const DocxGen = (() => {
     }
     return zip([['[Content_Types].xml',CT],['_rels/.rels',RELS],['word/_rels/document.xml.rels',DOCRELS],['word/document.xml',buildDocument(d, kind)],['word/styles.xml',STYLES],['word/footer1.xml',FOOTER]]);
   }
-  return { build, textPrint, zip };
+  return { build, textPrint, zip, course };
 })();
 if (typeof module !== 'undefined') module.exports = DocxGen;
 
@@ -3201,12 +3826,13 @@ const DocxImport = (() => {
     let xml; try{ xml = await readPart(buf, 'docProps/custom.xml'); }catch(e){ return null; }
     const doc = new DOMParser().parseFromString(xml, 'application/xml');
     const props = {}; Array.from(doc.getElementsByTagName('*')).filter(n=>n.localName==='property').forEach(p=>{ props[p.getAttribute('name')] = p.textContent; });
-    if(!props.CaseAppKind || !SCHEMAS[props.CaseAppKind]) return null;
+    if(!props.CaseAppKind || !(SCHEMAS[props.CaseAppKind] || props.CaseAppKind==='opcourse')) return null;
     const json = Object.keys(props).filter(k=>/^CaseAppData\d+$/.test(k)).sort().map(k=>props[k]).join('');
     let data; try{ data = JSON.parse(json); }catch(e){ return null; }
     let edited = false;
     try{ const docXml = await readPart(buf, 'word/document.xml'); edited = !!props.CaseAppPrint && DocxGen.textPrint(docXml)!==props.CaseAppPrint; }catch(e){}
     splitLegacyPatient(data); (data.rows||[]).forEach(splitLegacyPatient);
+    if(props.CaseAppKind==='opcourse'){ const v=(Array.isArray(data.visits)?data.visits:[]).filter(x=>x && typeof x==='object'); v.forEach(splitLegacyPatient); return { kind:'opcourse', layout:'', data:{visits:v}, filled:v.length, missed:[], edited }; }
     return { kind:props.CaseAppKind, layout:props.CaseAppLayout||'', data, filled:Object.keys(data).length, missed:[], edited };
   }
   /* Handover: read the printed table (it may have been typed into in Word); the hidden copy supplies what the table doesn't show */
@@ -3261,7 +3887,7 @@ const DocxImport = (() => {
     const body = doc.getElementsByTagNameNS(NS,'body')[0]; if(!body) throw new Error('not-docx');
     const firstText = Array.from(doc.getElementsByTagNameNS(NS,'p')).slice(0,8).map(paraText).join(' ');
     if(/^\s*on-call handover/i.test(firstText)){ const r=await handoverFrom(buf, null); if(r) return r; }
-    if(/medical certificate|clinical abstract|my safety plan|case presentation protocol/i.test(firstText)) throw new Error('letter-stripped');
+    if(/medical certificate|clinical abstract|my safety plan|case presentation protocol|^\s*opd (progress note|initial consult|note)|case summary: opd/i.test(firstText)) throw new Error('letter-stripped');
     const kind = /discharge summary/i.test(firstText) ? 'dc' : /progress note/i.test(firstText) ? 'pn' : 'case';
     const SECS = SCHEMAS[kind].sections;
     const d={}, miss=[]; let sec=null, filled=0;
@@ -3338,7 +3964,7 @@ const DocxImport = (() => {
 /* ---------- App ---------- */
 (function(){
   const KEY='psyCaseApp.v1';
-  const VERSION='November 13, 2026';
+  const VERSION='December 7, 2026';
   const $ = (s,el=document)=>el.querySelector(s);
   const h = s => String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const FIELDS = {}; Object.keys(SCHEMAS).forEach(k=>FIELDS[k]={});
@@ -3391,12 +4017,12 @@ const DocxImport = (() => {
   function toast(t, act, fn){ document.querySelectorAll('.toast').forEach(x=>x.remove()); const el=document.createElement('div'); el.className='toast'; el.setAttribute('role','status'); el.textContent=t; if(act){ el.classList.add('act'); const b=document.createElement('button'); b.textContent=act; b.onclick=()=>{ el.remove(); fn(); }; el.appendChild(b); } document.body.appendChild(el); setTimeout(()=>el.remove(), act?15000:3600); }
   const R = () => store.cases[cur];
   const D = () => R().data;
-  const SECS = rec => SCHEMAS[(rec||R()).kind].sections;
+  const SECS = rec => { rec=rec||R(); return rec.kind==='op' ? opdSections(rec.data) : SCHEMAS[rec.kind].sections; };
   const newId = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   const when = t => new Date(t).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'});
   const progress = rec => SECS(rec).filter(s=>sectionStarted(s,rec.data)).length;
   const recTitle = rec => rec.kind==='ho' ? ((str(rec.data.unit)||'On-call handover')+', '+(rec.data.rows||[]).length+' patient'+((rec.data.rows||[]).length===1?'':'s')) : str(rec.data.patient) || str(rec.data.patientName) || ('Untitled '+SCHEMAS[rec.kind].name.toLowerCase());
-  const recKind = rec => rec.kind==='pn' ? ('Progress note'+(str(rec.data.hday)?', hospital day '+str(rec.data.hday):'')) : rec.kind==='dc' ? ('Discharge summary'+(str(rec.data.dischargeDate)?', '+str(rec.data.dischargeDate):'')) : rec.kind==='mc' ? ('Medical certificate'+(str(rec.data.certDate)?', '+str(rec.data.certDate):'')) : rec.kind==='ca' ? ('Clinical abstract'+(str(rec.data.dateIssued)?', '+str(rec.data.dateIssued):'')) : rec.kind==='ho' ? ('Handover sheet'+(str(rec.data.hoDate)?', '+str(rec.data.hoDate):'')) : rec.kind==='sp' ? ('Safety plan'+(str(rec.data.spDate)?', '+str(rec.data.spDate):'')) : 'Case';
+  const recKind = rec => rec.kind==='pn' ? ('Progress note'+(str(rec.data.hday)?', hospital day '+str(rec.data.hday):'')) : rec.kind==='dc' ? ('Discharge summary'+(str(rec.data.dischargeDate)?', '+str(rec.data.dischargeDate):'')) : rec.kind==='mc' ? ('Medical certificate'+(str(rec.data.certDate)?', '+str(rec.data.certDate):'')) : rec.kind==='ca' ? ('Clinical abstract'+(str(rec.data.dateIssued)?', '+str(rec.data.dateIssued):'')) : rec.kind==='ho' ? ('Handover sheet'+(str(rec.data.hoDate)?', '+str(rec.data.hoDate):'')) : rec.kind==='sp' ? ('Safety plan'+(str(rec.data.spDate)?', '+str(rec.data.spDate):'')) : rec.kind==='op' ? (opdVisitName(rec.data)+(str(rec.data.datetime)?', '+str(rec.data.datetime):'')) : 'Case';
 
   /* ----- App Store version: monthly subscription (window.PINative from js/native.js). The website has no limit.
      Free users can add PINative.FREE_LIMIT patients; the sample patient does not count. Nothing is ever locked:
@@ -3451,6 +4077,13 @@ const DocxImport = (() => {
   /* ----- What's new. Newest entry FIRST; id goes up by one each release (it is the key for the unseen badge).
      Add an entry on every release, with the cache number from sw.js as v. Types: feature (New), update (Improved), fix (Fixed). ----- */
   const CHANGELOG=[
+    {id:27, v:'v44', date:'2026-12-07', title:'OPD notes and case summaries', items:[
+      ['feature','New OPD note on the home screen, for an initial consult or a follow-up. Follow-ups start from the patient\'s last OPD note, case or progress note, so the name, diagnosis and medicines carry over.'],
+      ['feature','Scan a handwritten chart page with the iPad\'s own Scan Text (offline; the page stays on the iPad) and tap Sort into note: vital signs, chief complaint, S/O/A/P, diagnosis, medicines and follow-up go to their sections. Lines it cannot place stay in the box, and every scanned medicine is marked [check] until you compare it with the chart.'],
+      ['feature','Import from Claude: send chart photos in a Claude chat, ask for the case JSON, and paste it in. Every visit becomes its own OPD note.'],
+      ['feature','Export one visit or the whole OPD course as a case summary: PDF in the compact teal layout, Word file, or text to copy. The patient is shown by initials unless you choose otherwise.'],
+      ['feature','Before an OPD file leaves the iPad, a privacy check lists phone numbers, ID and record numbers, addresses, birth dates, workplaces and names of relatives, so you can change them first.']
+    ]},
     {id:26, v:'v43', date:'2026-11-13', title:'Rating scales that add themselves up', items:[
       ['feature','PHQ-9 and GAD-7 are now in the case (6. Psychiatric review of systems) and in the progress note (2. Objective). Tap the score for each item as the patient answered it; the app adds the total and names the range, such as 14 of 27, moderate. Both are optional.'],
       ['feature','The total prints in the Word file and shows as a number on the slides. A new progress note shows the last documented score, so you can follow the trend.'],
@@ -3553,6 +4186,7 @@ const DocxImport = (() => {
   const unseenNews = () => store.last.newsSeen==null ? CHANGELOG.slice(0,1) : CHANGELOG.filter(e=>e.id>store.last.newsSeen);
   const longDate = iso => new Date(iso+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
   const ICONS={
+    op:'<path d="M4.5 20.5v-12l7.5-5 7.5 5v12z"/><path d="M12 10v6M9 13h6"/>',
     case:'<rect x="6" y="4.5" width="12" height="16" rx="2"/><path d="M9.5 4.5v-1h5v1M9 10h6M9 13.5h6M9 17h3.5"/>',
     pn:'<path d="M5 19.5h14M7 15.5l8.8-8.8a1.6 1.6 0 0 1 2.3 2.3L9.3 17.8l-2.8.7z"/>',
     dc:'<path d="M10 4.5H7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3M14.5 8.5 18 12l-3.5 3.5M18 12H9.5"/>',
@@ -3575,6 +4209,8 @@ const DocxImport = (() => {
     {id:'new', k:'case', t:'New case', s:'Initial interview and MSE'},
     {id:'newpn', k:'pn', t:'Progress note', s:'Follow-up visit'},
     {id:'newdc', k:'dc', t:'Discharge summary', s:'End of admission'},
+    {g:'Outpatient (OPD)'},
+    {id:'newop', k:'op', t:'OPD note', s:'Consult or follow-up; scan a chart page'},
     {g:'On call'},
     {id:'newho', k:'ho', t:'Handover sheet', s:'Active inpatients on one page'},
     {g:'Documents for the patient'},
@@ -3582,7 +4218,7 @@ const DocxImport = (() => {
     {id:'newca', k:'ca', t:'Clinical abstract', s:'For claims, referrals and transfers'},
     {id:'newsp', k:'sp', t:'Safety plan', s:'Six steps the patient takes home'}
   ];
-  const KIND_PLURAL={case:'Cases', pn:'Progress notes', dc:'Discharge summaries', ho:'Handovers', mc:'Certificates', ca:'Abstracts', sp:'Safety plans'};
+  const KIND_PLURAL={case:'Cases', pn:'Progress notes', dc:'Discharge summaries', ho:'Handovers', mc:'Certificates', ca:'Abstracts', sp:'Safety plans', op:'OPD notes'};
   let homeQ='', homeK='all';
 
   /* ----- look: theme and text size, remembered in store.last (theme: undefined/'auto' = match the device; textSize: index into SIZES) ----- */
@@ -3698,7 +4334,7 @@ const DocxImport = (() => {
     const doc = (c,i,n) => `<div ${attrs(c).replace('class="','class="doc ')}${n>PT_SHOW && i>=6?' data-extra="1"':''}><button class="open" data-open="${c.id}"><i class="kic">${ic(c.kind)}</i>
                 <span class="who"><strong>${h(recKind(c))}</strong><span>Edited ${h(when(c.updated))}${expTag(c)}</span></span>${meter(c)}</button>${bin(c)}</div>`;
     const group = (g,gi) => { const lead=g.recs.find(c=>c.kind==='case')||g.recs[0], mrn=str((g.recs.find(c=>str(c.data.mrn))||lead).data.mrn), src=g.recs.filter(c=>c.kind==='case'||c.kind==='pn').sort((a,b)=>b.updated-a.updated)[0];
-      const counts=Object.keys(KIND_PLURAL).map(k=>{ const n=g.recs.filter(c=>c.kind===k).length; return n===1 ? SCHEMAS[k].name.toLowerCase() : n ? n+' '+KIND_PLURAL[k].toLowerCase() : ''; }).filter(Boolean).join(', ');
+      const counts=Object.keys(KIND_PLURAL).map(k=>{ const n=g.recs.filter(c=>c.kind===k).length; return (n===1 ? SCHEMAS[k].name.toLowerCase() : n ? n+' '+KIND_PLURAL[k].toLowerCase() : '').replace(/\bopd\b/,'OPD'); }).filter(Boolean).join(', ');
       const cases=g.recs.filter(c=>c.kind==='case').length, extra=g.recs.length>PT_SHOW ? g.recs.length-6 : 0;
       return `<li class="pt" data-g="${gi}"><div class="pt-head"><i class="kic pt-ic">${ic('person')}</i>
                 <span class="who"><strong>${h(recTitle(lead))}</strong><span>${mrn?'MRN '+h(mrn)+'. ':''}${h(counts.charAt(0).toUpperCase()+counts.slice(1))}</span></span>
@@ -3759,6 +4395,7 @@ const DocxImport = (() => {
     $('#newca').onclick = chooseAbstractSource;
     $('#newho').onclick = newHandover;
     $('#newsp').onclick = chooseSafetySource;
+    $('#newop').onclick = chooseOPDSource;
     $('#imp').onclick = ()=>{ pickFile(importFile); }; wireLook(); wireSubCard();
     ['#news','#newsStrip','#newsLink'].forEach(q=>{ const b=$(q); if(b) b.onclick=renderNews; });
     document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openRec(b.dataset.open));
@@ -4041,7 +4678,7 @@ const DocxImport = (() => {
     for(const f of got){
       const ext=(f.name.split('.').pop()||'').toLowerCase();
       if(ext==='docx') await importFile(new File([f.bytes], f.name, {type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
-      else if(ext==='json') await backupOpen(new File([f.bytes], f.name, {type:'application/json'}));
+      else if(ext==='json'){ const txt=new TextDecoder().decode(f.bytes); if(opdParseJSON(txt)) opdImportJSON(txt, f.name); else await backupOpen(new File([f.bytes], f.name, {type:'application/json'})); }
       else if(ext==='pptx' || ext==='potx'){ if(await addMyTpl(f.name, f.bytes.buffer.slice(f.bytes.byteOffset, f.bytes.byteOffset+f.bytes.byteLength)) && !cur) renderHome(); }
       else toast('PsychInterview cannot open '+f.name+'.');
     }
@@ -4155,7 +4792,8 @@ const DocxImport = (() => {
   }
   async function importFile(file){
     const res = await readWord(file); if(!res) return;
-    if(res.kind==='case'){ if(!patientAllowed()) return; patientCounted(); }
+    if(res.kind==='opcourse'){ if(!patientAllowed()) return; patientCounted(); const t=Date.now(); res.data.visits.forEach((v,i)=>{ const id=newId()+'o'+i; store.cases[id]={id, kind:'op', created:t+i, updated:t+i, importedFrom:file.name, data:v}; }); persist(); renderHome(); toast(res.data.visits.length+' OPD visit'+(res.data.visits.length===1?'':'s')+' added from '+file.name+'.'); return; }
+    if(res.kind==='case' || (res.kind==='op' && res.data.visit==='Initial consult')){ if(!patientAllowed()) return; patientCounted(); }
     const id=newId();
     store.cases[id] = {id, kind:res.kind, created:Date.now(), updated:Date.now(), importedFrom:file.name, data:res.data};
     persist(); openRec(id);
@@ -4195,6 +4833,176 @@ const DocxImport = (() => {
     store.cases[id] = {id, kind:'pn', created:Date.now(), updated:Date.now(), source:label, prev:built.prev, lastMSE:built.lastMSE, data:built.data};
     persist(); openRec(id);
     if(label) toast('Started from '+label+'. Check the carried-over details.');
+  }
+
+  /* ----- OPD notes ----- */
+  const opNorm = s => String(s||"").toLowerCase().replace(/\s+/g," ").trim();
+  function chooseOPDSource(){
+    const list = Object.values(store.cases).filter(c=>['op','case','pn'].includes(c.kind)).sort((a,b)=>(a.kind==='op'?0:1)-(b.kind==='op'?0:1) || b.updated-a.updated);
+    sheet(`<h3>New OPD note</h3>
+      <p>For a follow-up, start from the patient's last OPD note, case or progress note: name, diagnosis and medicines carry over. For a new patient, start blank.</p>
+      ${list.length?`<ul class="pick">${list.map(c=>`<li><button data-src="${c.id}"><strong>${h(recTitle(c))}</strong><span>${h(recKind(c))}${c.kind!=='op' && str(c.data.datetime)?'. '+h(str(c.data.datetime)):''}</span></button></li>`).join('')}</ul>`:''}
+      <div class="tools"><button class="btn primary" data-blank>New patient (initial consult)</button><button class="btn" data-cj>Import from Claude</button><button class="btn" data-file>Choose Word file</button><button class="btn quiet" data-close>Cancel</button></div>`,
+    (s,close)=>{
+      s.querySelectorAll('[data-src]').forEach(b=>b.onclick=()=>{ close(); const src=store.cases[b.dataset.src]; createOPD(src.data, src.kind, recTitle(src)+' ('+lc(recKind(src))+')'); });
+      s.querySelector('[data-file]').onclick=()=>{ close(); pickFile(async f=>{ const res=await readWord(f); if(!res) return; if(!['op','case','pn'].includes(res.kind)){ toast('Choose an OPD note, case or progress note for this.'); return; } createOPD(res.data, res.kind, f.name); }); };
+      s.querySelector('[data-blank]').onclick=()=>{ close(); if(!patientAllowed()) return; patientCounted(); createOPD({}, 'blank', null); };
+      s.querySelector('[data-cj]').onclick=()=>{ close(); opdImportJSONSheet(); };
+      s.querySelector('[data-close]').onclick=close;
+    });
+  }
+  function createOPD(src, srcKind, label){
+    const built = opdFromSource(src, srcKind, new Date(), store.last.interviewer);
+    built.data.attending = built.data.attending || store.last.attending || '';
+    const id=newId();
+    store.cases[id] = {id, kind:'op', created:Date.now(), updated:Date.now(), source:label, prev:built.prev, autoDate:built.data.datetime, data:built.data};
+    persist(); openRec(id);
+    if(label) toast('Started from '+label+'. Check the carried-over details.');
+  }
+  /* Sort the scanned or pasted chart text into the note. Empty fields are filled; text goes under what is already there;
+     a one-line field that already holds something different is left alone and its line stays in the box. */
+  function sortScan(){
+    const d=D(), raw=str(d.scanRaw);
+    if(!raw){ toast('Scan or paste the chart text into the box first.'); return; }
+    if(/^\s*(```|\{)/.test(raw) && opdParseJSON(raw)){ const old=cur, blank=!['cc','hpi','interval','mseNarr','primaryDx','assessment'].some(k=>str(d[k])); d.scanRaw=''; touch(); if(opdImportJSON(raw, 'pasted case JSON', blank) && blank){ delete store.cases[old]; persist(); } return; }
+    const before = JSON.parse(JSON.stringify(d)), autoBefore = R().autoDate, res = sortChartText(raw), F=FIELDS.op, done=[], left=res.left.slice();
+    const note = (sid, what) => { const s=OPD_SECTIONS.find(x=>x.id===sid); const k=s.num+'. '+(s.id==='opHx'||s.id==='opS' ? 'History / subjective' : s.title); const e=done.find(x=>x.k===k); if(e){ if(!e.w.includes(what)) e.w.push(what); } else done.push({k, w:[what], i:OPD_SECTIONS.indexOf(s)}); };
+    const secOf = id => OPD_SECTIONS.find(s=>s.fields.some(f=>f.id===id)).id;
+    // today's date was filled in when the note was started; a date on the chart page replaces it
+    if(res.set.datetime && R().autoDate && d.datetime===R().autoDate){ d.datetime=''; delete R().autoDate; }
+    if(res.radio.visit && !d.visit) d.visit = res.radio.visit;
+    if(res.radio.visit && d.visit && res.radio.visit!==d.visit) left.push('Visit: '+res.radio.visit+' (this note is set to '+d.visit+')');
+    const fu = d.visit==='Follow-up';
+    // follow-up notes have no history section, initial consults no "since the last visit": move the text to the one shown
+    if(fu){ ['cc','hpi'].forEach(k=>{ if(res.set[k]){ res.set.interval = [k==='cc'?'c/o '+res.set[k]:res.set[k], res.set.interval].filter(Boolean).join('\n'); delete res.set[k]; } }); }
+    else if(res.set.interval){ res.set.hpi = [res.set.hpi, res.set.interval].filter(Boolean).join('\n'); delete res.set.interval; }
+    Object.entries(res.set).forEach(([k,v])=>{
+      const f=F[k]; if(!f) return;
+      if(f.t==='text'){ if(!str(d[k])) { d[k]=v; note(secOf(k), f.label); } else if(opNorm(d[k])!==opNorm(v)) left.push(f.label+': '+v+'  (kept: '+str(d[k])+')'); return; }
+      d[k] = str(d[k]) ? str(d[k])+'\n'+v : v; note(secOf(k), f.label);
+    });
+    Object.entries(res.radio).forEach(([k,v])=>{ if(k==='visit') return;
+      if(/__d$/.test(k)){ if(!str(d[k])) d[k]=v; return; }
+      if(!d[k]){ d[k]=v; note(secOf(k), F[k].label); } else if(d[k]!==v) left.push(F[k].label+': '+v+'  (kept: '+d[k]+')'); });
+    Object.entries(res.radios).forEach(([k,o])=>{ d[k]=d[k]||{}; Object.entries(o).forEach(([kk,v])=>{ if(!d[k][kk]){ d[k][kk]=v; note(secOf(k), F[k].label); } }); });
+    Object.entries(res.parts).forEach(([k,o])=>{ d[k]=d[k]||{}; Object.entries(o).forEach(([kk,v])=>{ if(!str(d[k][kk])){ d[k][kk]=v; note(secOf(k), kk); } }); });
+    const vs=Object.entries(res.vitals); if(vs.length){ d.vitals=d.vitals||{}; vs.forEach(([k,v])=>{ if(!str(d.vitals[k])){ d.vitals[k]=v; note('opVit', k); } else if(opNorm(d.vitals[k])!==opNorm(v)) left.push(k+' '+v+'  (kept: '+str(d.vitals[k])+')'); }); }
+    if(res.meds.length){ const rows=(d.meds||[]).filter(r=>r.some(c=>str(c))), key=r=>opNorm(r[0]).split(' ')[0];
+      // the chart page is today's prescription: it replaces a carried-over line of the same medicine
+      res.meds.forEach(m=>{ const i=rows.findIndex(r=>key(r) && key(r)===key(m) && !/\[check\]/.test(r[3]||'')); if(i>=0) rows[i]=m; else rows.push(m); });
+      d.meds = rows; note('opP', res.meds.length+' medicine'+(res.meds.length===1?'':'s')+' (check each)'); }
+    if(!done.length){ Object.assign(d, before); toast('Nothing could be sorted. Add labels such as "BP", "S/", "O/", "A/", "P/", "Dx" or "f/u" at the start of lines, or move the text yourself.'); return; }
+    done.sort((a,b)=>a.i-b.i);
+    d.scanDone = [str(d.scanDone), raw].filter(Boolean).join('\n\n— next page —\n\n');
+    d.scanRaw = left.join('\n');
+    touch(); renderRail(); renderSection();
+    sheet(`<h3>Sorted into the note</h3>
+      <ul class="sorted">${done.map(x=>`<li><strong>${h(x.k)}</strong><span>${h(x.w.join(', '))}</span></li>`).join('')}</ul>
+      ${left.length?`<p><strong>${left.length} line${left.length===1?' was':'s were'} not placed</strong> and ${left.length===1?'is':'are'} still in the box. Move ${left.length===1?'it':'them'} yourself or delete ${left.length===1?'it':'them'}.</p>`:''}
+      <p class="warn-box">Check every section against the chart, especially medicine names, doses and SI/HI. Scanned handwriting is often misread.</p>
+      <div class="tools"><button class="btn primary" data-close>Done</button><button class="btn" data-undo>Undo</button></div>`,
+      (s2,close)=>{ s2.querySelector('[data-close]').onclick=close; s2.querySelector('[data-undo]').onclick=()=>{ close(); Object.keys(d).forEach(k=>delete d[k]); Object.assign(d, before); if(autoBefore) R().autoDate=autoBefore; touch(); renderRail(); renderSection(); toast('Sorting undone. The chart text is back in the box.'); }; });
+  }
+  function scanToolsHTML(d){
+    return `<div class="tools scantools"><button class="btn primary" id="sortScan">Sort into note</button><button class="btn" id="scanHow">How to scan</button></div>
+      ${str(d.scanDone)?`<details class="scandone"><summary>Chart text already sorted (for checking)</summary><pre>${h(d.scanDone)}</pre><button class="btn quiet" id="scanClear">Clear this</button></details>`:''}`;
+  }
+  function scanHowSheet(){
+    sheet(`<h3>Putting a chart page into the note</h3>
+      <p><strong>Scan with this iPad</strong> (works offline; the page never leaves the iPad)</p>
+      <ol><li>Tap inside the Chart text box, then tap it again.</li><li>Choose <strong>Scan Text</strong> (on some iPads it is the camera button on the bar above the keyboard).</li><li>Hold the iPad over the page until the text is highlighted, then tap <strong>Insert</strong>.</li><li>Do the next page the same way, then tap <strong>Sort into note</strong>.</li></ol>
+      <p>Neat print reads well. Cursive, abbreviations and drug names are often misread, so correct them before sorting or in the sections after.</p>
+      <p><strong>Very messy pages: ask Claude</strong></p>
+      <p>Send the photos in a Claude chat and ask for the <em>case JSON</em>. Copy the reply, paste it into the box and tap Sort into note: every visit becomes its own OPD note. Photos sent to Claude leave this iPad, so follow your hospital's rules for patient information.</p>
+      <p class="small">The sorter knows line labels such as Date, Accompanied by, BP / T / PR / RR / O2 sat / Wt, CC, HPI, S/, O/ or MSE, A/ or Dx, P/ or Rx, Dispo and f/u. Lines it can't place stay in the box.</p>
+      <div class="tools end"><button class="btn primary" data-close>OK</button></div>`, (s2,close)=>{ s2.querySelector('[data-close]').onclick=close; });
+  }
+  /* Export: this visit or the whole OPD course, as PDF (case summary layout), Word or copy-paste text.
+     Initials by default; a privacy scan runs on the iPad before anything leaves it. */
+  function opdExportSheet(){
+    persist();
+    const rec=R(), d=D(), visits=Object.values(store.cases).filter(c=>c.kind==='op' && samePt(c.data, d)).sort((a,b)=>{ const x=opdTime(a.data), y=opdTime(b.data); return x!=null && y!=null ? x-y : a.created-b.created; });
+    const canHide = typeof CaseSlides!=='undefined' && !!str(d.patient), ini = canHide ? CaseSlides.deidentify(d,'initials').label : '';
+    const checks = JSON.stringify(visits.map(c=>c.data)).includes('[check]');
+    const st = { scope: visits.length>1 ? 'course' : 'one', as: canHide ? 'initials' : 'full' };   // initials every time: the full name is a deliberate choice
+    sheet(`<h3>Export</h3>
+      ${checks?`<p class="warn-box">Some medicine lines still say <strong>[check]</strong>. Compare them with the chart and remove the mark first.</p>`:''}
+      ${visits.length>1?`<div class="field"><span class="lab" id="l-sc">What to export</span><div class="seg" role="group" aria-labelledby="l-sc"><button data-sc="course" aria-pressed="true">Case summary (${visits.length} visits)</button><button data-sc="one" aria-pressed="false">This visit only</button></div></div>`:''}
+      ${canHide?`<div class="field"><span class="lab" id="l-wm">Show the patient as</span>
+        <div class="seg" role="group" aria-labelledby="l-wm">${[['initials','Initials ('+ini+')'],['alias','“Patient A”'],['full','Full name']].map(([k,t])=>`<button data-wm="${k}" aria-pressed="${st.as===k}">${h(t)}</button>`).join('')}</div>
+        <p class="warn-box" id="wmwarn"${st.as==='full'?'':' hidden'}>Full name and MRN: for the patient's chart only. Use initials for anything shared.</p></div>`:''}
+      <ul class="pick">
+        <li><button data-fmt="pdf"><strong>PDF</strong><span>Case summary layout, ready to print or send.</span></button></li>
+        <li><button data-fmt="docx"><strong>Word file</strong><span>Same layout, to edit first. Opens in this app again.</span></button></li>
+        <li><button data-fmt="text"><strong>Copy as text</strong><span>Plain text for the chart or a message.</span></button></li>
+      </ul>
+      <p class="small">A privacy check runs first. Use de-identified or practice cases only until the hospital's Data Protection Officer has reviewed this app.</p>
+      <div class="tools"><button class="btn quiet" data-close>Cancel</button></div>`,
+    (s2, close)=>{
+      s2.querySelector('[data-close]').onclick=close;
+      const seg = (attr, key) => s2.querySelectorAll('['+attr+']').forEach(b=>b.onclick=()=>{ st[key]=b.getAttribute(attr); s2.querySelectorAll('['+attr+']').forEach(x=>x.setAttribute('aria-pressed', x===b)); const w=s2.querySelector('#wmwarn'); if(w) w.hidden = st.as!=='full'; });
+      seg('data-sc','scope'); seg('data-wm','as');
+      s2.querySelectorAll('[data-fmt]').forEach(b=>b.onclick=()=>{
+        const list = (st.scope==='course' ? visits : [rec]).map(c=>{ const x={...c.data}; delete x.scanRaw; delete x.scanDone; return st.as!=='full' && canHide ? CaseSlides.deidentify(x, st.as).d : x; });
+        const flags = opdPrivacyScan(list.map(x=>({label: str(x.datetime)||'Undated visit', d:x})));
+        const go = () => opdMake(list, st, b.dataset.fmt, close, s2);
+        if(!flags.length) return go();
+        s2.querySelector('.sheet').innerHTML = `<h3>Check before sharing</h3>
+          <p>${flags.length} item${flags.length===1?'':'s'} may identify the patient or someone else. Change ${flags.length===1?'it':'them'} in the note (for example "her sister" instead of a name, "a barangay in Bataan" instead of the address), or export anyway if ${flags.length===1?'it is':'they are'} needed.</p>
+          <div class="tblwrap"><table class="info meds"><tr><th>Where</th><th>Text</th><th>Why</th></tr>${flags.slice(0,40).map(f=>`<tr><td>${h(f.where)}</td><td>${h(f.text)}</td><td>${h(f.why)}</td></tr>`).join('')}</table></div>
+          ${flags.length>40?`<p class="small">And ${flags.length-40} more.</p>`:''}
+          <p class="small">This check is an aid, not a guarantee. You remain responsible for the final read-through.</p>
+          <div class="tools"><button class="btn primary" data-close>Go back and fix</button><button class="btn" id="anyway">Export anyway</button></div>`;
+        s2.querySelector('[data-close]').onclick=close; s2.querySelector('#anyway').onclick=go;
+      });
+    });
+  }
+  async function opdMake(list, st, fmt, close, s2){
+    const deid = st.as!=='full', by = str(store.last.interviewer) || str((list[list.length-1]||{}).author);
+    const lead = list.slice().reverse().find(x=>str(x.patient)) || list[0] || {};
+    const one = list.length===1, dt = one ? opdTime(list[0]) : null;
+    const ymd = t => { const x=new Date(t); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); };
+    const base = String(fileBase({...lead, patient:str(lead.patient).replace(/\./g,'')},'op')).replace(/_+$/,'') || 'Patient';
+    const name = ext => one ? `${base}_${list[0].visit==='Initial consult'?'OPD_Consult':'OPD_FollowUp'}_${dt?ymd(dt):today()}.${ext}` : `Case_Summary_${base}_${today()}.${ext}`;
+    const J = opdCaseJSON(list, { deid, preparedBy: by });
+    const rid = cur;
+    if(fmt==='text'){
+      const t = opdCaseText(J);
+      let ok=false; try{ await navigator.clipboard.writeText(t); ok=true; }catch(e){}
+      s2.querySelector('.sheet').innerHTML = `<h3>${ok?'Copied':'Copy this text'}</h3>${ok?'<p>The summary is on the clipboard. Paste it where you need it.</p>':''}<textarea class="big copytext" readonly>${h(t)}</textarea><div class="tools"><button class="btn primary" data-close>Done</button></div>`;
+      s2.querySelector('[data-close]').onclick=close; if(!ok){ const ta=s2.querySelector('textarea'); ta.focus(); ta.select(); }
+      return;
+    }
+    const f = fmt==='pdf' ? { bytes: OpdPDF.make(J), name: name('pdf'), type:'application/pdf' } : { bytes: one ? DocxGen.build(list[0], 'op', { deid, preparedBy: by }) : DocxGen.course(list, { deid, preparedBy: by }), name: name('docx'), type: DOCX_TYPE };
+    s2.querySelector('.sheet').innerHTML = `<h3>${fmt==='pdf'?'PDF':'Word file'} ready</h3><p>${h(f.name)}</p><div class="tools"><button class="btn primary" id="wshare">Share</button><button class="btn quiet" data-close>Done</button></div>`;
+    s2.querySelector('[data-close]').onclick=close;
+    s2.querySelector('#wshare').onclick=async ()=>{ if(await saveFile(f.bytes, f.name, f.type, 'Created: '+f.name) && !deid && one) markExported(rid); };
+  }
+  /* Claude's case JSON (pasted or as a file) -> OPD notes */
+  function opdImportJSONSheet(){
+    sheet(`<h3>Import a case from Claude</h3>
+      <p>In a Claude chat, send the chart photos and ask for the <strong>case JSON</strong> (the opd-case-summary format). Paste it here, or choose the .json file.</p>
+      <textarea class="big" id="cj" placeholder='{"title": "Case Summary: …", "header": […], "visits": […]}'></textarea>
+      <div class="tools"><button class="btn primary" id="cjGo">Import</button><button class="btn" id="cjFile">Choose .json file</button><button class="btn quiet" data-close>Cancel</button></div>
+      <input type="file" id="cjPick" accept=".json,application/json,text/plain" hidden>`,
+    (s2, close)=>{
+      s2.querySelector('[data-close]').onclick=close;
+      const go = t => { const n=opdImportJSON(t, 'Claude case JSON'); if(n) close(); };
+      s2.querySelector('#cjGo').onclick=()=>go(s2.querySelector('#cj').value);
+      const pk=s2.querySelector('#cjPick'); s2.querySelector('#cjFile').onclick=()=>pk.click();
+      pk.onchange=()=>{ const f=pk.files&&pk.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>go(String(r.result)); r.readAsText(f); };
+    });
+  }
+  function opdParseJSON(t){ t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,''); const a=t.indexOf('{'), b=t.lastIndexOf('}'); if(a<0||b<a) return null; try{ return opdFromCaseJSON(JSON.parse(t.slice(a,b+1))); }catch(e){ return null; } }
+  function opdImportJSON(t, from, replacing){   // replacing: the empty note the JSON was pasted into, already counted
+    const vs = opdParseJSON(t);
+    if(!vs){ toast('That is not a case JSON. Check that the whole text from { to } was copied.'); return 0; }
+    if(!replacing){ if(!patientAllowed()) return 0; patientCounted(); }
+    const now=Date.now(); let firstId=null;
+    vs.forEach((v,i)=>{ const id=newId()+'j'+i; if(!firstId) firstId=id; store.cases[id]={id, kind:'op', created:now+i, updated:now+i, source:from, data:{...v, author: str(v.author)||store.last.interviewer||''}}; });
+    persist(); openRec(firstId);
+    toast(vs.length+' OPD visit'+(vs.length===1?'':'s')+' added from '+from+'. Check each against the chart.');
+    return vs.length;
   }
 
   /* ----- discharge summaries ----- */
@@ -4513,12 +5321,12 @@ const DocxImport = (() => {
   /* What's still blank: sections with nothing in them, and partly filled ones with the names of their empty fields */
   function blankList(){
     const d=D(), none=[], part=[];
-    SECS().forEach((s,i)=>{ if(s.preview||s.morning) return; const st=secState(s,d);
+    SECS().forEach((s,i)=>{ if(s.preview||s.morning||s.aside) return; const st=secState(s,d);
       if(!st) none.push({i,s}); else if(st==='part') part.push({i, s, miss:countable(s,d).filter(f=>!isFilled(f,d))}); });
     return {none, part};
   }
   function blanksSheet(){
-    const {none, part}=blankList(), total=SECS().filter(s=>!(s.preview||s.morning)).length;
+    const {none, part}=blankList(), total=SECS().filter(s=>!(s.preview||s.morning||s.aside)).length;
     const names = miss => { const a=miss.map(f=>str(f.label)).filter(Boolean); return a.slice(0,3).join('; ')+(a.length>3?'; and '+(a.length-3)+' more':''); };
     sheet(`<h3>What's still blank</h3>
       ${none.length||part.length ? `<p><strong>${none.length} of ${total} section${total===1?'':'s'}</strong> ${none.length===1?'has':'have'} nothing in ${none.length===1?'it':'them'} yet${part.length?`, and ${part.length} ${part.length===1?'is':'are'} partly filled`:''}. Tap one to go there. A section that does not apply to this patient can stay blank.</p>
@@ -4549,10 +5357,10 @@ const DocxImport = (() => {
         <button class="btn only-narrow" id="menu" aria-expanded="false" aria-controls="rail">Sections</button>
         <h1 id="title"${rec.kind==='ho'?'':' class="tap" role="button" tabindex="0" aria-haspopup="dialog" title="This patient\'s documents"'}>${h(recTitle(rec))}<small>${h(recKind(rec))}${rec.kind==='ho'?'':'<span class="chev" aria-hidden="true">▾</span>'}</small></h1>
         <span class="status" id="status">Saved on this iPad</span>
-        ${['mc','ca','ho','sp'].includes(rec.kind)?'':'<button class="btn hide-sm" id="rem">Reminders</button>'}
+        ${['mc','ca','ho','sp','op'].includes(rec.kind)?'':'<button class="btn hide-sm" id="rem">Reminders</button>'}
         <button class="btn quiet danger hide-sm" id="del">Delete</button>
         ${rec.kind==='case'?'<button class="btn" id="pres" aria-label="Create presentation slides">Slides</button>':''}
-        <button class="btn primary" id="export" aria-label="Export Word file">Export<span class="x-long"> Word file</span></button>
+        <button class="btn primary" id="export" aria-label="${rec.kind==='op'?'Export PDF, Word or text':'Export Word file'}">Export<span class="x-long">${rec.kind==='op'?'':' Word file'}</span></button>
         <button class="btn ico hide-xs" id="aa" aria-label="Text size and theme">Aa</button>
       </header>
       <div class="layout"><nav class="rail" id="rail" aria-label="Sections"></nav><main class="main" id="main"></main></div>`;
@@ -4798,16 +5606,17 @@ const DocxImport = (() => {
         ${s.note?`<p class="note">${h(s.note)}</p>`:''}
       </div>
       ${hasLast?`<div class="carry"><div><strong>Start from the last MSE?</strong> Copies the previous selections for 3A–3C so you only change what's different. SI, HI, and self-harm stay blank to be asked today.</div><button class="btn" id="copymse">Start from last MSE</button></div>`:''}
-      ${(s.id==='pnInfo'||s.id==='dcInfo') && rec.source?`<p class="source">Started from ${h(rec.source)}.</p>`:''}
+      ${(s.id==='pnInfo'||s.id==='dcInfo'||s.id==='opInfo') && rec.source?`<p class="source">Started from ${h(rec.source)}.</p>`:''}
       ${(s.id==='mcInst'||s.id==='caInst'||s.id==='spInfo') && rec.source?`<p class="source">Started from ${h(rec.source)}.</p>`:''}
       ${rec.kind==='sp'?refsHTML(s,rec):''}
       ${s.preview?(rec.kind==='ca'?abstractPreviewHTML(d):rec.kind==='ho'?handoverPreviewHTML(d):rec.kind==='sp'?safetyPreviewHTML(d):previewHTML(d)):''}
       ${s.morning?morningHTML(rec):''}
       ${s.id==='pph' && d.admChart && Array.isArray(d.admChart.adm) && d.admChart.adm.length ? `<div class="carry"><div><strong>Hospitalization timeline slide.</strong> ${d.admChart.adm.length} admissions sent from the DSM-5-TR Study Companion; drawn as its own slide after Past Psychiatric History. ${h(d.admChart.stats||'')} Send again from the DSM app to update it.</div><button class="btn" id="rmChart">Remove</button></div>` : ''}
       <div class="${s.risk?'risky':''}">${s.fields.map(f=>fieldHTML(f,d,rec)).join('')}</div>
+      ${s.id==='opScan'?scanToolsHTML(d):''}
       <div class="pager">
         ${prev?`<button class="btn" id="prev">‹ ${h(prev.num)} ${h(prev.title)}</button>`:'<span></span>'}
-        ${next?`<button class="btn primary" id="next">${h(next.num)} ${h(next.title)} ›</button>`:`<span class="tools" style="margin:0">${rec.kind==='case'?'<button class="btn" id="donePres">Create slides</button>':''}<button class="btn primary" id="done">Export Word file</button></span>`}
+        ${next?`<button class="btn primary" id="next">${h(next.num)} ${h(next.title)} ›</button>`:`<span class="tools" style="margin:0">${rec.kind==='case'?'<button class="btn" id="donePres">Create slides</button>':''}<button class="btn primary" id="done">${rec.kind==='op'?'Export':'Export Word file'}</button></span>`}
       </div>`;
     const go = i => goSec(i);
     if(prev) $('#prev').onclick=()=>go(secIdx-1);
@@ -4820,6 +5629,7 @@ const DocxImport = (() => {
       touch(); renderSection(); toast('Copied. Review each finding; SI, HI, and self-harm were left blank.');
     };
     const ap=$('#addpt'); if(ap) ap.onclick=addPatientSheet;
+    { const b=$('#sortScan'); if(b) b.onclick=sortScan; const hw=$('#scanHow'); if(hw) hw.onclick=scanHowSheet; const sc=$('#scanClear'); if(sc) sc.onclick=()=>{ if(confirm('Clear the chart text kept for checking? The note itself is not changed.')){ delete d.scanDone; touch(); renderSection(); } }; }
     const mk=$('#mknotes'); if(mk) mk.onclick=createMorningNotes;
     const dc=$('#draftCourse'); if(dc) dc.onclick=()=>{
       const t=draftCourse(rec.courseNotes); if(!t){ toast('Those progress notes have no assessment or plan changes to draft from.'); return; }
@@ -4933,7 +5743,7 @@ const DocxImport = (() => {
       b.setAttribute('aria-pressed', i<0); const sc=$('#sc-'+id); if(sc) sc.textContent=`${d[id].length}/${f.o.length} positive`; touch(); }
     else if(b.dataset.rad){ const id=b.dataset.rad, o=b.dataset.o; const was=d[id]; d[id] = d[id]===o ? null : o;
       if(R().kind==='sp' && id==='lang'){ if(!d.lang) d.lang='English'; if(d.lang!==(was||'English')){ spSwapDefaults(d, d.lang); store.last.spLang=d.lang; } b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.o===d.lang)); touch(); return; }
-      b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.o===d[id])); if(id==='parentsRel'||id==='ptRel') refreshGeno(); touch(); }
+      b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.o===d[id])); if(id==='parentsRel'||id==='ptRel') refreshGeno(); touch(); if(R().kind==='op' && id==='visit'){ const t=$('#title small'); if(t) t.firstChild.textContent=recKind(R()); renderRail(); } }
     else if(b.dataset.rads){ const id=b.dataset.rads, k=b.dataset.k, o=b.dataset.o; d[id]=d[id]||{};
       if(d[id][k]===o) delete d[id][k]; else d[id][k]=o;
       b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', d[id][k]===x.dataset.o));
@@ -4971,8 +5781,10 @@ const DocxImport = (() => {
   /* showAs 'initials' or 'alias' (cases only): the name and MRN are replaced in a copy of the data before anything is built,
      so the text, the genogram picture, the file name and the data embedded in the file all carry the replacement. */
   async function docxFor(rec, layout, showAs){
-    const hide = rec.kind==='case' && (showAs==='initials'||showAs==='alias') && typeof CaseSlides!=='undefined';
+    const hide = (rec.kind==='case'||rec.kind==='op') && (showAs==='initials'||showAs==='alias') && typeof CaseSlides!=='undefined';
     const d = hide ? CaseSlides.deidentify(rec.data, showAs).d : rec.data;
+    if(rec.kind==='op'){ const x={...d}; delete x.scanRaw; delete x.scanDone; const tag=x.visit==='Initial consult'?'OPD_Consult':'OPD_FollowUp', dt=opdTime(x);
+      return { bytes: DocxGen.build(x, 'op', { deid:hide, preparedBy: str(store.last.interviewer)||str(x.author) }), name: `${fileBase(x,'op')}_${tag}_${dt?(x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'))(new Date(dt)):today()}.docx` }; }
     if(rec.kind==='case'){ let geno=null; try{ geno = await genogramPNG(d); }catch(e){ geno=null; }
       return { bytes: DocxGen.build(d, 'case', { layout, geno }), name: `${fileBase(d,'case')}_${layout==='protocol'?'Case_Protocol':'Case'}_${today()}.docx` }; }
     const hd = rec.kind==='pn' && /^\d+$/.test(str(d.hday)) ? '_HD'+str(d.hday) : '';
@@ -5140,6 +5952,7 @@ const DocxImport = (() => {
   }
   function exportDocx(){
     const rec=R();
+    if(rec.kind==='op') return opdExportSheet();
     if(rec.kind!=='case') return exportFile();
     persist();
     const last = store.last.caseLayout==='form' ? 'form' : 'protocol';
