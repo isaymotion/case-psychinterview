@@ -42,6 +42,7 @@ pip install python-docx --break-system-packages     # playwright + Chromium prei
 bash ../dt/tools/tests/run_all.sh "$PWD"
 ```
 Passing (v45, 2026-12-07 on main `57f5c01`): **ten `errors []` lines** (t_opd.py added; it also validates its Word files), no Traceback, "screens visited: 85 across 7 records". A blank line under a `==` heading means that test crashed. Genogram side (from a genogram clone with its dev-tools at `../gdt`): `python3 -I ../gdt/tools/tests/t_psych.py ../case-psychinterview` (9 of 9), `t_couples.py "$PWD" ../case-psychinterview` (14 of 14), `python3 tools/sync_engine.py ../case-psychinterview --check` ("In step"). More in REFERENCE.md §3.
+OPD extras (not in run_all): `node ../dt/tools/tests/t_opd_json.js "$PWD/index.html" ../dt/tools/tests/out` then `python3 -I ../dt/tools/opd/case_summary_pdf.py ../dt/tools/tests/out/app_case.json /tmp/x.pdf` (her builder must accept the app's JSON; 2 pages). App Store branch (worktree `../store`, `git worktree add ../store origin/store && (cd ../store && git checkout -B store)`): `bash ../dt/tools/tests/run_all.sh ../store` (t_home and t_family fail there as on the untouched branch; all else passes) and `python3 ../dt/tools/tests/t_gate_store.py ../dt/tools/tests ../store` (paywall: True/True, errors []).
 
 ## 6. Status
 | Area | State |
@@ -60,7 +61,8 @@ Passing (v45, 2026-12-07 on main `57f5c01`): **ten `errors []` lines** (t_opd.py
 | Filipino safety-plan wording | Awaiting review by a Filipino-speaking clinician |
 
 ## 7. Next steps
-- Nothing is in progress. OPD next steps are in `tools/opd/HANDOFF-opd.md` §7. Ask her what she wants next, and how v39–v43 feel on her iPad (especially the back swipe and the rating-scale item wording, which cannot be reworded later without a migration).
+- Nothing is in progress. Offered to her on 2026-12-07, not yet answered: (1) an "OPD summary" button on the home screen's patient card (beside "Export all", for patients with OPD notes) that opens the same export sheet with scope = case summary; (2) choosing which visits go into a case summary (tick boxes or a date range). The compilation itself already exists: Export in any OPD note > "Case summary (N visits)" > PDF / Word / text (`opdExportSheet`, `opdMake`). Any OPD change goes to main and then to `store` by patch.
+- OPD next steps are also in `tools/opd/HANDOFF-opd.md` §7 (her real-iPad checks, one real case via Import from Claude). Ask her what she wants next, and how v39–v43 feel on her iPad (especially the back swipe and the rating-scale item wording, which cannot be reworded later without a migration).
 - Next release number: **do not trust a number here.** Live is cache `v45`, What's new id 28; use `bump.py` after fetching.
 - **Website vs App Store version:** she wants features in both (2026-12-07). Port each main release to `store` by patch, keep the subscription rule (new patients go through `patientAllowed()`/`patientCounted()`), run the suite on the store folder, push `store`. The App Store chat still owns builds/listing; note ports in `native/README.md`.
 - Ideas not yet offered: more free-to-use scales (AUDIT-C, C-SSRS screener need a licence check), a chart of scale scores across progress notes, name choice for progress-note and discharge Word files, Back closing an open sheet first, Filipino scale labels, a custom lock keypad, encrypting stored records with the passcode (large change).
