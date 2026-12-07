@@ -537,6 +537,34 @@ body{zoom:var(--tz,1)}
 .news-type.feature{--c:var(--blue)} .news-type.update{--c:var(--good)} .news-type.fix{--c:var(--risk)}
 @media (max-width:640px){ .news-entry{grid-template-columns:1fr} .news-date{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px} .news-body li{grid-template-columns:1fr;gap:2px} }
 @media (prefers-reduced-motion:reduce){ .starts button,.cases li{transition:none} }
+/* ----- laptops and monitors ----- */
+.side{display:none}
+.kbd-only{display:none}
+@media (hover:hover) and (pointer:fine){ .kbd-only{display:inline} }
+@media (min-width:1300px){
+  .main{max-width:1040px}
+  .fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:end}
+  .fields>*{grid-column:1/-1}
+  .fields>.field.short{grid-column:auto}
+}
+@media (min-width:1500px){
+  .layout{grid-template-columns:var(--rail) minmax(0,1fr) 290px}
+  .main{margin:0 auto}
+  .side{display:block;position:sticky;top:var(--bar);height:calc((100vh - env(safe-area-inset-top,0px)) / var(--tz,1) - var(--bar));overflow-y:auto;border-left:1px solid var(--line);background:var(--page);padding:22px 18px 40px}
+}
+.side-card{margin:0 0 22px}
+.side-card h3{font:600 13px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px}
+.side-card ul{list-style:none;margin:0 0 6px;padding:0}
+.side-card li{margin:0}
+.side-card .linkbtn{display:block;background:none;border:0;border-radius:4px;color:var(--blue);font:500 15px/1.35 var(--sans);text-align:left;padding:5px 0;cursor:pointer}
+.side-card .linkbtn:hover{text-decoration:underline}
+.side-card .linkbtn .small{color:var(--ink-3);font-weight:400}
+.side-h{font-weight:600;margin:12px 0 2px;font-size:14px}
+table.keys{border-collapse:collapse;width:100%;margin:4px 0 12px}
+table.keys th,table.keys td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top;font-weight:400}
+table.keys th{white-space:nowrap;width:1%}
+kbd{font:600 13px/1.2 var(--sans);background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:3px 7px}
+body.dropping::after{content:'Drop a Word file to open it, or a backup file to restore it';position:fixed;inset:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;border:3px dashed var(--blue);border-radius:18px;background:color-mix(in srgb, var(--paper) 88%, transparent);color:var(--blue-deep);font:600 22px/1.3 var(--sans);z-index:90;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1961,7 +1989,7 @@ if (typeof module !== 'undefined') module.exports = { DC_SECTIONS, dischargeFrom
 
 /* ---------- Medical certificate ---------- */
 const MC_SECTIONS = [
-  { id:'mcInst', num:'A', title:'Institution', note:'Remembered on this iPad for your next certificate.', fields:[
+  { id:'mcInst', num:'A', title:'Institution', note:'Remembered on this device for your next certificate.', fields:[
     {t:'text', id:'instName', label:'Hospital / institution'},
     {t:'text', id:'instDept', label:'Department'},
     {t:'text', id:'instAddress', label:'Address'}
@@ -1988,7 +2016,7 @@ const MC_SECTIONS = [
     {t:'text', id:'purpose', label:'Purpose', hint:'Leave blank to use: whatever purpose it may serve, except medico-legal.'},
     {t:'text', id:'certDate', label:'Date issued'}
   ]},
-  { id:'mcSign', num:'5', title:'Signing physicians', note:'PRC license numbers are remembered on this iPad for each physician.', fields:[
+  { id:'mcSign', num:'5', title:'Signing physicians', note:'PRC license numbers are remembered on this device for each physician.', fields:[
     {t:'text', id:'resName', label:'Resident physician', hint:'Full name as signed, e.g., Juan S. Santos, MD.'},
     {t:'text', id:'resTitle', label:'Resident title'},
     {t:'text', id:'resLic', label:'Resident PRC Lic. No.'},
@@ -2086,7 +2114,7 @@ if (typeof module !== 'undefined') module.exports = { MC_SECTIONS, certFromSourc
 
 /* ---------- Clinical abstract ---------- */
 const CA_SECTIONS = [
-  { id:'caInst', num:'A', title:'Institution', note:'Shared with medical certificates and remembered on this iPad.', fields:[
+  { id:'caInst', num:'A', title:'Institution', note:'Shared with medical certificates and remembered on this device.', fields:[
     {t:'text', id:'instName', label:'Hospital / institution'},
     {t:'text', id:'instDept', label:'Department'},
     {t:'text', id:'instAddress', label:'Address'}
@@ -2139,7 +2167,7 @@ const CA_SECTIONS = [
     {t:'text', id:'purpose', label:'Purpose', hint:'For example: PhilHealth claim, HMO, insurance, referral, transfer.'},
     {t:'text', id:'dateIssued', label:'Date issued'}
   ]},
-  { id:'caSign', num:'9', title:'Signing physicians', note:'PRC license numbers are remembered on this iPad for each physician.', fields:[
+  { id:'caSign', num:'9', title:'Signing physicians', note:'PRC license numbers are remembered on this device for each physician.', fields:[
     {t:'text', id:'resName', label:'Resident physician', hint:'Full name as signed, e.g., Juan S. Santos, MD.'},
     {t:'text', id:'resTitle', label:'Resident title'},
     {t:'text', id:'resLic', label:'Resident PRC Lic. No.'},
@@ -2309,13 +2337,13 @@ const DEFAULT_HOTLINES = [
 ];
 const SP_SECTIONS = [
   { id:'spInfo', num:'A', title:'Patient & clinician', fields:[
-    {t:'radio', id:'lang', label:'Printout language', o:['English','Filipino'], hint:'The app stays in English; only the printout changes. Remembered on this iPad.'},
+    {t:'radio', id:'lang', label:'Printout language', o:['English','Filipino'], hint:'The app stays in English; only the printout changes. Remembered on this device.'},
     {t:'text', id:'patientName', label:'Patient name'},
     {t:'text', id:'spDate', label:'Date prepared'},
     {t:'text', id:'resName', label:'Prepared with (clinician)'},
     {t:'text', id:'resTitle', label:'Clinician title'},
     {t:'text', id:'reviewDate', label:'Review this plan on', hint:'For example, the first follow-up visit.'},
-    {t:'text', id:'instName', label:'Hospital / institution', hint:'Remembered on this iPad.'},
+    {t:'text', id:'instName', label:'Hospital / institution', hint:'Remembered on this device.'},
     {t:'text', id:'instDept', label:'Department'}
   ]},
   { id:'spWarn', num:'1', title:'Warning signs', refs:['existingPlan'], note:"Thoughts, feelings, situations, or behaviors that signal a crisis may be starting. Use the patient's own words.", fields:[
@@ -2330,7 +2358,7 @@ const SP_SECTIONS = [
   { id:'spHelp', num:'4', title:'People I can ask for help', refs:['livingWith','informant'], note:'People the patient trusts and can tell when they are not okay.', fields:[
     {t:'table', id:'helpers', label:'People I can ask for help', c:['Name','Relationship','Phone'], rows:3}
   ]},
-  { id:'spPro', num:'5', title:'Professionals and crisis lines', note:'Crisis lines are remembered on this iPad. Check the numbers are current before printing.', fields:[
+  { id:'spPro', num:'5', title:'Professionals and crisis lines', note:'Crisis lines are remembered on this device. Check the numbers are current before printing.', fields:[
     {t:'table', id:'clinicians', label:'My doctor and services', c:['Doctor / service','Phone','When to call / address'], rows:2},
     {t:'table', id:'hotlines', label:'Crisis lines', c:['Crisis line','Number(s)','Hours'], rows:2}
   ]},
@@ -2466,7 +2494,7 @@ const OPD_SECTIONS = [
     {t:'text', id:'attending', label:'Attending / consultant'}
   ]},
   { id:'opScan', num:'B', aside:true, title:'Scan or paste chart text', note:'Optional. Put the chart page in as text, then tap "Sort into note" to fill in the sections below. You check everything: handwriting is often misread, and medicines are always marked [check].', fields:[
-    {t:'area', id:'scanRaw', label:'Chart text', big:true, opt:true, notesOnly:true, hint:'To scan: tap inside this box, tap it again, then choose Scan Text (or the camera button on the keyboard bar). Hold the iPad over the page and tap Insert. You can also paste text that Claude wrote from your photos.'}
+    {t:'area', id:'scanRaw', label:'Chart text', big:true, opt:true, notesOnly:true, hint:'On an iPad: tap inside this box, tap it again, then choose Scan Text (or the camera button on the keyboard bar), hold the iPad over the page and tap Insert. On a laptop: paste text copied from a photo of the page (see How to scan). You can also paste text that Claude wrote from your photos.'}
   ]},
   { id:'opVit', num:'1', title:'Vital signs', fields:[
     {t:'parts', id:'vitals', label:'Vitals', p:OPD_VITALS, inline:true},
@@ -3966,13 +3994,21 @@ const DocxImport = (() => {
 
   let store = load();
   let cur = null, secIdx = 0, saveTimer = null;
+  const IS_MAC = /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent || '');
+  const KEY_MOD = IS_MAC ? '⌘' : 'Ctrl', KEY_ALT = IS_MAC ? '⌥ Option' : 'Alt';
+  /* Install hint for laptops: only in a desktop browser (mouse or trackpad), not when already installed, not in the App Store app */
+  let installEvt = null;
+  window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); installEvt=e; if(!cur && $('#instCard') && !$('#instNow')) renderHome(); });
+  window.addEventListener('appinstalled', ()=>{ installEvt=null; store.last.installHintOff=1; persist(); });
+  const installHint = () => !window.PINative && !store.last.installHintOff && !(navigator.standalone || matchMedia('(display-mode: standalone)').matches)
+    && matchMedia('(hover: hover) and (pointer: fine)').matches && !/iPad|iPhone|Android/.test(navigator.userAgent) && !(navigator.maxTouchPoints>1 && /Macintosh/.test(navigator.userAgent));
 
   function load(){
     try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.cases){ Object.values(s.cases).forEach(c=>{ c.kind=c.kind||'case'; splitLegacyPatient(c.data); ((c.data||{}).rows||[]).forEach(splitLegacyPatient); }); s.last=s.last||{}; return s; } }catch(e){}
     return {cases:{}, last:{}};
   }
   function persist(){
-    try{ localStorage.setItem(KEY, JSON.stringify(store)); setStatus('Saved on this iPad'); }
+    try{ localStorage.setItem(KEY, JSON.stringify(store)); setStatus('Saved on this device'); }
     catch(e){ setStatus('Not saved: storage is full or blocked'); toast('This record could not be saved. Export it now, then delete old records.'); }
   }
   function queueSave(){ setStatus('Saving…'); clearTimeout(saveTimer); saveTimer=setTimeout(persist, 400); }
@@ -3999,6 +4035,13 @@ const DocxImport = (() => {
   /* ----- What's new. Newest entry FIRST; id goes up by one each release (it is the key for the unseen badge).
      Add an entry on every release, with the cache number from sw.js as v. Types: feature (New), update (Improved), fix (Fixed). ----- */
   const CHANGELOG=[
+    {id:29, v:'v46', date:'2026-12-07', title:'Works well on laptops too', items:[
+      ['feature','Keyboard shortcuts: Ctrl+F (⌘F on a Mac) finds in a record, Alt (⌥ Option) + ↓ or ↑ moves to the next or previous section, Ctrl/⌘+E exports, Esc closes a window. Press ? for the full list, or find Keyboard shortcuts at the bottom of the home screen. They also work on an iPad with a keyboard.'],
+      ['feature','On a wide laptop screen, short boxes such as MRN and age sit two to a row. On a large monitor, a panel beside the form shows what is still blank and the patient\'s other documents.'],
+      ['feature','Drop a Word file anywhere on the window to open it, or a backup file to restore it.'],
+      ['feature','How to scan now has laptop steps: copy the text from a photo of the chart page (Preview or Photos on a Mac, Snipping Tool on Windows) and paste it into the Chart text box.'],
+      ['update','The app now says "this device" instead of "this iPad". The Backup card explains how to move records between an iPad and a laptop, and a laptop browser shows how to install PsychInterview as its own app.']
+    ]},
     {id:28, v:'v45', date:'2026-12-07', title:'OPD Word files open everywhere', items:[
       ['fix','OPD Word files (one visit or a case summary) now follow Word\'s file rules exactly, so Microsoft Word opens them without a repair message.']
     ]},
@@ -4171,9 +4214,10 @@ const DocxImport = (() => {
     $('#aa').onclick=()=>sheet(`<h3>Text size and theme</h3>
       <div class="look-row"><span class="lab">Text size</span><div class="seg" role="group" aria-label="Text size">${SIZES.map((z,i)=>`<button data-size="${i}" aria-pressed="${i===sizeIdx()}">${z[0]}</button>`).join('')}</div></div>
       <div class="look-row"><span class="lab">Theme</span><div class="seg" role="group" aria-label="Theme">${THEMES.map(t=>`<button data-theme-set="${t}" aria-pressed="${t===theme()}">${THEME_NAME[t]}</button>`).join('')}</div></div>
-      <p class="small">These apply to every screen of PsychInterview and are remembered on this iPad. Exported Word files and slides are not affected.</p>
+      <p class="small">These apply to every screen of PsychInterview and are remembered on this device. Exported Word files and slides are not affected.</p>
+      <p class="small">Using a keyboard? <button class="linkbtn" data-keys>See the keyboard shortcuts</button></p>
       <div class="tools end"><button class="btn primary" data-close>Done</button></div>`, (s,close)=>{
-        s.querySelector('[data-close]').onclick=close;
+        s.querySelector('[data-close]').onclick=close; s.querySelector('[data-keys]').onclick=()=>{ close(); shortcutsSheet(); };
         s.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{ store.last.textSize=+b.dataset.size; applyLook(); persist(); s.querySelectorAll('[data-size]').forEach(x=>x.setAttribute('aria-pressed', x===b)); $('#aa').setAttribute('aria-label','Text size: '+SIZES[sizeIdx()][0]); });
         s.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{ set(b.dataset.themeSet); s.querySelectorAll('[data-theme-set]').forEach(x=>x.setAttribute('aria-pressed', x===b)); });
       });
@@ -4274,7 +4318,7 @@ const DocxImport = (() => {
         <input type="file" id="impFile" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></header>
       <main class="home">
         <div class="hero"><h2>Patient records</h2>
-          <p class="sub">${list.length ? list.length+' record'+(list.length===1?'':'s')+' saved on this iPad' : 'Nothing saved on this iPad yet'}</p></div>
+          <p class="sub">${list.length ? list.length+' record'+(list.length===1?'':'s')+' saved on this device' : 'Nothing saved on this device yet'}</p></div>
         ${lastRec && list.length>1?`<button class="news-strip cont" id="cont">${ic(lastRec.kind)}<span><strong>Continue: ${h(recTitle(lastRec).replace(/\.$/,''))}.</strong> <span class="d">${h(recKind(lastRec))}${lastRec.at?`, at ${h(lastSec.num)}. ${h(lastSec.title)}`:''}</span></span><span class="go"><span class="x">Open </span>›</span></button>`:''}
         ${fresh.length?`<button class="news-strip" id="newsStrip">${ic('news')}<span><strong>${h(fresh[0].title)}.</strong> <span class="d">${h(longDate(fresh[0].date))}</span></span><span class="go"><span class="x">See what's new </span>›</span></button>`:''}
         <div class="home-grid">
@@ -4289,25 +4333,29 @@ const DocxImport = (() => {
               <label class="sortbox"><span class="l">Sort by</span><select id="sort" aria-label="Sort by">${Object.entries(HOME_SORTS).map(([k,v])=>`<option value="${k}"${k===sortBy?' selected':''}>${v}</option>`).join('')}</select></label></div>`:''}
             ${kinds.length>1||stale?`<div class="fchips" role="group" aria-label="Show">${['all',...kinds,...(stale?['old']:[])].map(k=>`<button class="fchip" data-k="${k}" aria-pressed="${homeK===k}">${k==='all'?'All':k==='old'?'Ready to delete':KIND_PLURAL[k]}<b>${k==='all'?list.length:k==='old'?stale:list.filter(c=>c.kind===k).length}</b></button>`).join('')}</div>`:''}
             ${stale?`<div class="tidy"><span><strong>${stale} record${stale===1?' was':'s were'} exported ${CLEAN_DAYS} or more days ago</strong> and not edited since. Check that the Word file is in your hospital's approved storage, then delete the record here.</span><button class="btn sm" id="tidy">Show ${stale===1?'it':'them'}</button></div>`:''}
-            ${due?`<div class="tidy bk" id="bkNudge"><span><strong>${due.never?'No backup has been saved from this iPad yet':'The last backup is '+due.days+' days old'}</strong>${due.never?', and the oldest record is '+due.days+' days old':', and '+due.changed+' record'+(due.changed===1?' has':'s have')+' changed since'}. A backup file is the only copy if this iPad is lost or reset. Keep it in your hospital's approved storage.</span><button class="btn sm" id="bkNow">Save a backup file</button><button class="btn sm quiet" id="bkLater">Not now</button></div>`:''}
+            ${due?`<div class="tidy bk" id="bkNudge"><span><strong>${due.never?'No backup has been saved from this device yet':'The last backup is '+due.days+' days old'}</strong>${due.never?', and the oldest record is '+due.days+' days old':', and '+due.changed+' record'+(due.changed===1?' has':'s have')+' changed since'}. A backup file is the only copy if this device is lost or reset. Keep it in your hospital's approved storage.</span><button class="btn sm" id="bkNow">Save a backup file</button><button class="btn sm quiet" id="bkLater">Not now</button></div>`:''}
             ${list.length ? `<ul class="cases">${byPt ? homeGroups(list).map((g,gi)=> g.pt && g.recs.length>1 ? group(g,gi) : g.recs.map(card).join('')).join('') : list.map(card).join('')}</ul>
               <p class="nomatch" id="nomatch" hidden>No record matches. Clear the search or choose <strong>All</strong>.</p>`
               : `<p class="empty">Nothing here yet. Tap <strong>New case</strong> to start an interview, or <strong>Open Word file</strong> to continue one you exported.</p>`}
-            <div class="privacy"><strong>Where your data lives.</strong> Records are saved only in this app on this iPad; nothing is uploaded anywhere. Export the Word file to your hospital's approved storage, then delete the record here.</div>
+            <div class="privacy"><strong>Where your data lives.</strong> Records are saved only in this app on this device; nothing is uploaded anywhere, and nothing syncs between your devices. Export the Word file to your hospital's approved storage, then delete the record here.</div>
             <div class="backup"><h3>Backup</h3>
-              <p>${list.length?'Save every record on this iPad to one file, as a safety copy or to move to another iPad. ':''}${store.last.backupAt?'Last backup saved '+h(when(store.last.backupAt))+'.':list.length?'No backup has been saved from this iPad yet.':'Have a backup file from this app? Bring its records back here.'}</p>
+              <p>${list.length?'Save every record on this device to one file, as a safety copy or to move them to another device (iPad, Mac or Windows laptop): save the file here, then on the other device choose Restore from a backup file. ':''}${store.last.backupAt?'Last backup saved '+h(when(store.last.backupAt))+'.':list.length?'No backup has been saved from this device yet.':'Have a backup file from this app? Bring its records back here.'}</p>
               <div class="row">${list.length?'<button class="btn" id="bkSave">Save a backup file</button>':''}<button class="btn" id="bkOpen">Restore from a backup file</button></div>
               <input type="file" id="bkFile" accept=".json,application/json" hidden></div>
             ${canLock()?`<div class="backup" id="lockCard"><h3>Passcode lock</h3>
               ${lockOn()?`<p><strong>On.</strong> The app asks for the passcode when it opens and after <select id="lockIdle" aria-label="Lock after">${LOCK_IDLE.map(m=>`<option value="${m}"${m===lockIdle()?' selected':''}>${m} minute${m===1?'':'s'}</option>`).join('')}</select> without use.</p>
               <div class="row"><button class="btn" id="lockNow">Lock now</button><button class="btn" id="lockChange">Change passcode</button><button class="btn" id="lockOff">Turn off</button></div>`
-              :`<p>Ask for a passcode when the app opens and after a few minutes without use. It keeps a casual look out on a shared iPad. It does not encrypt the records, so keep the iPad's own passcode on as well.</p>
+              :`<p>Ask for a passcode when the app opens and after a few minutes without use. It keeps a casual look out on a shared iPad or laptop. It does not encrypt the records, so keep the device's own passcode or password on as well.</p>
               <div class="row"><button class="btn" id="lockSet">Turn on passcode lock</button></div>`}</div>`:''}
+            ${installHint()?`<div class="backup" id="instCard"><h3>Use it like an app on this computer</h3>
+              <p>Install PsychInterview so it opens in its own window and works offline. In <strong>Chrome or Edge</strong>, click the install button at the right end of the address bar. In <strong>Safari on a Mac</strong>, choose File &gt; Add to Dock. Records stay in the browser you install from.</p>
+              <div class="row">${installEvt?'<button class="btn" id="instNow">Install now</button>':''}<button class="btn quiet" id="instOff">Hide this</button></div></div>`:''}
             ${list.length?`<div class="foot"><button class="btn quiet danger" id="wipe">Delete all records</button></div>`:''}
           </section>
         </div>
-        <footer class="credit"><img class="logo" src="icon-192.png" alt="PsychInterview app icon" width="56" height="56"><p>Web app developed in 2026 by Isabella Navarro, MD.</p><p>Latest version ${VERSION}. <button class="linkbtn" id="newsLink">What's new</button></p><p><a href="mailto:isaymotion@gmail.com">isaymotion@gmail.com</a></p></footer>
+        <footer class="credit"><img class="logo" src="icon-192.png" alt="PsychInterview app icon" width="56" height="56"><p>Web app developed in 2026 by Isabella Navarro, MD.</p><p>Latest version ${VERSION}. <button class="linkbtn" id="newsLink">What's new</button><span class="kbd-only"> · <button class="linkbtn" id="keysLink">Keyboard shortcuts</button></span></p><p><a href="mailto:isaymotion@gmail.com">isaymotion@gmail.com</a></p></footer>
       </main>`;
+    { const k=$('#keysLink'); if(k) k.onclick=shortcutsSheet; }
     { const c=$('#cont'); if(c) c.onclick=()=>openRec(lastRec.id); }
     $('#new').onclick = newCase;
     $('#newpn').onclick = chooseProgressSource;
@@ -4332,6 +4380,8 @@ const DocxImport = (() => {
     { const on=(q,fn)=>{ const b=$(q); if(b) b.onclick=fn; };
       on('#lockSet', ()=>lockSheet('set')); on('#lockChange', ()=>lockSheet('change')); on('#lockOff', ()=>lockSheet('off')); on('#lockNow', ()=>showLock());
       const li=$('#lockIdle'); if(li) li.onchange=()=>{ store.last.lock.idle=+li.value; persist(); toast('Locks after '+li.value+' minute'+(li.value==='1'?'':'s')+' without use.'); }; }
+    { const b=$('#instNow'); if(b) b.onclick=async()=>{ const ev=installEvt; installEvt=null; try{ ev.prompt(); await ev.userChoice; }catch(e){} renderHome(); };
+      const o=$('#instOff'); if(o) o.onclick=()=>{ store.last.installHintOff=1; persist(); $('#instCard').remove(); }; }
     $('#bkOpen').onclick=()=>{ const i=$('#bkFile'); i.onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) backupOpen(f); }; i.click(); };
     document.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{ b.parentNode.dataset.all='1'; filter(); });
     const q=$('#q'); if(q) q.oninput=()=>{ homeQ=q.value; filter(); }; else homeQ='';
@@ -4341,7 +4391,7 @@ const DocxImport = (() => {
     document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{ store.last.homeView=b.dataset.view; persist(); const y=window.scrollY; renderHome(); window.scrollTo(0,y); });
     const so=$('#sort'); if(so) so.onchange=()=>{ store.last.homeSort=so.value; persist(); const y=window.scrollY; renderHome(); window.scrollTo(0,y); };
     filter();
-    const w=$('#wipe'); if(w) w.onclick=()=>{ if(confirm('Delete ALL '+list.length+' records from this iPad?')){ const kept=store.cases; store.cases={}; persist(); renderHome();
+    const w=$('#wipe'); if(w) w.onclick=()=>{ if(confirm('Delete ALL '+list.length+' records from this device?')){ const kept=store.cases; store.cases={}; persist(); renderHome();
       toast('Deleted all '+list.length+' record'+(list.length===1?'':'s')+'.', 'Undo', ()=>{ store.cases=Object.assign({}, kept, store.cases); persist(); if(!cur) renderHome(); }); } };
     window.scrollTo(0,0);
   }
@@ -4408,11 +4458,11 @@ const DocxImport = (() => {
     };
     const forgot=()=>{
       el.innerHTML=`<div class="lock-card"><h2>Forgot the passcode?</h2>
-        <p>It cannot be recovered or reset. The only way back in is to erase every record in this app on this iPad, which also removes the lock.</p>
+        <p>It cannot be recovered or reset. The only way back in is to erase every record in this app on this device, which also removes the lock.</p>
         <p>Backup files and Word files you already saved are not touched, and a backup can be restored afterwards.</p>
         <button class="btn primary" id="lockBack">Back, I will try again</button><button class="btn plain" id="lockErase">Erase all records and remove the lock</button></div>`;
       el.querySelector('#lockBack').onclick=ask;
-      el.querySelector('#lockErase').onclick=()=>{ if(!confirm('Erase ALL records in PsychInterview on this iPad? This cannot be undone.')) return;
+      el.querySelector('#lockErase').onclick=()=>{ if(!confirm('Erase ALL records in PsychInterview on this device? This cannot be undone.')) return;
         store.cases={}; delete store.last.lock; cur=null; persist(); afterUnlock=[]; unlock(); renderHome(); toast('All records erased. The passcode lock is off.'); };
     };
     ask();
@@ -4421,7 +4471,7 @@ const DocxImport = (() => {
   function lockSheet(mode){
     const need = mode!=='set', make = mode!=='off';
     sheet(`<h3>${mode==='set'?'Turn on passcode lock':mode==='change'?'Change passcode':'Turn off passcode lock'}</h3>
-      ${mode==='set'?`<p>Choose 4 to 8 digits. <strong>If you forget the passcode, the only way back in is to erase the records on this iPad</strong>, so save a backup file first and keep it in your hospital's approved storage.</p>`:''}
+      ${mode==='set'?`<p>Choose 4 to 8 digits. <strong>If you forget the passcode, the only way back in is to erase the records on this device</strong>, so save a backup file first and keep it in your hospital's approved storage.</p>`:''}
       <div class="pwrow">${need?`<label>Current passcode<input type="password" inputmode="numeric" maxlength="8" id="lk0" autocomplete="off"></label>`:''}
         ${make?`<label>New passcode (4 to 8 digits)<input type="password" inputmode="numeric" maxlength="8" id="lk1" autocomplete="off"></label><label>Type it again<input type="password" inputmode="numeric" maxlength="8" id="lk2" autocomplete="off"></label>`:''}</div>
       <p class="err" id="lkErr" role="alert"></p>
@@ -4458,7 +4508,7 @@ const DocxImport = (() => {
   function backupSave(){
     const n=Object.keys(store.cases).length, canEnc = !!(window.crypto && crypto.subtle);
     sheet(`<h3>Save a backup file</h3>
-      <p>The file holds all ${n} record${n===1?'':'s'} on this iPad, with every patient detail in them. Keep it only in your hospital's approved storage.</p>
+      <p>The file holds all ${n} record${n===1?'':'s'} on this device, with every patient detail in them. Keep it only in your hospital's approved storage.</p>
       ${canEnc?`<div class="pwrow"><label>Password for the file (recommended)<input type="password" id="bk1" autocomplete="new-password"></label><label>Type it again<input type="password" id="bk2" autocomplete="new-password"></label></div>
       <p class="small">With a password the file cannot be read without it. There is no way to recover a forgotten password. Leave both boxes empty to save without one.</p>`:'<p class="small">This device cannot password-protect the file, so it will be saved as plain text.</p>'}
       <p class="err" id="bkErr" role="alert"></p>
@@ -4496,10 +4546,10 @@ const DocxImport = (() => {
       const add = inc.filter(c=>!store.cases[c.id]), newer = inc.filter(c=>store.cases[c.id] && (c.updated||0) > (store.cases[c.id].updated||0)), same = inc.length-add.length-newer.length;
       sheet(`<h3>Restore from backup</h3>
         <p>Backup made ${h(when(j.made))}, with ${inc.length} record${inc.length===1?'':'s'}.</p>
-        <ul class="small"><li><strong>${add.length}</strong> not on this iPad: will be added.</li>
-          <li><strong>${newer.length}</strong> newer than the copy on this iPad: will replace it.</li>
+        <ul class="small"><li><strong>${add.length}</strong> not on this device: will be added.</li>
+          <li><strong>${newer.length}</strong> newer than the copy on this device: will replace it.</li>
           <li><strong>${same}</strong> already here, the same or newer: left as they are.</li></ul>
-        <p class="small">Nothing on this iPad is deleted. Records made here since the backup stay.</p>
+        <p class="small">Nothing on this device is deleted. Records made here since the backup stay.</p>
         <div class="tools end"><button class="btn quiet" data-close>Cancel</button>${add.length+newer.length?'<button class="btn primary" id="bkDo">Restore</button>':''}</div>`,
       (s2,close)=>{
         s2.querySelector('[data-close]').onclick=close;
@@ -4537,7 +4587,7 @@ const DocxImport = (() => {
     const rec=store.cases[id]; if(!rec) return;
     sheet(`<h3>Delete this record?</h3>
       <p><strong>${h(recTitle(rec))}</strong><br>${h(recKind(rec))}. Edited ${h(when(rec.updated))}</p>
-      <p>It is removed from this iPad only. Word files and slides you already exported are not affected. Export it first if you still need a copy.</p>
+      <p>It is removed from this device only. Word files and slides you already exported are not affected. Export it first if you still need a copy.</p>
       <div class="tools end"><button class="btn" data-no>Cancel</button><button class="btn danger-solid" data-yes>Delete</button></div>`,
       (s,close)=>{ s.querySelector('[data-no]').onclick=close; s.querySelector('[data-yes]').onclick=()=>{ close(); removeRec(id); }; });
   }
@@ -4684,11 +4734,13 @@ const DocxImport = (() => {
   }
   function scanHowSheet(){
     sheet(`<h3>Putting a chart page into the note</h3>
-      <p><strong>Scan with this iPad</strong> (works offline; the page never leaves the iPad)</p>
+      <p><strong>On an iPad: Scan Text</strong> (works offline; the page never leaves the iPad)</p>
       <ol><li>Tap inside the Chart text box, then tap it again.</li><li>Choose <strong>Scan Text</strong> (on some iPads it is the camera button on the bar above the keyboard).</li><li>Hold the iPad over the page until the text is highlighted, then tap <strong>Insert</strong>.</li><li>Do the next page the same way, then tap <strong>Sort into note</strong>.</li></ol>
+      <p><strong>On a laptop: copy the text from a photo</strong> (works offline)</p>
+      <ol><li>Take a photo of the page and get it onto the laptop the way your hospital allows (AirDrop works between an iPhone and a Mac).</li><li><strong>Mac:</strong> open the photo in Preview or Photos, drag across the writing to select it, and press ⌘C. <strong>Windows 11:</strong> open Snipping Tool, snip the page, choose <strong>Text actions</strong>, then <strong>Copy all text</strong>.</li><li>Click in the Chart text box, press ${KEY_MOD}+V, then click <strong>Sort into note</strong>.</li><li>Delete the photo when the note is done.</li></ol>
       <p>Neat print reads well. Cursive, abbreviations and drug names are often misread, so correct them before sorting or in the sections after.</p>
       <p><strong>Very messy pages: ask Claude</strong></p>
-      <p>Send the photos in a Claude chat and ask for the <em>case JSON</em>. Copy the reply, paste it into the box and tap Sort into note: every visit becomes its own OPD note. Photos sent to Claude leave this iPad, so follow your hospital's rules for patient information.</p>
+      <p>Send the photos in a Claude chat and ask for the <em>case JSON</em>. Copy the reply, paste it into the box and tap Sort into note: every visit becomes its own OPD note. Photos sent to Claude leave this device, so follow your hospital's rules for patient information.</p>
       <p class="small">The sorter knows line labels such as Date, Accompanied by, BP / T / PR / RR / O2 sat / Wt, CC, HPI, S/, O/ or MSE, A/ or Dx, P/ or Rx, Dispo and f/u. Lines it can't place stay in the box.</p>
       <div class="tools end"><button class="btn primary" data-close>OK</button></div>`, (s2,close)=>{ s2.querySelector('[data-close]').onclick=close; });
   }
@@ -4783,7 +4835,7 @@ const DocxImport = (() => {
   function chooseDischargeSource(){
     const list = Object.values(store.cases).filter(c=>c.kind==='case'||c.kind==='pn').sort((a,b)=>(a.kind===b.kind?0:a.kind==='case'?-1:1) || b.updated-a.updated);
     sheet(`<h3>New discharge summary</h3>
-      <p>Choose the patient's admission case. Progress notes for the same patient on this iPad are added automatically.</p>
+      <p>Choose the patient's admission case. Progress notes for the same patient on this device are added automatically.</p>
       ${list.length?`<ul class="pick">${list.map(c=>`<li><button data-src="${c.id}"><strong>${h(recTitle(c))}</strong><span>${h(recKind(c))}${str(c.data.datetime)?'. '+h(str(c.data.datetime)):''}</span></button></li>`).join('')}</ul>`:''}
       <p class="small">Working from Word files instead? Select the case and the progress notes together.</p>
       <div class="tools"><button class="btn primary" data-file>Choose Word files</button><button class="btn" data-blank>Start blank</button><button class="btn quiet" data-close>Cancel</button></div>`,
@@ -4793,7 +4845,7 @@ const DocxImport = (() => {
         const same = Object.values(store.cases).filter(c=>c.id===pick.id || samePt(c.data, pick.data));
         const cs = pick.kind==='case' ? pick : same.filter(c=>c.kind==='case').sort((a,b)=>b.updated-a.updated)[0];
         const pns = same.filter(c=>c.kind==='pn').map(c=>c.data);
-        createDischarge(cs?cs.data:null, pns, 'this iPad');
+        createDischarge(cs?cs.data:null, pns, 'this device');
       });
       s.querySelector('[data-file]').onclick=()=>{ close(); pickFile(async files=>{
         let cs=null; const pns=[];
@@ -4845,7 +4897,7 @@ const DocxImport = (() => {
   function chooseAbstractSource(){
     const list = Object.values(store.cases).filter(c=>c.kind in ORDER).sort((a,b)=>ORDER[a.kind]-ORDER[b.kind] || b.updated-a.updated);
     sheet(`<h3>New clinical abstract</h3>
-      <p>Choose any record for the patient. The case, latest progress note, and discharge summary for the same patient on this iPad are all used.</p>
+      <p>Choose any record for the patient. The case, latest progress note, and discharge summary for the same patient on this device are all used.</p>
       ${list.length?`<ul class="pick">${list.map(c=>`<li><button data-src="${c.id}"><strong>${h(recTitle(c))}</strong><span>${h(recKind(c))}${c.kind!=='dc'&&str(c.data.datetime)?'. '+h(str(c.data.datetime)):''}</span></button></li>`).join('')}</ul>`:''}
       <p class="small">Working from Word files instead? Select the discharge summary, case, and notes together.</p>
       <div class="tools"><button class="btn primary" data-file>Choose Word files</button><button class="btn" data-blank>Start blank</button><button class="btn quiet" data-close>Cancel</button></div>`,
@@ -4959,14 +5011,14 @@ const DocxImport = (() => {
     const id=newId();
     store.cases[id] = {id, kind:'ho', created:Date.now(), updated:Date.now(), data:{ hoDate:when(Date.now()), fromRes:store.last.interviewer||'', unit:store.last.unit||'', rows }};
     persist(); openRec(id); secIdx=1; renderRail(); renderSection();
-    toast(rows.length ? 'Added '+rows.length+' active inpatient'+(rows.length===1?'':'s')+'. Add pending labs and what to watch.' : 'No active inpatients on this iPad. Add patients below.');
+    toast(rows.length ? 'Added '+rows.length+' active inpatient'+(rows.length===1?'':'s')+'. Add pending labs and what to watch.' : 'No active inpatients on this device. Add patients below.');
   }
   function addPatientSheet(){
     const d=D(), have=d.rows||[];
     const opts = patientGroups().filter(g=>g.latest && !have.some(r=>samePt(r,g)));
     sheet(`<h3>Add patients</h3>
-      ${opts.length?`<p>Patients on this iPad not yet on the sheet. Discharged patients are marked.</p><ul class="pick checks">${opts.map((g,i)=>`<li><label><input type="checkbox" data-gi="${i}" ${g.active?'checked':''}><span><strong>${h(g.patient)}</strong><span>${g.mrn?'MRN '+h(g.mrn)+'. ':''}${h(recKind(g.latest))}${g.active?'':'. Discharged or outpatient'}</span></span></label></li>`).join('')}</ul>`:'<p>Every patient on this iPad is already on the sheet.</p>'}
-      <div class="tools">${opts.length?'<button class="btn primary" data-add>Add selected</button>':''}<button class="btn" data-blankrow>Add a patient not on this iPad</button><button class="btn quiet" data-close>Cancel</button></div>`,
+      ${opts.length?`<p>Patients on this device not yet on the sheet. Discharged patients are marked.</p><ul class="pick checks">${opts.map((g,i)=>`<li><label><input type="checkbox" data-gi="${i}" ${g.active?'checked':''}><span><strong>${h(g.patient)}</strong><span>${g.mrn?'MRN '+h(g.mrn)+'. ':''}${h(recKind(g.latest))}${g.active?'':'. Discharged or outpatient'}</span></span></label></li>`).join('')}</ul>`:'<p>Every patient on this device is already on the sheet.</p>'}
+      <div class="tools">${opts.length?'<button class="btn primary" data-add>Add selected</button>':''}<button class="btn" data-blankrow>Add a patient not on this device</button><button class="btn quiet" data-close>Cancel</button></div>`,
     (s,close)=>{
       const add=s.querySelector('[data-add]'); if(add) add.onclick=()=>{ const now=new Date(); s.querySelectorAll('[data-gi]:checked').forEach(cb=>{ const g=opts[+cb.dataset.gi]; d.rows.push(handoverRow(g.latest.data, g.latest.kind, g.latest.id, now)); }); close(); touch(); renderSection(); };
       s.querySelector('[data-blankrow]').onclick=()=>{ d.rows.push({key:'',patient:'',mrn:'',agesex:'',ward:'',hday:'',admitDate:'',dx:'',risk:'',meds:'',pending:'',watch:'',overnight:''}); close(); touch(); renderSection(); setTimeout(()=>{ const els=document.querySelectorAll('[data-rk="patient"]'); if(els.length) els[els.length-1].focus(); },50); };
@@ -5116,7 +5168,7 @@ const DocxImport = (() => {
     const rec=R(), g=homeGroups(Object.values(store.cases)).find(x=>x.recs.includes(rec)), recs=(g && g.pt ? g.recs : [rec]).slice().sort((a,b)=>b.updated-a.updated);
     const src = rec.kind==='case'||rec.kind==='pn' ? rec : recs.find(c=>c.kind==='case'||c.kind==='pn');
     sheet(`<h3>${h(recTitle(rec))}</h3>
-      <p>${recs.length>1 ? recs.length+' documents are saved for this patient on this iPad. Tap one to open it.' : 'This is the only document saved for this patient on this iPad.'}</p>
+      <p>${recs.length>1 ? recs.length+' documents are saved for this patient on this device. Tap one to open it.' : 'This is the only document saved for this patient on this device.'}</p>
       <ul class="pick">${recs.map(c=>`<li><button data-go="${c.id}"${c===rec?' aria-current="true"':''}><strong>${h(recKind(c))}</strong><span>${c===rec?'Open now. ':''}Edited ${h(when(c.updated))}</span></button></li>`).join('')}</ul>
       <div class="tools">${src?'<button class="btn" id="dsPn">+ Progress note</button>':''}<button class="btn quiet" data-close>Close</button></div>`,
     (s2, close)=>{ s2.querySelector('[data-close]').onclick=close;
@@ -5130,24 +5182,42 @@ const DocxImport = (() => {
         <button class="btn quiet" id="back" aria-label="All records">‹<span class="x-long"> Records</span></button>
         <button class="btn only-narrow" id="menu" aria-expanded="false" aria-controls="rail">Sections</button>
         <h1 id="title"${rec.kind==='ho'?'':' class="tap" role="button" tabindex="0" aria-haspopup="dialog" title="This patient\'s documents"'}>${h(recTitle(rec))}<small>${h(recKind(rec))}${rec.kind==='ho'?'':'<span class="chev" aria-hidden="true">▾</span>'}</small></h1>
-        <span class="status" id="status">Saved on this iPad</span>
+        <span class="status" id="status">Saved on this device</span>
         ${['mc','ca','ho','sp','op'].includes(rec.kind)?'':'<button class="btn hide-sm" id="rem">Reminders</button>'}
         <button class="btn quiet danger hide-sm" id="del">Delete</button>
         ${rec.kind==='case'?'<button class="btn" id="pres" aria-label="Create presentation slides">Slides</button>':''}
         <button class="btn primary" id="export" aria-label="${rec.kind==='op'?'Export PDF, Word or text':'Export Word file'}">Export<span class="x-long">${rec.kind==='op'?'':' Word file'}</span></button>
         <button class="btn ico hide-xs" id="aa" aria-label="Text size and theme">Aa</button>
       </header>
-      <div class="layout"><nav class="rail" id="rail" aria-label="Sections"></nav><main class="main" id="main"></main></div>`;
+      <div class="layout"><nav class="rail" id="rail" aria-label="Sections"></nav><main class="main" id="main"></main><aside class="side" id="side" aria-label="This record at a glance"></aside></div>`;
     $('#back').onclick = goBack;
     { const t=$('#title'); if(t.classList.contains('tap')){ t.onclick=docsSheet; t.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); docsSheet(); } }; } }
     $('#menu').onclick = ()=>{ const r=$('#rail'); const o=r.classList.toggle('open'); $('#menu').setAttribute('aria-expanded',o); };
     if($('#rem')) $('#rem').onclick = showReminders;
-    $('#del').onclick = ()=>{ if(confirm('Delete this record from this iPad? Export it first if you need a copy.')){ removeRec(cur); } };
+    $('#del').onclick = ()=>{ if(confirm('Delete this record from this device? Export it first if you need a copy.')){ removeRec(cur); } };
     $('#export').onclick = exportDocx;
     if($('#pres')) $('#pres').onclick = presentationSheet;
     wireLook();
     renderRail(); renderSection();
   }
+  /* Wide screens (laptops and monitors, 1500 px and up): a panel beside the form with what is still blank and the patient's other documents */
+  let sideTimer=null;
+  const sideLater = () => { clearTimeout(sideTimer); sideTimer=setTimeout(renderSide, 400); };
+  function renderSide(){
+    const sd=$('#side'); if(!sd || !cur || !store.cases[cur] || getComputedStyle(sd).display==='none') return;
+    const rec=R(), {none, part}=blankList(), total=SECS().filter(s=>!(s.preview||s.morning||s.aside)).length, done=total-none.length-part.length;
+    const blanks=[...none, ...part].sort((a,b)=>a.i-b.i), shown=blanks.slice(0,12);
+    const g = rec.kind==='ho' ? null : homeGroups(Object.values(store.cases)).find(x=>x.recs.includes(rec)), others=(g && g.pt ? g.recs : []).filter(c=>c!==rec).sort((a,b)=>b.updated-a.updated);
+    sd.innerHTML=`<div class="side-card"><h3>This record</h3>
+        <p class="small"><strong>${done} of ${total}</strong> section${total===1?'':'s'} complete${part.length?`, ${part.length} partly filled`:''}.</p>
+        ${blanks.length?`<p class="side-h">Still blank</p><ul>${shown.map(x=>`<li><button class="linkbtn" data-sb="${x.i}"${x.miss&&x.miss[0]?` data-sf="${h(x.miss[0].id)}"`:''}>${h(x.s.num)}. ${h(x.s.title)}${x.miss?' <span class="small">(part)</span>':''}</button></li>`).join('')}</ul>${blanks.length>shown.length?`<button class="linkbtn" id="sideAll">See all ${blanks.length}</button>`:''}`:'<p class="small">Every section has something in it.</p>'}</div>
+      ${others.length?`<div class="side-card"><h3>This patient's other documents</h3><ul>${others.slice(0,8).map(c=>`<li><button class="linkbtn" data-sgo="${c.id}">${h(recKind(c))}</button></li>`).join('')}</ul>${others.length>8?`<button class="linkbtn" id="sideDocs">See all ${others.length}</button>`:''}</div>`:''}
+      <div class="side-card"><button class="linkbtn" id="sideKeys">Keyboard shortcuts</button></div>`;
+    sd.querySelectorAll('[data-sb]').forEach(b=>b.onclick=()=>goSec(+b.dataset.sb, b.dataset.sf));
+    sd.querySelectorAll('[data-sgo]').forEach(b=>b.onclick=()=>{ persist(); openRec(b.dataset.sgo); });
+    { const a=$('#sideAll'); if(a) a.onclick=blanksSheet; const dd=$('#sideDocs'); if(dd) dd.onclick=docsSheet; $('#sideKeys').onclick=shortcutsSheet; }
+  }
+  window.addEventListener('resize', ()=>{ if(cur) sideLater(); });
   function renderRail(){
     const d=D(); let g=null, html='';
     const r=$('#rail');
@@ -5174,7 +5244,7 @@ const DocxImport = (() => {
     box.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>goSec(+b.dataset.sec));
   }
   function updateRailDots(){
-    const d=D();
+    sideLater(); const d=D();
     document.querySelectorAll('#rail [data-sec]').forEach(b=>{ const st=secState(SECS()[+b.dataset.sec],d); const dot=b.querySelector('.dot'); if(!dot) return; dot.classList.toggle('on',!!st); dot.classList.toggle('full',st==='full'); dot.setAttribute('aria-label',DOT_LABEL[st]); });
   }
 
@@ -5342,8 +5412,8 @@ const DocxImport = (() => {
     const v = d[f.id];
     switch(f.t){
       case 'sub': return `<h3 class="subhead ${f.small?'small':''}" id="l-${f.id}">${h(f.label)}</h3>`;
-      case 'text': return `<div class="field">${lab}<input type="text" data-f="${f.id}" aria-labelledby="l-${f.id}" value="${h(v)}" autocomplete="off"></div>`;
-      case 'area': return `<div class="field">${lab}<textarea class="${f.big?'big':''}" data-f="${f.id}" aria-labelledby="l-${f.id}">${h(v)}</textarea>${f.tool==='course' && rec.courseNotes && rec.courseNotes.length?`<div class="tools"><button class="btn" id="draftCourse">Draft from ${rec.courseNotes.length===1?'1 progress note':rec.courseNotes.length+' progress notes'}</button></div>`:''}${f.tool==='lastMSE' && str(rec.lastMSE)?`<div class="tools"><button class="btn" id="insLastMSE">Insert last progress-note MSE</button></div>`:''}${f.tool==='caseCourse'?(n=>n?`<div class="tools"><button class="btn" id="draftCaseCourse">Draft from ${n===1?'1 progress note':n+' progress notes'}</button></div>`:'<span class="hint">Progress notes for this patient on this iPad can be drafted into this box.</span>')(sameNotes(rec).length):''}${f.formTools?`<div class="tools"><button class="btn" id="fbWrite">Write formulation from grid</button></div><div id="fbAsk" aria-live="polite"></div><p class="hint fb-gen" id="fbGenNote"${d.integratedGenerated && str(v)?'':' hidden'}>Drafted from the grid. Rewrite it in your own words before presenting.</p>`:''}${f.mseTools?`<div class="tools"><button class="btn" id="draft">${h(typeof f.mseTools==='string'?f.mseTools:'Draft from 18A–18F')}</button><button class="btn" id="copy">Copy paragraph</button></div>`:''}</div>`;
+      case 'text': return `<div class="field short">${lab}<input type="text" data-f="${f.id}" aria-labelledby="l-${f.id}" value="${h(v)}" autocomplete="off"></div>`;
+      case 'area': return `<div class="field">${lab}<textarea class="${f.big?'big':''}" data-f="${f.id}" aria-labelledby="l-${f.id}">${h(v)}</textarea>${f.tool==='course' && rec.courseNotes && rec.courseNotes.length?`<div class="tools"><button class="btn" id="draftCourse">Draft from ${rec.courseNotes.length===1?'1 progress note':rec.courseNotes.length+' progress notes'}</button></div>`:''}${f.tool==='lastMSE' && str(rec.lastMSE)?`<div class="tools"><button class="btn" id="insLastMSE">Insert last progress-note MSE</button></div>`:''}${f.tool==='caseCourse'?(n=>n?`<div class="tools"><button class="btn" id="draftCaseCourse">Draft from ${n===1?'1 progress note':n+' progress notes'}</button></div>`:'<span class="hint">Progress notes for this patient on this device can be drafted into this box.</span>')(sameNotes(rec).length):''}${f.formTools?`<div class="tools"><button class="btn" id="fbWrite">Write formulation from grid</button></div><div id="fbAsk" aria-live="polite"></div><p class="hint fb-gen" id="fbGenNote"${d.integratedGenerated && str(v)?'':' hidden'}>Drafted from the grid. Rewrite it in your own words before presenting.</p>`:''}${f.mseTools?`<div class="tools"><button class="btn" id="draft">${h(typeof f.mseTools==='string'?f.mseTools:'Draft from 18A–18F')}</button><button class="btn" id="copy">Copy paragraph</button></div>`:''}</div>`;
       case 'checks': { const sel=v||[]; return `<div class="field" role="group" aria-labelledby="l-${f.id}">${lab}<div class="chips">${f.o.map(o=>`<button class="chip" data-chk="${f.id}" data-o="${h(o)}" aria-pressed="${sel.includes(o)}">${h(o)}</button>`).join('')}</div>${f.score?`<div class="score" id="sc-${f.id}">${sel.length}/${f.o.length} positive</div>`:''}</div>`; }
       case 'radio': if(f.couple) return `<div class="field">${lab}<select data-f="${f.id}" aria-labelledby="l-${f.id}">${famCoupleOptions(v, 'Married / partners (not specified)')}</select></div>`;   // a long list: a grouped picker instead of buttons
         return `<div class="field" role="group" aria-labelledby="l-${f.id}">${lab}<div class="seg">${f.o.map(o=>`<button data-rad="${f.id}" data-o="${h(o)}" aria-pressed="${v===o}">${h(o)}</button>`).join('')}</div>${f.detail?`<div class="detail"><input type="text" data-f="${f.id}__d" placeholder="${h(f.detail)}" aria-label="${h(f.label+': '+f.detail)}" value="${h(d[f.id+'__d'])}"></div>`:''}</div>`;
@@ -5386,7 +5456,7 @@ const DocxImport = (() => {
       ${s.preview?(rec.kind==='ca'?abstractPreviewHTML(d):rec.kind==='ho'?handoverPreviewHTML(d):rec.kind==='sp'?safetyPreviewHTML(d):previewHTML(d)):''}
       ${s.morning?morningHTML(rec):''}
       ${s.id==='pph' && d.admChart && Array.isArray(d.admChart.adm) && d.admChart.adm.length ? `<div class="carry"><div><strong>Hospitalization timeline slide.</strong> ${d.admChart.adm.length} admissions sent from the DSM-5-TR Study Companion; drawn as its own slide after Past Psychiatric History. ${h(d.admChart.stats||'')} Send again from the DSM app to update it.</div><button class="btn" id="rmChart">Remove</button></div>` : ''}
-      <div class="${s.risk?'risky':''}">${s.fields.map(f=>fieldHTML(f,d,rec)).join('')}</div>
+      <div class="fields${s.risk?' risky':''}">${s.fields.map(f=>fieldHTML(f,d,rec)).join('')}</div>
       ${s.id==='opScan'?scanToolsHTML(d):''}
       <div class="pager">
         ${prev?`<button class="btn" id="prev">‹ ${h(prev.num)} ${h(prev.title)}</button>`:'<span></span>'}
@@ -5395,6 +5465,7 @@ const DocxImport = (() => {
     const go = i => goSec(i);
     if(prev) $('#prev').onclick=()=>go(secIdx-1);
     if(next) $('#next').onclick=()=>go(secIdx+1); else { $('#done').onclick=exportDocx; if($('#donePres')) $('#donePres').onclick=presentationSheet; }
+    renderSide();
     const rc=$('#rmChart'); if(rc) rc.onclick=()=>{ if(confirm('Remove the hospitalization timeline slide? You can send it again from the DSM app.')){ delete d.admChart; touch(); renderSection(); } };
     const cm=$('#copymse'); if(cm) cm.onclick=()=>{
       const L=rec.lastMSE, touched=Object.keys(L).some(k=>{ const x=d[k]; return Array.isArray(x)?x.length:!!x; });
@@ -5620,7 +5691,7 @@ const DocxImport = (() => {
     return (await check(await fetch(loc, { method:'PUT', headers:{ 'Content-Type':srcType }, body:bytes }))).json();
   }
   async function gRun(intent, token, canRetry){
-    const rec = store.cases[intent.rec]; if(!rec){ toast('That record is no longer on this iPad.'); return; }
+    const rec = store.cases[intent.rec]; if(!rec){ toast('That record is no longer on this device.'); return; }
     const slides = intent.what==='slides', what = slides ? 'Google Slides' : 'Google Docs';
     let close = ()=>{}, box = null;
     sheet(`<h3>Saving to ${what}</h3><p id="gstat">Creating the file…</p>`, (s,c)=>{ close=c; box=s; });
@@ -5710,7 +5781,7 @@ const DocxImport = (() => {
     const el=e.target; if(!cur || !el || !el.dataset || el.dataset.f!=='mrn' || R().kind!=='case') return;
     const m=normMRN(D().mrn), others = m ? Object.values(store.cases).filter(c=>c.kind==='case' && c.id!==cur && normMRN(c.data.mrn)===m) : [];
     if(!others.length || dupSeen===cur+'|'+m) return; dupSeen=cur+'|'+m;
-    sheet(`<h3>This MRN is already on this iPad</h3>
+    sheet(`<h3>This MRN is already on this device</h3>
       <p>Another case has MRN <strong>${h(str(D().mrn))}</strong>:</p>
       <ul class="pick">${others.map(c=>`<li><button data-go="${c.id}"><strong>${h(recTitle(c))}</strong><span>Case. Edited ${h(when(c.updated))}. Tap to open it instead.</span></button></li>`).join('')}</ul>
       <p class="small">If this is a new admission of the same patient, keep both. The home screen lists them together under the patient.</p>
@@ -5807,7 +5878,7 @@ const DocxImport = (() => {
     const FMT = {
       pptx:{ label:'PowerPoint', go:'Create PowerPoint', hint:'Opens in PowerPoint, Keynote, or Google Slides, where you can edit it.' },
       pdf: { label:'PDF', go:'Create PDF', hint:'Ready to present or send; it cannot be edited. Speaker notes are not included, and the text cannot be selected.' },
-      key: { label:'Keynote', go:'Create for Keynote', hint:'Keynote turns the slides into a Keynote presentation on this iPad. After you tap Share, choose Keynote (tap More if you do not see it). Keynote may swap fonts it does not have.' } };
+      key: { label:'Keynote', go:'Create for Keynote', hint:'Keynote turns the slides into a Keynote presentation on this device. After you tap Share, choose Keynote (tap More if you do not see it). Keynote may swap fonts it does not have.' } };
     if(gReady()) FMT.gslides = { label:'Google Slides', go:'Save to Google Slides', hint:'Saves an editable copy in the PsychInterview folder of your Google Drive. You sign in with your Gmail account the first time in each session. Google Slides may swap fonts it does not have.' };
     const initials = CaseSlides.deidentify(d,'initials').label;
     const title = str(rec.presTitle) || str(d.caseTitle) || str(d.primaryDx).split(/\n/)[0].slice(0,90) || 'Case presentation';
@@ -5986,6 +6057,49 @@ const DocxImport = (() => {
     });
   }
   window.addEventListener('storage', e=>{ if(e.key===INBOX && e.newValue) whenUnlocked(checkInbox); });
+  /* ----- Keyboard shortcuts (laptops, and iPads with a keyboard) ----- */
+  function shortcutsSheet(){
+    const rows=[[KEY_MOD+' + F','Find in this record (on the records screen: search records)'],[KEY_ALT+' + ↓ / ↑','Next / previous section'],[KEY_MOD+' + E','Export (Word file, or PDF / Word / text for OPD notes)'],[KEY_MOD+' + S','Check that your typing is saved (it saves as you type)'],['Esc','Close a window, or clear the find box'],['Tab / Shift + Tab','Next / previous box'],['?','This list (when not typing in a box)']];
+    sheet(`<h3>Keyboard shortcuts</h3><table class="keys">${rows.map(([k,t])=>`<tr><th scope="row"><kbd>${h(k)}</kbd></th><td>${h(t)}</td></tr>`).join('')}</table>
+      <p class="small">You can also drop a Word file anywhere on the window to open it, or a backup file to restore it.</p>
+      <div class="tools end"><button class="btn primary" data-close>Done</button></div>`, (s2,close)=>{ s2.querySelector('[data-close]').onclick=close; });
+  }
+  const typingIn = el => !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+  document.addEventListener('keydown', e=>{
+    if(locked || e.isComposing) return;
+    const k=e.key, low=(k||'').toLowerCase(), mod=(e.metaKey||e.ctrlKey) && !e.altKey && !e.shiftKey, scrims=document.querySelectorAll('.scrim');
+    if(k==='Escape'){
+      if(scrims.length){ e.preventDefault(); scrims[scrims.length-1].remove(); return; }
+      const t=e.target; if(t && (t.id==='find'||t.id==='q') && t.value){ e.preventDefault(); t.value=''; t.dispatchEvent(new Event('input',{bubbles:true})); return; }
+      const r=$('#rail'); if(r && r.classList.contains('open')){ r.classList.remove('open'); const m=$('#menu'); if(m){ m.setAttribute('aria-expanded','false'); m.focus(); } }
+      return;
+    }
+    if(scrims.length) return;   // other keys belong to the open window
+    const ed = !!(cur && $('#railList'));
+    if(mod && low==='s'){ e.preventDefault(); if(cur) persist(); toast('Saved on this device. Your typing is saved as you go.'); return; }
+    if(mod && low==='f'){ const f = ed ? $('#find') : $('#q'); if(!f) return; e.preventDefault();
+      const m=$('#menu'); if(ed && m && getComputedStyle(m).display!=='none'){ $('#rail').classList.add('open'); m.setAttribute('aria-expanded','true'); }
+      f.focus(); f.select(); return; }
+    if(ed && mod && low==='e'){ e.preventDefault(); $('#export').click(); return; }
+    if(ed && e.altKey && !e.metaKey && !e.ctrlKey && !e.shiftKey && (k==='ArrowDown'||k==='ArrowUp')){ const n=secIdx+(k==='ArrowDown'?1:-1); e.preventDefault(); if(n>=0 && n<SECS().length) goSec(n); return; }
+    if(k==='?' && !e.metaKey && !e.ctrlKey && !typingIn(document.activeElement)){ e.preventDefault(); shortcutsSheet(); }
+  });
+  /* ----- Drop a file on the window: a Word file opens as a record, a backup file restores ----- */
+  { let dragN=0; const hasFiles = e => !!(e.dataTransfer && Array.from(e.dataTransfer.types||[]).includes('Files'));
+    const off = () => { dragN=0; document.body.classList.remove('dropping'); };
+    document.addEventListener('dragenter', e=>{ if(!hasFiles(e)) return; e.preventDefault(); if(!locked && ++dragN===1) document.body.classList.add('dropping'); });
+    document.addEventListener('dragover', e=>{ if(!hasFiles(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = locked ? 'none' : 'copy'; });
+    document.addEventListener('dragleave', e=>{ if(dragN && --dragN<=0) off(); });
+    document.addEventListener('drop', e=>{ if(!hasFiles(e)) return; e.preventDefault(); off(); if(locked) return;
+      if(document.querySelector('.scrim')){ toast('Close the open window first, then drop the file again.'); return; }
+      const fs=Array.from(e.dataTransfer.files||[]); if(!fs.length) return;
+      if(fs.length>1){ toast('Drop one file at a time.'); return; }
+      const f=fs[0];
+      if(/\.docx$/i.test(f.name)){ if(cur) persist(); importFile(f); }
+      else if(/\.json$/i.test(f.name)){ if(cur){ goBack(); setTimeout(()=>backupOpen(f), 300); } else backupOpen(f); }
+      else toast('PsychInterview opens Word files (.docx) and backup files (.json). Drop one of those.');
+    });
+  }
   window.addEventListener('pagehide', ()=>{ if(cur) persist(); });
   setTimeout(()=>{ if(gReady()) whenUnlocked(gResume); }, 0);
   document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden' && cur) persist(); });
