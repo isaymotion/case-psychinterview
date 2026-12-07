@@ -2,7 +2,7 @@ from common import *
 start('/home/claude/case-psychinterview', 8901)
 FIX = """()=>{const s=JSON.parse(localStorage.getItem('psyCaseApp.v1')); const now=Date.now(); let i=0;
   for(const r of Object.values(s.cases)){ r.created=now-864e5*(3+i); r.updated=now-36e5*(2+i*5); i++; }
-  s.last.newsSeen=28; s.last.backupAt=now; localStorage.setItem('psyCaseApp.v1',JSON.stringify(s)); }"""
+  s.last.newsSeen=29; s.last.backupAt=now; s.last.installHintOff=1; localStorage.setItem('psyCaseApp.v1',JSON.stringify(s)); }"""
 with sync_playwright() as p:
     b=p.chromium.launch(); cx=b.new_context(viewport={'width':1180,'height':820}, device_scale_factor=2, accept_downloads=True)
     pg=cx.new_page(); pg.goto(U); pg.wait_for_timeout(400)
