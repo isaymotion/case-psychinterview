@@ -2,7 +2,7 @@
 # usage: release.sh "<main subject>" "<body>" "<dev-tools subject>"
 set -e
 APP=${APP:-/home/claude/work/case-psychinterview}; DT=${DT:-/home/claude/work/dt}
-TAIL="Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+TAIL="Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ${SESSION:+Claude-Session: $SESSION}"
 cd "$APP"; git add -A
 if git log -1 --format=%s | grep -q '^wip$'; then git commit -q --amend -m "$1
