@@ -87,7 +87,7 @@ pdfinfo out.pdf | grep Pages                       # page-count check
 | Real cases done in the old chat | 2 (one ER consult + OPD follow-up; one 6-visit OPD series). PDFs exist on her side only and are **not** to be copied into the repo |
 | PsychInterview repo reviewed | **Done.** Mapping in section 6b |
 | Scoping answers (2026-12-07) | Input: typed + iPad Scan Text/paste + Claude case JSON. Storage: one record per visit. Output: PDF + Word + copy-paste text. Privacy: initials by default + scan |
-| OPD note record (kind `op`), initial consult / follow-up | **Live, website v44** (main `176e636`) and **App Store branch** (`29476f2`) |
+| OPD note record (kind `op`), initial consult / follow-up | **Live, website v44 + v45 fix** (main `57f5c01`) and **App Store branch** (`fb25083`) |
 | Chart text into the app | **Live:** iPad Scan Text (on-device) or paste → "Sort into note"; scanned medicines marked `[check]`; Undo |
 | Claude case JSON import | **Live:** pasted in "Import from Claude", pasted into the scan box, a .json file, or (App Store app) "Open in PsychInterview" |
 | Case JSON as the app's model | **Live:** `opdCaseJSON(list, {deid, preparedBy})` builds this schema; the app's JSON also builds with `case_summary_pdf.py` (checked) |

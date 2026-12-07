@@ -70,6 +70,7 @@ Detail moved out of HANDOFF.md on 2026-12-06 so the handoff stays short. Read HA
 | Filipino safety-plan wording | Awaiting review by a Filipino-speaking clinician |
 
 - v44 (2026-12-07): OPD notes, Scan Text + Sort into note, Claude case JSON import, case summary PDF/Word/text, initials default + privacy scan. Main `176e636`, store `29476f2`.
+- v45 (2026-12-07): OPD Word paragraph properties in schema order (`w:tabs` before `w:spacing`); t_opd.py now runs the docx validator. Main `57f5c01`, store `fb25083`.
 
 ## 3. Test details and checks
 - `t_opd.py` (v44): consult from scanned text (sort, Undo, re-sort), Word export and name, follow-up from the consult, sorting a pasted block, visit switch, privacy flags, course PDF (pdftotext), course Word, copy text, reopen single and course files, Claude case JSON via the import sheet and via the scan box (fixture `fixtures/opd_sample_case.json`, fictional). Works on `store` too (it removes the sample patient first).

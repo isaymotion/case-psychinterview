@@ -170,4 +170,8 @@ with sync_playwright() as p:
     pg.set_viewport_size({'width':390,'height':844}); pg.goto(U); pg.wait_for_timeout(300)
     pg.screenshot(path=os.path.join(out,'opd-phone-home.png'), full_page=True)
     b.close()
+import subprocess as _sp
+for _f in ('opd_consult.docx','opd_course.docx'):
+    _r=_sp.run(['python3','/mnt/skills/public/docx/scripts/office/validate.py',os.path.join(out,_f)],capture_output=True,text=True)
+    check('PASSED' in _r.stdout+_r.stderr, _f+' fails Word validation: '+(_r.stdout+_r.stderr)[-300:])
 print('errors', errs)
