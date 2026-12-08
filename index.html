@@ -539,11 +539,14 @@ body{zoom:var(--tz,1)}
 @media (prefers-reduced-motion:reduce){ .starts button,.cases li{transition:none} }
 /* ----- How to use (guide) and the sample patient ----- */
 .empty-help{color:var(--ink-2);margin:4px 0 0}
+.cases .who .tag-sample,.pt-head .who .tag-sample{display:inline-block;font-size:11px;color:var(--blue-deep);vertical-align:3px}
 @media (max-width:900px){ .bar.top #guide .lbl{display:none} }
 .tag-sample{display:inline-block;font:600 11px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--blue-deep);background:var(--wash);border:1px solid var(--line);border-radius:999px;padding:3px 7px;vertical-align:2px;margin-left:6px}
+.g-samples-h{font:600 20px/1.25 var(--serif);margin:6px 0 4px}
+.g-samples-p{color:var(--ink-2);margin:0 0 12px}
 .g-sample{display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:18px 20px;margin:0 0 14px}
 .g-sample>div:first-child{flex:1 1 340px}
-.g-sample h3{margin:0 0 6px;font:600 19px/1.25 var(--serif)}
+.g-sample h3{margin:0 0 6px;font:600 17px/1.25 var(--sans)}
 .g-sample p{margin:0;color:var(--ink-2)}
 .g-pdf{color:var(--ink-2);margin:0 0 22px}
 .g-pdf a{color:var(--blue)}
@@ -574,6 +577,7 @@ body{zoom:var(--tz,1)}
 .g-sec .dots .h{background:linear-gradient(90deg,var(--blue) 50%,transparent 50%)}
 .g-sec .dots .f{background:var(--blue)}
 .g-try{margin:14px 0 0}
+.g-try .btn{white-space:normal;text-align:left;max-width:100%}
 .g-top{margin:10px 0 0;font-size:14px}
 .g-top a{color:var(--ink-3)}
 /* ----- laptops and monitors ----- */
@@ -4126,16 +4130,104 @@ const DocxImport = (() => {
     followup:'Return in 1 week, or sooner if thoughts of self-harm worsen.',
     discussion:'A first depressive episode after a psychosocial stressor in a young adult with a family history of depression. Outpatient treatment with an SSRI and psychotherapy is appropriate when risk is managed with family support and close follow-up.'
   });
-  const sampleRec = () => Object.values(store.cases).find(c=>c.sample && c.kind==='case');
-  /* First launch only (no records yet), or on request (force). Returns the record id. */
-  function addSample(force){
-    if(!force && (store.last.sampleAdded || Object.keys(store.cases).length)){
-      if(!store.last.sampleAdded){ store.last.sampleAdded=-1; persist(); }   // already in use: never add her on its own later (e.g. after Delete all)
-      return null; }
-    const have=sampleRec(); if(have) return have.id;
-    const id='sample'+newId(), now=Date.now();
-    store.cases[id] = {id, kind:'case', sample:true, created:now, updated:now, data:sampleData(now)};
-    store.last.sampleAdded = now; persist(); return id;
+  /* Second sample patient: Jose Protacio Santos, a made-up 32-year-old man with schizophrenia, seen at the OPD:
+     an initial consult and four follow-ups over about four and a half months (dates count back from the day he is added). Every detail is invented. */
+  const sampleOpdVisits = now => {
+    const dt = days => new Date(now - days*864e5).toLocaleDateString('en-US',{dateStyle:'medium'});
+    const base = { patient:'Santos, Jose Protacio M.', mrn:'SAMPLE-0002', location:'OPD', companion:'Mother', author:'', attending:'' };
+    const R = (dose, sig, qty) => ['Risperidone 2 mg tablet', dose, sig, qty];
+    return [
+      { ...base, visit:'Initial consult', datetime:dt(136), agesex:'32 / M', seenTime:'9:40 AM',
+        vitals:{BP:'120/80', Temp:'36.5', PR:'88', RR:'18', 'O₂ sat':'98%', Wt:'62 kg'},
+        cc:'"May bumubulong sa akin na papatayin daw ako ng mga kapitbahay." (Someone whispers that the neighbours will kill me.) Not sleeping, stopped working.',
+        hpi:'About 2 months before consult he began hearing two male voices commenting on him and saying the neighbours plan to poison him. He stopped eating food not cooked by his mother, slept 2 to 3 hours a night and stayed in his room. He stopped driving his tricycle 6 weeks ago. One week before consult he shouted at a neighbour from the window. No aggression, no self-harm.\nHe stopped risperidone about a year ago because he felt well and disliked the sleepiness.',
+        pastHx:'First episode at 26: similar voices and suspiciousness; admitted for 3 weeks at a provincial hospital and discharged on risperidone. Well for about 5 years on medication. No medical illness.',
+        subst:'Smokes 10 cigarettes a day. Occasional beer with friends before the illness; none in the past year. No illicit drugs.',
+        otherHx:'Single, lives with his mother and younger sister. Finished high school. A tricycle driver until 6 weeks ago. Father died of a heart attack 3 years ago. A maternal uncle was "nasiraan ng bait" (became mentally ill) and was never treated.',
+        mseParts:{Appearance:'Thin, unshaven, wearing a jacket despite the heat', Behavior:'Guarded, glances at the door; cooperative with his mother present', Speech:'Soft, slow, decreased in amount', 'Mood / affect':'"Kinakabahan" (nervous); blunted, anxious', 'Thought process':'Mostly goal-directed, at times tangential', 'Thought content':'Persecutory delusion that neighbours plan to poison him; no suicidal or homicidal ideation', Perception:'Auditory hallucinations: two male voices commenting on him', Orientation:'Oriented to person, place and time', Concentration:'Fair', Memory:'Intact', 'Abstract thinking':'Concrete', 'General knowledge':'Adequate'},
+        si:{SI:'Denied', Plan:'None', Intent:'None', 'Actions taken':'None'}, hi:{HI:'Denied', Plan:'None', Intent:'None', 'Actions / access':'None'},
+        insight:'Poor', judgment:'Fair',
+        primaryDx:'Schizophrenia, multiple episodes, currently in acute episode', otherDx:'Tobacco use',
+        assessment:'Relapse of schizophrenia after stopping risperidone a year ago. No risk to self or others at present; mother able to supervise medicines, so managed as an outpatient.',
+        suicideRisk:'Low',
+        meds:[R('2 mg','1 tablet at bedtime for 1 week, then 1 tablet twice a day','#30')],
+        plan:'Psychoeducation for patient and mother: relapse, the need to keep taking medicine, warning signs.\nMother to hold and give the medicines.\nRequest CBC, FBS, lipid profile; baseline weight and waist recorded.\nReturn sooner or go to the ER if he becomes aggressive, stops eating, or talks of harming himself or others.',
+        dispo:'Home, OPD follow-up', nextFu:dt(122) },
+      { ...base, visit:'Follow-up', datetime:dt(122), agesex:'32 / M', seenTime:'10:15 AM',
+        vitals:{BP:'118/78', Temp:'36.6', PR:'84', RR:'18', 'O₂ sat':'98%', Wt:'62 kg'},
+        interval:'Taking risperidone 2 mg twice a day for 1 week, given by his mother. Sleeps 6 hours. Voices still daily but "mas mahina" (softer). Still eats only food his mother cooks.',
+        quote:'"Medyo tahimik na yung boses."', sleepEtc:{Sleep:'6 hours, sleepy in the morning', Appetite:'Fair', 'Daily activities / work':'Stays home; watches TV with the family'},
+        adherence:'Adherent', sideEffects:'Morning drowsiness. No stiffness or tremor.',
+        mseParts:{Appearance:'Neatly groomed', Behavior:'Less guarded; better eye contact', 'Mood / affect':'"Okay lang"; blunted', 'Thought content':'Persecutory belief less intense: "baka hindi naman nila ako lalasunin"', Perception:'Voices daily, softer'},
+        si:{SI:'Denied', Plan:'None', Intent:'None', 'Actions taken':'None'}, hi:{HI:'Denied', Plan:'None', Intent:'None', 'Actions / access':'None'},
+        insight:'Poor', judgment:'Fair',
+        primaryDx:'Schizophrenia, multiple episodes, currently in acute episode',
+        assessment:'Early partial response at 2 weeks. Tolerating the medicine apart from morning drowsiness.', suicideRisk:'Low',
+        meds:[R('2 mg','1 tablet at 8 PM and 1 tablet at 10 PM','#60')],
+        plan:'Keep risperidone 4 mg a day; give both doses in the evening for the drowsiness.\nLabs: CBC and FBS normal, lipids pending.',
+        dispo:'Home, OPD follow-up', nextFu:dt(94) },
+      { ...base, visit:'Follow-up', datetime:dt(94), agesex:'32 / M', seenTime:'9:05 AM',
+        vitals:{BP:'120/80', Temp:'36.4', PR:'90', RR:'18', 'O₂ sat':'99%', Wt:'63.5 kg'},
+        interval:'Voices now a few times a week. Eats at the table with the family again. Over the last 10 days, cannot sit still and paces at night.',
+        quote:'"Hindi ako mapakali, gusto kong maglakad nang maglakad."', sleepEtc:{Sleep:'5 hours, wakes to pace', Appetite:'Good', 'Daily activities / work':'Helps his mother at their sari-sari store in the morning'},
+        adherence:'Adherent', sideEffects:'Restlessness of the legs, worse in the evening (akathisia). No tremor or rigidity.',
+        mseParts:{Behavior:'Shifts his legs and stands up twice during the interview', 'Mood / affect':'"Iritable"; restricted', 'Thought content':'No active persecutory delusions; doubts the neighbours ever meant harm', Perception:'Occasional voices, not commanding'},
+        si:{SI:'Denied', Plan:'None', Intent:'None', 'Actions taken':'None'}, hi:{HI:'Denied', Plan:'None', Intent:'None', 'Actions / access':'None'},
+        insight:'Fair', judgment:'Good',
+        primaryDx:'Schizophrenia, multiple episodes, currently in partial remission', otherDx:'Medication-induced acute akathisia',
+        assessment:'Psychotic symptoms improving. Akathisia from risperidone; dose kept, propranolol added.', suicideRisk:'Low',
+        meds:[R('2 mg','1 tablet at 8 PM and 1 tablet at 10 PM','#60'), ['Propranolol 10 mg tablet','10 mg','1 tablet twice a day','#60']],
+        plan:'Add propranolol for akathisia; check pulse before each dose (hold if below 60).\nExplained that the restlessness is a side effect and can be treated, so he should not stop the risperidone.',
+        dispo:'Home, OPD follow-up', nextFu:dt(66) },
+      { ...base, visit:'Follow-up', datetime:dt(52), agesex:'32 / M', seenTime:'11:30 AM', companion:'Younger sister',
+        vitals:{BP:'122/80', Temp:'36.5', PR:'76', RR:'18', 'O₂ sat':'98%', Wt:'65 kg'},
+        interval:'Came 2 weeks late. Mother was in the province for 3 weeks; he skipped many evening doses and ran out 5 days ago. Voices back most days, "parang dati" (like before). Sleeping 4 hours.',
+        quote:'"Naubos po yung gamot, akala ko okay na ako."', sleepEtc:{Sleep:'4 hours', Appetite:'Fair', 'Daily activities / work':'Stopped helping at the store'},
+        adherence:'Not taking', sideEffects:'Restlessness gone since stopping the medicines.',
+        mseParts:{Appearance:'Unshaven', Behavior:'Guarded again', 'Mood / affect':'Anxious; blunted', 'Thought content':'Re-emerging suspicion of the neighbours; no plan to act on it', Perception:'Voices most days'},
+        si:{SI:'Denied', Plan:'None', Intent:'None', 'Actions taken':'None'}, hi:{HI:'Denied', Plan:'None', Intent:'None', 'Actions / access':'None'},
+        insight:'Fair', judgment:'Fair',
+        primaryDx:'Schizophrenia, multiple episodes, currently in acute episode',
+        assessment:'Early relapse after 3 weeks of poor adherence while his mother was away. Twice-daily tablets are hard for him without supervision. Weight up 3 kg since the first visit.', suicideRisk:'Low',
+        meds:[R('2 mg','2 tablets at bedtime (once a day)','#60'), ['Propranolol 10 mg tablet','10 mg','1 tablet twice a day, only if the restlessness returns','#20']],
+        plan:'Restart risperidone as one bedtime dose of 4 mg; sister to supervise until the mother returns.\nDiscussed a monthly long-acting injection to replace the tablets; patient and sister to decide with the mother.\nDiet and walking advice for the weight gain; repeat FBS and lipids in 3 months.',
+        dispo:'Home, OPD follow-up', nextFu:dt(24) },
+      { ...base, visit:'Follow-up', datetime:dt(24), agesex:'32 / M', seenTime:'9:20 AM',
+        vitals:{BP:'118/76', Temp:'36.6', PR:'80', RR:'16', 'O₂ sat':'99%', Wt:'64 kg'},
+        interval:'Adherent to the bedtime dose, given by his mother. Voices rare, about once a week, and he ignores them. No restlessness; propranolol not needed. Walks every morning; lost 1 kg. Family agreed to try the monthly injection.',
+        quote:'"Gusto ko na ulit mag-pasada."', sleepEtc:{Sleep:'7 to 8 hours', Appetite:'Good', 'Daily activities / work':'Runs the store mornings; wants to drive the tricycle again'},
+        adherence:'Adherent', sideEffects:'None reported.',
+        mseParts:{Appearance:'Clean, shaved', Behavior:'Cooperative, good eye contact, smiles', 'Mood / affect':'"Maayos naman"; reactive', 'Thought content':'No delusions elicited', Perception:'Rare voices, not distressing'},
+        si:{SI:'Denied', Plan:'None', Intent:'None', 'Actions taken':'None'}, hi:{HI:'Denied', Plan:'None', Intent:'None', 'Actions / access':'None'},
+        insight:'Good', judgment:'Good',
+        primaryDx:'Schizophrenia, multiple episodes, currently in partial remission',
+        assessment:'Partial remission on risperidone 4 mg at bedtime with supervised doses. Family prefers a long-acting injection to prevent another relapse from missed doses.', suicideRisk:'Low',
+        meds:[R('2 mg','2 tablets at bedtime (once a day)','#60')],
+        plan:'Continue risperidone 4 mg at bedtime while the long-acting injection is arranged (check availability and cost at the pharmacy and through the hospital\'s assistance program).\nNot fit to drive for hire yet: review at the next visit.\nRepeat FBS and lipids before the next visit.',
+        dispo:'Home, OPD follow-up', nextFu:dt(-4) }
+    ];
+  };
+  /* which: 'case' = Maria Clara's case; 'opd' = Jose's OPD visits (the latest visit is the one that opens) */
+  const sampleRec = (which='case') => which==='opd'
+    ? Object.values(store.cases).filter(c=>c.sample && c.kind==='op').sort((a,b)=>(opdTime(b.data)||b.created)-(opdTime(a.data)||a.created))[0]
+    : Object.values(store.cases).find(c=>c.sample && c.kind==='case');
+  function putSample(which, now){
+    if(which==='opd'){ const vs=sampleOpdVisits(now); let id=null;
+      vs.forEach((d,k)=>{ const t=now-(vs.length-k)*1000; id='sample'+newId()+k; store.cases[id]={id, kind:'op', sample:true, created:t, updated:t, data:d}; });
+      return id; }
+    const id='sample'+newId(); store.cases[id]={id, kind:'case', sample:true, created:now, updated:now, data:sampleData(now)}; return id;
+  }
+  /* First launch (no records yet): both sample patients. On request (which = 'case' or 'opd'): that one, unless already there. Returns the record to open. */
+  function addSample(which){
+    if(!which){
+      if(store.last.sampleAdded || Object.keys(store.cases).length){
+        if(!store.last.sampleAdded){ store.last.sampleAdded=-1; persist(); }   // already in use: never add them on their own later (e.g. after Delete all)
+        return null; }
+      const now=Date.now(); putSample('opd', now); putSample('case', now+5);
+      store.last.sampleAdded=now; persist(); return null; }
+    if(which===true) which='case';
+    const have=sampleRec(which); if(have) return have.id;
+    const id=putSample(which, Date.now()); persist(); return id;
   }
 
   function load(){
@@ -4170,6 +4262,10 @@ const DocxImport = (() => {
   /* ----- What's new. Newest entry FIRST; id goes up by one each release (it is the key for the unseen badge).
      Add an entry on every release, with the cache number from sw.js as v. Types: feature (New), update (Improved), fix (Fixed). ----- */
   const CHANGELOG=[
+    {id:31, v:'v48', date:'2026-12-08', title:'A second sample patient, with OPD visits', items:[
+      ['feature','Sample patient Jose Protacio Santos: a made-up 32-year-old man with schizophrenia seen at the OPD five times (an initial consult, then follow-ups for early response, akathisia, a relapse after missed doses, and recovery). Export from any of his visits to practise making a case summary of all five as PDF, Word or text.'],
+      ['update','New users get both sample patients the first time they open the app. Anyone else can add either one under How to use, which now has a card for each.']
+    ]},
     {id:30, v:'v47', date:'2026-12-08', title:'How to use, and a sample patient to practise on', items:[
       ['feature','How to use: the user guide is now inside the app. Tap How to use in the top bar of the home screen. It works offline, with a contents list and Try it buttons that open the sample patient. The PDF with pictures is linked at the top.'],
       ['feature','Sample patient: Maria Clara Santos, a made-up 24-year-old outpatient with a first depressive episode, with PHQ-9, GAD-7 and a family genogram. She is added the first time the app is opened, marked Sample, so new users can try every screen and export without real patient data. Delete her when you are done; How to use adds her again.']
@@ -4479,7 +4575,7 @@ const DocxImport = (() => {
             ${list.length ? `<ul class="cases">${byPt ? homeGroups(list).map((g,gi)=> g.pt && g.recs.length>1 ? group(g,gi) : g.recs.map(card).join('')).join('') : list.map(card).join('')}</ul>
               <p class="nomatch" id="nomatch" hidden>No record matches. Clear the search or choose <strong>All</strong>.</p>`
               : `<p class="empty">Nothing here yet. Tap <strong>New case</strong> to start an interview, or <strong>Open Word file</strong> to continue one you exported.</p>
-                 <p class="empty-help">New to PsychInterview? <button class="linkbtn" id="emptyGuide">Read How to use</button> or <button class="linkbtn" id="emptySample">practise on the sample patient</button>.</p>`}
+                 <p class="empty-help">New to PsychInterview? <button class="linkbtn" id="emptyGuide">Read How to use</button>, where you can add two sample patients to practise on, or <button class="linkbtn" id="emptySample">open the sample case</button>.</p>`}
             <div class="privacy"><strong>Where your data lives.</strong> Records are saved only in this app on this device; nothing is uploaded anywhere, and nothing syncs between your devices. Export the Word file to your hospital's approved storage, then delete the record here.</div>
             <div class="backup"><h3>Backup</h3>
               <p>${list.length?'Save every record on this device to one file, as a safety copy or to move them to another device (iPad, Mac or Windows laptop): save the file here, then on the other device choose Restore from a backup file. ':''}${store.last.backupAt?'Last backup saved '+h(when(store.last.backupAt))+'.':list.length?'No backup has been saved from this device yet.':'Have a backup file from this app? Bring its records back here.'}</p>
@@ -4511,7 +4607,7 @@ const DocxImport = (() => {
     $('#imp').onclick = ()=>{ pickFile(importFile); }; wireLook();
     ['#news','#newsStrip','#newsLink'].forEach(q=>{ const b=$(q); if(b) b.onclick=renderNews; });
     ['#guide','#guideLink','#emptyGuide'].forEach(q=>{ const b=$(q); if(b) b.onclick=renderGuide; });
-    { const b=$('#emptySample'); if(b) b.onclick=()=>openRec(addSample(true)); }
+    { const b=$('#emptySample'); if(b) b.onclick=()=>openRec(addSample('case')); }
     document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openRec(b.dataset.open));
     document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>askDelete(b.dataset.del));
     document.querySelectorAll('[data-newpn]').forEach(b=>b.onclick=()=>{ const src=store.cases[b.dataset.newpn]; if(src) createProgress(src.data, src.kind, recTitle(src)+' ('+lc(recKind(src))+')'); });
@@ -4739,27 +4835,33 @@ const DocxImport = (() => {
   /* ----- What's new ----- */
   /* ----- How to use: the user guide inside the app (text from guide.js, made from the PDF guide's source) ----- */
   const GUIDE_PDF = 'https://isaymotion.github.io/case-psychinterview/guide/PsychInterview-User-Guide.pdf';
-  const GUIDE_TRY = { '4':['Try it: open the sample case', 0], '5':['Try it: open the sample case', 0], '6':['Try it: export the sample case', 'export'], '7':['Try it: make slides of the sample case', 'slides'] };
+  const GUIDE_TRY = { '4':['Try it: open the sample case', 0], '5':['Try it: open the sample case', 0], '6':['Try it: export the sample case', 'export'], '7':['Try it: make slides of the sample case', 'slides'], '9':['Try it: Jose\'s case summary', 'opdexport'] };
   function loadGuide(){ return window.PI_GUIDE ? Promise.resolve(window.PI_GUIDE) : new Promise(res=>{ const sc=document.createElement('script'); sc.src='guide.js'; sc.onload=()=>res(window.PI_GUIDE||null); sc.onerror=()=>res(null); document.head.appendChild(sc); }); }
   function openSample(at){
-    const id=addSample(true); if(!id) return; const rec=store.cases[id];
+    const opd = typeof at==='string' && at.startsWith('opd');
+    const id=addSample(opd ? 'opd' : 'case'); if(!id) return; const rec=store.cases[id];
     if(at==='geno'){ const i=SECS(rec).findIndex(x=>x.fields.some(f=>f.t==='family')); rec.at=SECS(rec)[Math.max(0,i)].id; }
     else if(typeof at==='number') rec.at=SECS(rec)[at].id;
     persist(); openRec(id);
-    if(at==='export') setTimeout(()=>{ const b=$('#export'); if(b) b.click(); }, 60);
+    if(at==='export' || at==='opdexport') setTimeout(()=>{ const b=$('#export'); if(b) b.click(); }, 60);
     if(at==='slides') setTimeout(()=>{ const b=$('#pres'); if(b) b.click(); }, 60);
   }
   async function renderGuide(){
     cur=null; document.title='How to use | PsychInterview'; syncURL('#/guide', !location.hash);
-    const G = await loadGuide(), sm = sampleRec();
+    const G = await loadGuide(), sm = sampleRec(), so = sampleRec('opd'), nv = Object.values(store.cases).filter(c=>c.sample && c.kind==='op').length;
     document.body.innerHTML = `
       <header class="bar top"><button class="btn ghost" id="back" aria-label="Back to records">‹ Records</button><h1>How to use</h1>${lookButtons()}</header>
       <main class="news guide">
         <h2>How to use PsychInterview</h2>
         <p class="lead">A step-by-step guide for psychiatry residents: writing a case, notes and patient documents, and exporting them as Word files, slides and PDFs.</p>
-        <div class="g-sample"><div><h3>Practise on the sample patient</h3>
-          <p><strong>Maria Clara Santos</strong> is a made-up 24-year-old outpatient with a first depressive episode. Her case is filled in, with PHQ-9, GAD-7 and a family genogram, so you can try every screen and export without real patient data. Delete her when you are done; you can add her again here.</p></div>
-          <div class="tools">${sm?`<button class="btn primary" data-sm="0">Open her case</button><button class="btn" data-sm="geno">See her genogram</button>`:`<button class="btn primary" data-sm="0">Add the sample patient</button>`}</div></div>
+        <h3 class="g-samples-h">Practise on the sample patients</h3>
+        <p class="g-samples-p">Two made-up patients, so you can try every screen and export without real patient data. Delete them when you are done; you can add them again here.</p>
+        <div class="g-sample"><div><h3>Maria Clara Santos: a case</h3>
+          <p>A 24-year-old outpatient with a first depressive episode. Her case is filled in, with PHQ-9, GAD-7 and a family genogram.</p></div>
+          <div class="tools">${sm?`<button class="btn primary" data-sm="0">Open her case</button><button class="btn" data-sm="geno">See her genogram</button>`:`<button class="btn primary" data-sm="0">Add Maria Clara</button>`}</div></div>
+        <div class="g-sample"><div><h3>Jose Protacio Santos: OPD visits</h3>
+          <p>A 32-year-old man with schizophrenia: an initial consult and four follow-ups (relapse, akathisia, missed doses, recovery). Export from any visit makes a case summary of all ${so?nv:5}.</p></div>
+          <div class="tools">${so?`<button class="btn primary" data-sm="opd">Open his latest visit</button><button class="btn" data-sm="opdexport">Make his case summary</button>`:`<button class="btn primary" data-sm="opd">Add Jose</button>`}</div></div>
         <p class="g-pdf">The full guide with pictures: <a href="${GUIDE_PDF}" target="_blank" rel="noopener">open the PDF</a> (needs internet).</p>
         ${G ? `<nav class="g-toc" aria-label="Guide contents"><ol>${G.map(x=>`<li><a href="#/guide" data-g="${h(x.n)}"><span>${h(x.n)}</span>${h(x.title)}</a></li>`).join('')}</ol></nav>
           ${G.map(x=>`<section class="g-sec" id="g-${h(x.n)}"><h3><span>${h(x.n)}</span>${h(x.title)}</h3>${x.html}${GUIDE_TRY[x.n]?`<p class="g-try"><button class="btn sm" data-sm="${GUIDE_TRY[x.n][1]}">${h(GUIDE_TRY[x.n][0])} ›</button></p>`:''}<p class="g-top"><a href="#/guide" data-gtop>Back to contents</a></p></section>`).join('')}`
