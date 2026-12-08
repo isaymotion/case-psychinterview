@@ -17,4 +17,5 @@ echo "== navigation: resume, back, find, blanks, patient documents";      timeou
 echo "== Word file without the name, backup reminder";                   timeout 300 python3 t_more.py "$T" "$APP" "$FX" "$OUT" 2>&1 | tail -1
 echo "== OPD notes: sort chart text, Word, course summary, reopen";  timeout 300 python3 t_opd.py "$T" "$APP" "$OUT" 2>&1 | tail -1
 echo "== laptop: device wording, shortcuts, wide screens, drop a file, install hint"; timeout 300 python3 t_laptop.py "$T" "$APP" "$FX" "$OUT" 2>&1 | tail -1
+echo "== sample patient and How to use guide"; timeout 300 python3 t_guide.py "$T" "$APP" "$OUT" 2>&1 | tail -1
 echo "Passing = every 'errors' line is [] and no Traceback."

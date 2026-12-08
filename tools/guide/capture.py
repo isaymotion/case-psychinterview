@@ -3,7 +3,7 @@ CONSULT = re.search(r'CONSULT = """(.*?)"""', src, re.S).group(1)
 start('/home/claude/case-psychinterview', 8901)
 FIX = """()=>{const s=JSON.parse(localStorage.getItem('psyCaseApp.v1')); const now=Date.now(); let i=0;
   for(const r of Object.values(s.cases)){ r.created=now-864e5*(3+i); r.updated=now-36e5*(2+i*5); i++; }
-  s.last.newsSeen=29; s.last.backupAt=now; s.last.installHintOff=1; localStorage.setItem('psyCaseApp.v1',JSON.stringify(s)); }"""
+  s.last.newsSeen=30; s.last.backupAt=now; s.last.installHintOff=1; localStorage.setItem('psyCaseApp.v1',JSON.stringify(s)); }"""
 def shot(pg,name,full=False,el=None):
     pg.wait_for_timeout(350)
     try:
@@ -14,7 +14,7 @@ def step(name,fn):
     except Exception as e: print('FAIL step',name,str(e)[:200])
 with sync_playwright() as p:
     b=p.chromium.launch(); cx=b.new_context(viewport={'width':1180,'height':820}, device_scale_factor=2)
-    pg=cx.new_page(); pg.goto(U); pg.wait_for_timeout(400); pg.evaluate("localStorage.setItem('psyCaseApp.v1',JSON.stringify({cases:{},last:{newsSeen:29,installHintOff:1}}))"); pg.reload()
+    pg=cx.new_page(); pg.goto(U); pg.wait_for_timeout(400); pg.evaluate("localStorage.setItem('psyCaseApp.v1',JSON.stringify({cases:{},last:{newsSeen:30,installHintOff:1}}))"); pg.reload()
     shot(pg,'01-home-empty')
     pg.evaluate(SEED, DATA); pg.evaluate(FIX); pg.goto(U); pg.wait_for_timeout(400)
     shot(pg,'02-home-records')

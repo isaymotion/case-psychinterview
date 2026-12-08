@@ -18,6 +18,7 @@ SEED = """(c)=>{ const now=new Date(2026,9,7);
 N = "Object.keys(JSON.parse(localStorage.getItem('psyCaseApp.v1')).cases).length"
 with sync_playwright() as p:
     b=p.chromium.launch(); cx=b.new_context()   # one context, so every page sees the same saved records
+    cx.add_init_script("if(!localStorage.getItem('psyCaseApp.v1')) localStorage.setItem('psyCaseApp.v1', JSON.stringify({cases:{}, last:{sampleAdded:1}}))")   # no sample patient: these checks start from an empty app
     def page(w,hh,scheme='light'):
         pg=cx.new_page(); pg.set_viewport_size({'width':w,'height':hh}); pg.emulate_media(color_scheme=scheme)
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type=='error' and errs.append(m.text))
