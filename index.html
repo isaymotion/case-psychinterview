@@ -537,6 +537,45 @@ body{zoom:var(--tz,1)}
 .news-type.feature{--c:var(--blue)} .news-type.update{--c:var(--good)} .news-type.fix{--c:var(--risk)}
 @media (max-width:640px){ .news-entry{grid-template-columns:1fr} .news-date{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px} .news-body li{grid-template-columns:1fr;gap:2px} }
 @media (prefers-reduced-motion:reduce){ .starts button,.cases li{transition:none} }
+/* ----- How to use (guide) and the sample patient ----- */
+.empty-help{color:var(--ink-2);margin:4px 0 0}
+@media (max-width:900px){ .bar.top #guide .lbl{display:none} }
+.tag-sample{display:inline-block;font:600 11px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--blue-deep);background:var(--wash);border:1px solid var(--line);border-radius:999px;padding:3px 7px;vertical-align:2px;margin-left:6px}
+.g-sample{display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:18px 20px;margin:0 0 14px}
+.g-sample>div:first-child{flex:1 1 340px}
+.g-sample h3{margin:0 0 6px;font:600 19px/1.25 var(--serif)}
+.g-sample p{margin:0;color:var(--ink-2)}
+.g-pdf{color:var(--ink-2);margin:0 0 22px}
+.g-pdf a{color:var(--blue)}
+.g-toc ol{list-style:none;margin:0 0 10px;padding:0;columns:2 280px;column-gap:28px}
+.g-toc li{break-inside:avoid}
+.g-toc a{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.g-toc a span,.g-sec h3 span{color:var(--blue);font-weight:700;min-width:22px}
+.g-toc a:hover{color:var(--blue)}
+.g-sec{border-top:2px solid var(--ink);margin-top:34px;padding-top:6px}
+.g-sec>h3{font:600 26px/1.2 var(--serif);margin:10px 0 10px;display:flex;gap:10px;outline:none}
+.g-sec h3+.lead{margin-top:0}
+.g-sec h3:not(:first-child){font:600 18px/1.3 var(--sans);margin:22px 0 6px}
+.g-sec p,.g-sec li{line-height:1.55}
+.g-sec ul,.g-sec ol{padding-left:22px}
+.g-sec .steps{list-style:none;padding-left:0;counter-reset:s}
+.g-sec .steps>li{counter-increment:s;position:relative;padding-left:34px;margin:0 0 8px}
+.g-sec .steps>li::before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font:700 12px/22px var(--sans);text-align:center}
+.g-sec .box{border-left:4px solid var(--blue);background:var(--wash);padding:12px 16px;margin:12px 0;border-radius:0 10px 10px 0}
+.g-sec .box.warn{border-color:#c0504d;background:color-mix(in srgb,#c0504d 9%,var(--paper))}
+.g-sec .box.tip{border-color:#3c8a52;background:color-mix(in srgb,#3c8a52 9%,var(--paper))}
+.g-sec .box .t{display:block;font-weight:700;margin-bottom:3px}
+.g-sec .box p:last-child,.g-sec .box ul:last-child{margin-bottom:0}
+.g-sec table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:.95em}
+.g-sec th,.g-sec td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.g-sec th{background:var(--wash)}
+.g-sec .kbtn{display:inline-block;font:600 .88em/1.4 var(--sans);border:1px solid var(--line);border-radius:6px;padding:0 6px;background:var(--paper);color:var(--blue-deep);white-space:nowrap}
+.g-sec .dots span{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--blue);vertical-align:-1px;margin:0 3px 0 6px}
+.g-sec .dots .h{background:linear-gradient(90deg,var(--blue) 50%,transparent 50%)}
+.g-sec .dots .f{background:var(--blue)}
+.g-try{margin:14px 0 0}
+.g-top{margin:10px 0 0;font-size:14px}
+.g-top a{color:var(--ink-3)}
 /* ----- laptops and monitors ----- */
 .side{display:none}
 .kbd-only{display:none}
@@ -3986,7 +4025,7 @@ const DocxImport = (() => {
 /* ---------- App ---------- */
 (function(){
   const KEY='psyCaseApp.v1';
-  const VERSION='December 7, 2026';
+  const VERSION='December 8, 2026';
   const $ = (s,el=document)=>el.querySelector(s);
   const h = s => String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const FIELDS = {}; Object.keys(SCHEMAS).forEach(k=>FIELDS[k]={});
@@ -4002,6 +4041,102 @@ const DocxImport = (() => {
   window.addEventListener('appinstalled', ()=>{ installEvt=null; store.last.installHintOff=1; persist(); });
   const installHint = () => !window.PINative && !store.last.installHintOff && !(navigator.standalone || matchMedia('(display-mode: standalone)').matches)
     && matchMedia('(hover: hover) and (pointer: fine)').matches && !/iPad|iPhone|Android/.test(navigator.userAgent) && !(navigator.maxTouchPoints>1 && /Macintosh/.test(navigator.userAgent));
+
+  /* Sample patient: Maria Clara Santos, a made-up 24-year-old with a first depressive episode, seen as an outpatient.
+     Added on first launch and from the guide (How to use > Add the sample patient). Every detail is invented.
+     In the App Store version she does not count as a free patient. */
+  const SAMPLE_FAMILY = [
+    {id:'sf1', rel:'Father', name:'Ernesto', age:'55', status:'Living', med:true, cond:'Hypertension', desc:'A jeepney operator in Batangas; strict but supportive.'},
+    {id:'sf2', rel:'Mother', name:'Teresa', age:'52', status:'Living', psych:true, cond:'MDD', desc:'A public school teacher; treated for depression in her 30s, now well.'},
+    {id:'sf3', rel:'Sister', name:'Liza', age:'29', status:'Living', withPt:true, desc:'A staff nurse; the patient lives with her. Brought her to the clinic.'},
+    {id:'sf4', rel:"Sibling's spouse / partner", of:'sf3', sex:'Male', name:'Paolo', age:'31', status:'Living', withPt:true, desc:'Liza\'s husband; a civil engineer.'},
+    {id:'sf5', rel:'Nephew', of:'sf3', name:'Gabriel', age:'3', status:'Living', withPt:true},
+    {id:'sf6', rel:'Brother', name:'Miguel', age:'20', status:'Living', desc:'A college student in the province.'},
+    {id:'sf7', rel:'Maternal uncle', name:'Rodel', age:'48', status:'Living', subst:true, cond:'Alcohol use', desc:'Drinks daily; estranged from the family.'},
+    {id:'sf8', rel:'Maternal grandmother', name:'Remedios', age:'74', status:'Deceased', med:true, cond:'Stroke'}
+  ];
+  const sampleData = now => ({
+    patient:'Santos, Maria Clara R.', mrn:'SAMPLE-0001', datetime:when(now), agesex:'24 / F', location:'Outpatient clinic',
+    caseTitle:'A case of major depressive disorder, single episode, moderate, in a young working woman',
+    objectives:['To present a first depressive episode after a work stressor','To discuss outpatient management and safety planning'],
+    marital:'Single', occupation:'Call-center agent', referred:'Self, urged by her older sister', livingwith:'Older sister, brother-in-law and nephew',
+    idsummary:'Maria Clara, a 24-year-old single woman, a call-center agent from Quezon City, came for her first psychiatric consult with her older sister. The history came from both and is reliable. (This is a made-up sample patient for practice. Edit, export or delete her freely.)',
+    cc:'"Hindi ako makatulog, at pakiramdam ko palpak ako sa lahat." (I can\'t sleep, and I feel like I\'m failing at everything.)',
+    informant:'Patient and older sister (Liza)', reliability:'Good', otherSources:'None. First consult.',
+    premorbid:'Described by her sister as cheerful, conscientious and eager to please; a few close friends from college; copes by keeping busy and by praying.',
+    onset:'About 3 months before consult',
+    hpi:'Three months before consult, after she was moved from team leader back to agent for missing targets, she began waking at 3 AM and could not return to sleep.\nOver the next weeks she stopped going out with friends, ate less (about 3 kg weight loss), and found it hard to focus on calls. She cried most days and felt guilty for being a burden to her sister.\nTwo weeks before consult she began to think it would be easier not to wake up, without plan or intent. She missed 6 workdays in the past month. Her sister noticed and brought her in.\nNo periods of elevated mood, decreased need for sleep or psychotic symptoms.',
+    assoc:{Sleep:'Early-morning awakening at 3 AM', Mood:'Sad most of the day', Interests:'Stopped going out with friends', Relationships:'Withdrawn from her sister', Functioning:'Missed 6 workdays in the past month'},
+    timeline:'Aug 2026: moved back from team leader to agent.\nSep 2026: insomnia, low mood, poor appetite.\nNov 2026: passive death wishes; missed work.\nDec 2026: first consult.',
+    rosChecks:['Sleep change','↓ Interest','Guilt','↓ Energy','↓ Concentration','Appetite change','Suicidality'],
+    rosDetails:'No manic or hypomanic episodes. No panic attacks. Some worry about work, not excessive.',
+    phq9:{'1 Little interest or pleasure':'2','2 Feeling down or hopeless':'3','3 Sleep too little or too much':'2','4 Tired or little energy':'2','5 Poor appetite or overeating':'1','6 Feeling bad about self':'2','7 Trouble concentrating':'1','8 Slowed down or restless':'0','9 Thoughts of death or self-harm':'1'},
+    gad7:{'1 Nervous or on edge':'1','2 Cannot stop worrying':'1','3 Worrying about many things':'1','4 Trouble relaxing':'1','5 Restless':'0','6 Easily annoyed or irritable':'1','7 Afraid something awful may happen':'1'},
+    priorDx:'None. First psychiatric consult.', hosp:'None', psychotherapy:'None', pastMeds:'None',
+    safetyChecks:['Current SI'], pastAttempts:'None', protective:'Close to her sister; Catholic faith; wants to finish her nursing course; no access to firearms', otherSafety:'Sister keeps the household medicines.',
+    medhx:'No known medical illness. No head injury or seizures.', allergies:'No known drug allergies', otc:'None',
+    menarche:'13 years old', cycle:'30 days, regular', mensDur:'5 days', mensAmt:'3 pads per day', mensSx:'None', lmp:'Nov 20, 2026', cycleMood:'No',
+    obGP:{G:'0', P:'0'}, pregnant:'No', contraUse:'No', meno:'Premenopausal',
+    subChecks:['Alcohol','Caffeine'], subTable:[['Alcohol','1 to 2 drinks at office parties, a few times a year','1 month ago','None'],['Caffeine','3 cups of coffee on shift','Today','None']], cage:[],
+    famChecks:['Psychiatric diagnoses','Substance use','Available family supports'],
+    famhx:'Mother treated for depression in her 30s (responded to an antidepressant). Maternal uncle drinks daily. Maternal grandmother died of a stroke. Father has hypertension.',
+    parentsRel:'Married', family:SAMPLE_FAMILY, genoPtName:'Maria Clara', genoPtCond:'MDD',
+    anaInfancy:'Born full term by normal delivery; milestones on time.',
+    anaChild:'Second of three children, raised in Batangas. An honor student; close to her mother.',
+    anaAdol:'Active in the church youth choir. No behavioural problems.',
+    anaAdult:'Finished 2 years of nursing, then stopped to help pay for her brother\'s schooling. A call-center agent for 3 years; promoted to team leader in 2025. A 2-year relationship ended in early 2026.',
+    living:'Lives with her sister\'s family in a rented apartment in Quezon City; shares a room with her nephew.',
+    religion:'Roman Catholic; attends Mass weekly.', legal:'No legal cases.',
+    sexActive:'No', sexChanges:'No',
+    rosMed:'No fever, headache, palpitations, heat or cold intolerance, or bowel changes. Weight loss of about 3 kg.',
+    vitals:{BP:'110/70', HR:'84', RR:'18', Temp:'36.6', 'SpO₂':'99%', Weight:'48 kg', Height:'155 cm', BMI:'20.0'},
+    peGen:'Conscious, coherent, thin, not in distress. Normal heart, lung and abdominal findings. No thyroid enlargement.',
+    neuro:'Cranial nerves intact; motor 5/5 in all extremities; reflexes normal; no tremor.',
+    appChecks:['Appropriate clothing','Appears stated age','Limited / avoidant eye contact','Cooperative','Subdued'],
+    appNarr:'A thin young woman in a hoodie, neatly groomed, looking down most of the interview; tearful when talking about work.',
+    speechChecks:['Slow','Soft','Normal fluency','Linear / goal-directed'], speechNarr:'Soft, slow and decreased in amount, with normal articulation.', thoughtNarr:'Coherent and goal-directed.',
+    tcChecks:['Ruminations','Guilt / worthlessness','Hopelessness','Suicidal ideation'],
+    si:{SI:'Passive', Plan:'None', Intent:'None', 'Actions taken':'None'}, hi:{HI:'Denied', Plan:'None', Intent:'None', 'Actions / access':'None'}, nssi:'Denied',
+    percChecks:['No abnormal perceptions reported'],
+    mood:'"Malungkot" (sad)', affectChecks:['Restricted','Dysphoric','Sad / tearful'], affectNarr:'Brightens a little when talking about her nephew.', congruence:'Congruent',
+    cogChecks:['Alert','Oriented person','Oriented place','Oriented date/time','Attention intact on interview'],
+    orient:{Person:'Intact', Place:'Intact', 'Date/time':'Intact', Situation:'Knows she is at a psychiatric consult'},
+    attention:{'Digit span forward':'6', 'Digit span backward':'4'}, memory:{'Immediate / registration':'3/3', 'Delayed recall (/3)':'3/3', Recent:'Intact', Remote:'Intact'},
+    exec:{'Fund of knowledge':'Adequate', Abstraction:'Abstract', Calculations:'Serial 7s with one error'},
+    tests:['No formal cognitive testing'], insight:'Partial', judgment:'Fair', motivation:'Willing to start treatment if her sister comes with her.',
+    mseNarr:'Alert and oriented to person, place and time. A thin young woman, neatly groomed, with poor eye contact and psychomotor slowing; cooperative. Speech soft and slow, decreased in amount. Thought process coherent and goal-directed. Thought content with guilt, hopelessness and passive death wishes, without plan or intent; no homicidal ideation; no delusions. No perceptual disturbances. Mood "malungkot" (sad); affect restricted, dysphoric and tearful, congruent. Attention and memory grossly intact. Insight partial; judgment fair.',
+    admitImp:'Major depressive disorder, single episode, moderate',
+    course:'Seen once at the outpatient clinic. Started on sertraline and supportive psychotherapy; safety plan made with her and her sister.',
+    collateral:'Her sister confirms the timeline, the weight loss and the missed workdays.',
+    positives:['24-year-old single woman','3 months of low mood, anhedonia, early-morning awakening, poor appetite and concentration','Guilt and passive death wishes without plan','Work demotion and a recent break-up','Mother treated for depression','PHQ-9 14 (moderate), item 9 scored 1'],
+    negatives:['No manic or hypomanic episodes','No psychotic symptoms','No substance use disorder','No prior suicide attempt','No medical illness'],
+    ddx:[['Major depressive disorder, single episode, moderate','Five or more symptoms for over 2 weeks with impaired functioning','None'],['Adjustment disorder with depressed mood','Clear stressor (work demotion)','Full criteria for a major depressive episode are met'],['Bipolar II disorder, current episode depressed','Young age at onset','No history of hypomania'],['Hypothyroidism','Weight change, low energy','Weight loss rather than gain; no other signs (TSH requested)']],
+    primaryDx:'Major depressive disorder, single episode, moderate', otherDx:'None',
+    bps:{'Predisposing|Biological':'Mother with depression', 'Predisposing|Psychological':'Perfectionistic, eager-to-please traits', 'Predisposing|Socio-cultural':'Moved to the city for work; supports her brother\'s schooling', 'Precipitating|Socio-cultural':'Demotion at work; break-up in early 2026', 'Perpetuating|Biological':'Insomnia, poor appetite', 'Perpetuating|Psychological':'Self-blame and rumination', 'Protective|Socio-cultural':'Supportive sister', 'Protective|Spiritual':'Catholic faith; weekly Mass'},
+    integrated:'A 24-year-old woman with a family history of depression and perfectionistic traits developed a first major depressive episode after a demotion at work and a break-up, kept going by insomnia and self-blame, and buffered by a close sister and her faith.',
+    suicideRisk:'Moderate', violenceRisk:'Low',
+    riskForm:{'Acute risk factors':'Passive death wishes; insomnia; hopelessness', 'Chronic risk factors':'Family history of depression', 'Protective factors':'Sister, faith, future plans, no access to means', 'Overall rationale':'Moderate risk: passive ideation without plan or intent, strong supports, agreed to a safety plan; outpatient care with close follow-up.'},
+    loc:'Outpatient', progRating:'Good', prognosis:'Good: first episode, good premorbid functioning, supportive family, willing to be treated. Poor: family history, ongoing work stress.',
+    goalsImm:['Ensure safety','Restore sleep'], goalsShort:['Reduce depressive symptoms (PHQ-9 below 10)','Return to work'], goalsLong:['Full remission','Prevent relapse'],
+    meds:[['Sertraline','25 mg daily for 1 week, then 50 mg daily','','Discussed side effects; sister holds the supply']],
+    furtherPlans:'Request CBC and TSH.\nIssue a medical certificate for the missed workdays.',
+    psychosocial:['Psychoeducation','Supportive psychotherapy','Cognitive behavioral therapy','Family psychoeducation / therapy'],
+    psychosocialNotes:'Psychoeducation for the patient and her sister about depression and the expected course of treatment.',
+    safetyPlan:'Safety plan made with the patient and her sister: warning signs, people to call, and the clinic and crisis hotline numbers. Sister keeps the medicines.',
+    followup:'Return in 1 week, or sooner if thoughts of self-harm worsen.',
+    discussion:'A first depressive episode after a psychosocial stressor in a young adult with a family history of depression. Outpatient treatment with an SSRI and psychotherapy is appropriate when risk is managed with family support and close follow-up.'
+  });
+  const sampleRec = () => Object.values(store.cases).find(c=>c.sample && c.kind==='case');
+  /* First launch only (no records yet), or on request (force). Returns the record id. */
+  function addSample(force){
+    if(!force && (store.last.sampleAdded || Object.keys(store.cases).length)){
+      if(!store.last.sampleAdded){ store.last.sampleAdded=-1; persist(); }   // already in use: never add her on its own later (e.g. after Delete all)
+      return null; }
+    const have=sampleRec(); if(have) return have.id;
+    const id='sample'+newId(), now=Date.now();
+    store.cases[id] = {id, kind:'case', sample:true, created:now, updated:now, data:sampleData(now)};
+    store.last.sampleAdded = now; persist(); return id;
+  }
 
   function load(){
     try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.cases){ Object.values(s.cases).forEach(c=>{ c.kind=c.kind||'case'; splitLegacyPatient(c.data); ((c.data||{}).rows||[]).forEach(splitLegacyPatient); }); s.last=s.last||{}; return s; } }catch(e){}
@@ -4035,6 +4170,10 @@ const DocxImport = (() => {
   /* ----- What's new. Newest entry FIRST; id goes up by one each release (it is the key for the unseen badge).
      Add an entry on every release, with the cache number from sw.js as v. Types: feature (New), update (Improved), fix (Fixed). ----- */
   const CHANGELOG=[
+    {id:30, v:'v47', date:'2026-12-08', title:'How to use, and a sample patient to practise on', items:[
+      ['feature','How to use: the user guide is now inside the app. Tap How to use in the top bar of the home screen. It works offline, with a contents list and Try it buttons that open the sample patient. The PDF with pictures is linked at the top.'],
+      ['feature','Sample patient: Maria Clara Santos, a made-up 24-year-old outpatient with a first depressive episode, with PHQ-9, GAD-7 and a family genogram. She is added the first time the app is opened, marked Sample, so new users can try every screen and export without real patient data. Delete her when you are done; How to use adds her again.']
+    ]},
     {id:29, v:'v46', date:'2026-12-07', title:'Works well on laptops too', items:[
       ['feature','Keyboard shortcuts: Ctrl+F (⌘F on a Mac) finds in a record, Alt (⌥ Option) + ↓ or ↑ moves to the next or previous section, Ctrl/⌘+E exports, Esc closes a window. Press ? for the full list, or find Keyboard shortcuts at the bottom of the home screen. They also work on an iPad with a keyboard.'],
       ['feature','On a wide laptop screen, short boxes such as MRN and age sit two to a row. On a large monitor, a panel beside the form shows what is still blank and the patient\'s other documents.'],
@@ -4164,6 +4303,7 @@ const DocxImport = (() => {
     sp:'<path d="M12 3.5l7 2.6v5.2c0 4.3-2.8 7.6-7 9.2-4.2-1.6-7-4.9-7-9.2V6.1z"/><path d="M9.2 12l2 2 3.6-4"/>',
     bin:'<path d="M5 7h14M10 7V4.8h4V7M7 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h5.4a1.5 1.5 0 0 0 1.5-1.4L17 7M10.3 10.5v6M13.7 10.5v6"/>',
     find:'<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 20 20"/>',
+    help:'<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.6v.4"/>',
     news:'<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9zM18.5 16v4M16.5 18h4"/>',
     sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
     moon:'<path d="M19.5 14.2A7.8 7.8 0 0 1 9.8 4.5a7.8 7.8 0 1 0 9.7 9.7z"/>',
@@ -4281,6 +4421,7 @@ const DocxImport = (() => {
     const m = location.hash.match(/^#\/r\/([\w-]+)(?:\/([\w-]+))?$/), rec = m && store.cases[m[1]];
     if(rec){ if(m[2] && SECS(rec).some(x=>x.id===m[2])) rec.at=m[2]; cur=rec.id; secIdx=secAt(rec); railQ=''; renderEditor(); }
     else if(location.hash==='#/news') renderNews();
+    else if(location.hash==='#/guide') renderGuide();
     else renderHome();
   }
   window.addEventListener('popstate', ()=>whenUnlocked(route));
@@ -4297,7 +4438,7 @@ const DocxImport = (() => {
     const meter = c => { const n=SECS(c).length, p=progress(c); return `<span class="meter">${p} of ${n} sections<i><b style="width:${Math.round(p/n*100)}%"></b></i></span>`; };
     const bin = c => `<button class="rm" data-del="${c.id}" aria-label="Delete ${h(recTitle(c))}, ${h(recKind(c))}">${ic('bin')}</button>`;
     const card = c => `<li ${attrs(c)}><button class="open" data-open="${c.id}"><i class="kic">${ic(c.kind)}</i>
-                <span class="who"><span class="kind">${h(recKind(c))}</span><strong>${h(recTitle(c))}</strong>
+                <span class="who"><span class="kind">${h(recKind(c))}${c.sample?' <span class="tag-sample">Sample</span>':''}</span><strong>${h(recTitle(c))}</strong>
                 <span>${str(c.data.mrn)?'MRN '+h(str(c.data.mrn))+'. ':''}${h(str(c.data.datetime))}${str(c.data.datetime)?'. ':''}Edited ${h(when(c.updated))}${expTag(c)}</span></span>
                 ${meter(c)}</button>${bin(c)}</li>`;
     const doc = (c,i,n) => `<div ${attrs(c).replace('class="','class="doc ')}${n>PT_SHOW && i>=6?' data-extra="1"':''}><button class="open" data-open="${c.id}"><i class="kic">${ic(c.kind)}</i>
@@ -4306,7 +4447,7 @@ const DocxImport = (() => {
       const counts=Object.keys(KIND_PLURAL).map(k=>{ const n=g.recs.filter(c=>c.kind===k).length; return (n===1 ? SCHEMAS[k].name.toLowerCase() : n ? n+' '+KIND_PLURAL[k].toLowerCase() : '').replace(/\bopd\b/,'OPD'); }).filter(Boolean).join(', ');
       const cases=g.recs.filter(c=>c.kind==='case').length, extra=g.recs.length>PT_SHOW ? g.recs.length-6 : 0;
       return `<li class="pt" data-g="${gi}"><div class="pt-head"><i class="kic pt-ic">${ic('person')}</i>
-                <span class="who"><strong>${h(recTitle(lead))}</strong><span>${mrn?'MRN '+h(mrn)+'. ':''}${h(counts.charAt(0).toUpperCase()+counts.slice(1))}</span></span>
+                <span class="who"><strong>${h(recTitle(lead))}${g.recs.some(c=>c.sample)?' <span class="tag-sample">Sample</span>':''}</strong><span>${mrn?'MRN '+h(mrn)+'. ':''}${h(counts.charAt(0).toUpperCase()+counts.slice(1))}</span></span>
                 ${src?`<button class="btn sm" data-newpn="${src.id}">+ Progress note</button>`:''}<button class="btn sm" data-expall="${gi}">Export all</button></div>
                 ${cases>1?`<p class="pt-note">${cases} cases are saved for this patient. If one is a duplicate, open it to check, then delete it with its bin.</p>`:''}
                 ${g.recs.map((c,i)=>doc(c,i,g.recs.length)).join('')}
@@ -4314,6 +4455,7 @@ const DocxImport = (() => {
     document.body.innerHTML = `
       <header class="bar top"><img class="logo" src="icon-192.png" alt="" width="36" height="36"><h1>PsychInterview</h1>
         <button class="btn ghost" id="news" aria-label="What's new${fresh.length?', '+fresh.length+' unread':''}">${ic('news')}<span class="lbl">What's new</span>${fresh.length?`<span class="badge">${fresh.length}</span>`:''}</button>
+        <button class="btn ghost" id="guide" aria-label="How to use">${ic('help')}<span class="lbl">How to use</span></button>
         <button class="btn ghost" id="imp" aria-label="Open Word file">${ic('file')}<span class="lbl">Open Word file</span></button>${lookButtons()}
         <input type="file" id="impFile" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></header>
       <main class="home">
@@ -4336,7 +4478,8 @@ const DocxImport = (() => {
             ${due?`<div class="tidy bk" id="bkNudge"><span><strong>${due.never?'No backup has been saved from this device yet':'The last backup is '+due.days+' days old'}</strong>${due.never?', and the oldest record is '+due.days+' days old':', and '+due.changed+' record'+(due.changed===1?' has':'s have')+' changed since'}. A backup file is the only copy if this device is lost or reset. Keep it in your hospital's approved storage.</span><button class="btn sm" id="bkNow">Save a backup file</button><button class="btn sm quiet" id="bkLater">Not now</button></div>`:''}
             ${list.length ? `<ul class="cases">${byPt ? homeGroups(list).map((g,gi)=> g.pt && g.recs.length>1 ? group(g,gi) : g.recs.map(card).join('')).join('') : list.map(card).join('')}</ul>
               <p class="nomatch" id="nomatch" hidden>No record matches. Clear the search or choose <strong>All</strong>.</p>`
-              : `<p class="empty">Nothing here yet. Tap <strong>New case</strong> to start an interview, or <strong>Open Word file</strong> to continue one you exported.</p>`}
+              : `<p class="empty">Nothing here yet. Tap <strong>New case</strong> to start an interview, or <strong>Open Word file</strong> to continue one you exported.</p>
+                 <p class="empty-help">New to PsychInterview? <button class="linkbtn" id="emptyGuide">Read How to use</button> or <button class="linkbtn" id="emptySample">practise on the sample patient</button>.</p>`}
             <div class="privacy"><strong>Where your data lives.</strong> Records are saved only in this app on this device; nothing is uploaded anywhere, and nothing syncs between your devices. Export the Word file to your hospital's approved storage, then delete the record here.</div>
             <div class="backup"><h3>Backup</h3>
               <p>${list.length?'Save every record on this device to one file, as a safety copy or to move them to another device (iPad, Mac or Windows laptop): save the file here, then on the other device choose Restore from a backup file. ':''}${store.last.backupAt?'Last backup saved '+h(when(store.last.backupAt))+'.':list.length?'No backup has been saved from this device yet.':'Have a backup file from this app? Bring its records back here.'}</p>
@@ -4353,7 +4496,7 @@ const DocxImport = (() => {
             ${list.length?`<div class="foot"><button class="btn quiet danger" id="wipe">Delete all records</button></div>`:''}
           </section>
         </div>
-        <footer class="credit"><img class="logo" src="icon-192.png" alt="PsychInterview app icon" width="56" height="56"><p>Web app developed in 2026 by Isabella Navarro, MD.</p><p>Latest version ${VERSION}. <button class="linkbtn" id="newsLink">What's new</button><span class="kbd-only"> · <button class="linkbtn" id="keysLink">Keyboard shortcuts</button></span></p><p><a href="mailto:isaymotion@gmail.com">isaymotion@gmail.com</a></p></footer>
+        <footer class="credit"><img class="logo" src="icon-192.png" alt="PsychInterview app icon" width="56" height="56"><p>Web app developed in 2026 by Isabella Navarro, MD.</p><p>Latest version ${VERSION}. <button class="linkbtn" id="newsLink">What's new</button> · <button class="linkbtn" id="guideLink">How to use</button><span class="kbd-only"> · <button class="linkbtn" id="keysLink">Keyboard shortcuts</button></span></p><p><a href="mailto:isaymotion@gmail.com">isaymotion@gmail.com</a></p></footer>
       </main>`;
     { const k=$('#keysLink'); if(k) k.onclick=shortcutsSheet; }
     { const c=$('#cont'); if(c) c.onclick=()=>openRec(lastRec.id); }
@@ -4367,6 +4510,8 @@ const DocxImport = (() => {
     $('#newop').onclick = chooseOPDSource;
     $('#imp').onclick = ()=>{ pickFile(importFile); }; wireLook();
     ['#news','#newsStrip','#newsLink'].forEach(q=>{ const b=$(q); if(b) b.onclick=renderNews; });
+    ['#guide','#guideLink','#emptyGuide'].forEach(q=>{ const b=$(q); if(b) b.onclick=renderGuide; });
+    { const b=$('#emptySample'); if(b) b.onclick=()=>openRec(addSample(true)); }
     document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openRec(b.dataset.open));
     document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>askDelete(b.dataset.del));
     document.querySelectorAll('[data-newpn]').forEach(b=>b.onclick=()=>{ const src=store.cases[b.dataset.newpn]; if(src) createProgress(src.data, src.kind, recTitle(src)+' ('+lc(recKind(src))+')'); });
@@ -4592,6 +4737,42 @@ const DocxImport = (() => {
       (s,close)=>{ s.querySelector('[data-no]').onclick=close; s.querySelector('[data-yes]').onclick=()=>{ close(); removeRec(id); }; });
   }
   /* ----- What's new ----- */
+  /* ----- How to use: the user guide inside the app (text from guide.js, made from the PDF guide's source) ----- */
+  const GUIDE_PDF = 'https://isaymotion.github.io/case-psychinterview/guide/PsychInterview-User-Guide.pdf';
+  const GUIDE_TRY = { '4':['Try it: open the sample case', 0], '5':['Try it: open the sample case', 0], '6':['Try it: export the sample case', 'export'], '7':['Try it: make slides of the sample case', 'slides'] };
+  function loadGuide(){ return window.PI_GUIDE ? Promise.resolve(window.PI_GUIDE) : new Promise(res=>{ const sc=document.createElement('script'); sc.src='guide.js'; sc.onload=()=>res(window.PI_GUIDE||null); sc.onerror=()=>res(null); document.head.appendChild(sc); }); }
+  function openSample(at){
+    const id=addSample(true); if(!id) return; const rec=store.cases[id];
+    if(at==='geno'){ const i=SECS(rec).findIndex(x=>x.fields.some(f=>f.t==='family')); rec.at=SECS(rec)[Math.max(0,i)].id; }
+    else if(typeof at==='number') rec.at=SECS(rec)[at].id;
+    persist(); openRec(id);
+    if(at==='export') setTimeout(()=>{ const b=$('#export'); if(b) b.click(); }, 60);
+    if(at==='slides') setTimeout(()=>{ const b=$('#pres'); if(b) b.click(); }, 60);
+  }
+  async function renderGuide(){
+    cur=null; document.title='How to use | PsychInterview'; syncURL('#/guide', !location.hash);
+    const G = await loadGuide(), sm = sampleRec();
+    document.body.innerHTML = `
+      <header class="bar top"><button class="btn ghost" id="back" aria-label="Back to records">‹ Records</button><h1>How to use</h1>${lookButtons()}</header>
+      <main class="news guide">
+        <h2>How to use PsychInterview</h2>
+        <p class="lead">A step-by-step guide for psychiatry residents: writing a case, notes and patient documents, and exporting them as Word files, slides and PDFs.</p>
+        <div class="g-sample"><div><h3>Practise on the sample patient</h3>
+          <p><strong>Maria Clara Santos</strong> is a made-up 24-year-old outpatient with a first depressive episode. Her case is filled in, with PHQ-9, GAD-7 and a family genogram, so you can try every screen and export without real patient data. Delete her when you are done; you can add her again here.</p></div>
+          <div class="tools">${sm?`<button class="btn primary" data-sm="0">Open her case</button><button class="btn" data-sm="geno">See her genogram</button>`:`<button class="btn primary" data-sm="0">Add the sample patient</button>`}</div></div>
+        <p class="g-pdf">The full guide with pictures: <a href="${GUIDE_PDF}" target="_blank" rel="noopener">open the PDF</a> (needs internet).</p>
+        ${G ? `<nav class="g-toc" aria-label="Guide contents"><ol>${G.map(x=>`<li><a href="#/guide" data-g="${h(x.n)}"><span>${h(x.n)}</span>${h(x.title)}</a></li>`).join('')}</ol></nav>
+          ${G.map(x=>`<section class="g-sec" id="g-${h(x.n)}"><h3><span>${h(x.n)}</span>${h(x.title)}</h3>${x.html}${GUIDE_TRY[x.n]?`<p class="g-try"><button class="btn sm" data-sm="${GUIDE_TRY[x.n][1]}">${h(GUIDE_TRY[x.n][0])} ›</button></p>`:''}<p class="g-top"><a href="#/guide" data-gtop>Back to contents</a></p></section>`).join('')}`
+          : `<p class="warn-box">The guide could not be loaded. Open PsychInterview once with internet, then try again.</p>`}
+        <footer class="credit"><p>Questions or corrections: <a href="mailto:isaymotion@gmail.com">isaymotion@gmail.com</a></p></footer>
+      </main>`;
+    $('#back').onclick = goBack; wireLook();
+    document.querySelectorAll('[data-sm]').forEach(b=>b.onclick=()=>{ const v=b.dataset.sm; openSample(/^\d+$/.test(v) ? +v : v); });
+    document.querySelectorAll('[data-g]').forEach(a=>a.onclick=e=>{ e.preventDefault(); const t=document.getElementById('g-'+a.dataset.g); if(t){ t.scrollIntoView({behavior:'smooth'}); t.querySelector('h3').focus({preventScroll:true}); } });
+    document.querySelectorAll('[data-gtop]').forEach(a=>a.onclick=e=>{ e.preventDefault(); $('.g-toc').scrollIntoView({behavior:'smooth'}); });
+    document.querySelectorAll('.g-sec h3').forEach(x=>x.tabIndex=-1);
+    window.scrollTo(0,0);
+  }
   function renderNews(){
     cur=null; document.title="What's new | PsychInterview"; syncURL('#/news', !location.hash);
     const fresh=new Set(unseenNews().map(e=>e.id));
@@ -6061,7 +6242,7 @@ const DocxImport = (() => {
   function shortcutsSheet(){
     const rows=[[KEY_MOD+' + F','Find in this record (on the records screen: search records)'],[KEY_ALT+' + ↓ / ↑','Next / previous section'],[KEY_MOD+' + E','Export (Word file, or PDF / Word / text for OPD notes)'],[KEY_MOD+' + S','Check that your typing is saved (it saves as you type)'],['Esc','Close a window, or clear the find box'],['Tab / Shift + Tab','Next / previous box'],['?','This list (when not typing in a box)']];
     sheet(`<h3>Keyboard shortcuts</h3><table class="keys">${rows.map(([k,t])=>`<tr><th scope="row"><kbd>${h(k)}</kbd></th><td>${h(t)}</td></tr>`).join('')}</table>
-      <p class="small">You can also drop a Word file anywhere on the window to open it, or a backup file to restore it.</p>
+      <p class="small">You can also drop a Word file anywhere on the window to open it, or a backup file to restore it. The full guide is under <strong>How to use</strong> on the home screen.</p>
       <div class="tools end"><button class="btn primary" data-close>Done</button></div>`, (s2,close)=>{ s2.querySelector('[data-close]').onclick=close; });
   }
   const typingIn = el => !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
@@ -6104,9 +6285,10 @@ const DocxImport = (() => {
   setTimeout(()=>{ if(gReady()) whenUnlocked(gResume); }, 0);
   document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden' && cur) persist(); });
   if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+  addSample();
   applyLook();
   if(lockOn()){ document.body.innerHTML=''; showLock(); }   // nothing about a patient is drawn until the passcode is in
-  whenUnlocked(()=>{ if(/^#\/(r\/|news$)/.test(location.hash)) route(); else renderHome(); checkInbox(); });
+  whenUnlocked(()=>{ if(/^#\/(r\/|news$|guide$)/.test(location.hash)) route(); else renderHome(); checkInbox(); });
 })();
 
 </script>
