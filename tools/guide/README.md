@@ -9,4 +9,4 @@ python3 capture.py && python3 capture2.py && python3 capture3.py && python3 capt
 # convert protocol.docx to PDF (soffice) and slides.pdf/protocol.pdf pages to img/slide-NN.jpg, img/doc-N.jpg (pdftoppm)
 python3 topdf.py   # writes "PsychInterview User Guide.pdf"
 ```
-First version: 2026-12-07, for app v45 (27 pages). Updated 2026-12-07 for v46 (29 pages): "this device" wording, laptop install steps, laptop scanning, new section 12 "Using it on a laptop or Mac" (figures 38-39).
+First version: 2026-12-07, for app v45 (27 pages). Updated for v47 on 2026-12-08 (30 pages; images resized to 1300 px, quality 72). Also feeds the in-app guide: run make_inapp.py after any change. Earlier: v46 (29 pages): "this device" wording, laptop install steps, laptop scanning, new section 12 "Using it on a laptop or Mac" (figures 38-39).
