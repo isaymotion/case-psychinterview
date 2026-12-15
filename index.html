@@ -607,6 +607,113 @@ table.keys{border-collapse:collapse;width:100%;margin:4px 0 12px}
 table.keys th,table.keys td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top;font-weight:400}
 table.keys th{white-space:nowrap;width:1%}
 kbd{font:600 13px/1.2 var(--sans);background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:3px 7px}
+/* ----- Navigation (Dec 2026 refresh, v49): calm top bar, Display sheet, search, More sheet, tab bar, hub home. The record editor's bar is unchanged. ----- */
+.bar.top.nav{gap:6px;padding:0 12px}
+.nav .nb{width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:12px;background:transparent;color:#fff;position:relative}
+.nav .nb .ic{width:22px;height:22px}
+.nav .nb:active{background:rgba(255,255,255,.12)}
+@media (hover:hover){ .nav .nb:hover{background:rgba(255,255,255,.1)} }
+.nav .nb.aa{font:700 16px/1 var(--sans);letter-spacing:-.02em}
+.nav .hist{width:40px;height:40px;background:rgba(255,255,255,.08)}
+.nav .hist:disabled{opacity:.35;cursor:default;background:rgba(255,255,255,.08)}
+.nav .brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto;margin-left:4px;color:#fff;text-decoration:none}
+.nav .brand img{width:32px;height:32px;border-radius:22.5%;display:block;flex:none}
+.nav .brand span{font:600 19px/1.2 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .navlinks{display:flex;gap:4px;margin:0 8px}
+.nav .navlinks a{color:rgba(255,255,255,.8);text-decoration:none;font-weight:600;font-size:15.5px;padding:8px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.nav .navlinks a[aria-current="page"]{background:rgba(255,255,255,.16);color:#fff}
+.nav .btn.ghost{min-height:40px}
+.nav .badge{position:absolute;top:2px;right:0}
+.nav .btn.ghost .badge{position:static}
+.nav .wide-only{display:inline-flex}
+.tabbar{display:none}
+.crumb{display:inline-flex;align-items:center;gap:2px;min-height:40px;padding:0 2px;margin:0 0 4px;background:none;border:0;color:var(--ink-2);font-weight:600;font-size:15.5px}
+.crumb:hover{color:var(--ink)}
+@media (max-width:720px){
+  .bar.top.nav{height:56px;gap:2px;padding:0 6px}
+  .bar.top.nav{zoom:calc(1 / var(--tz,1))}   /* the phone bar stays one 56px row at every text size */
+  .nav .brand{flex:1 1 auto;min-width:0;overflow:hidden;margin-left:2px}
+  .nav .brand img{flex-shrink:1;min-width:0}
+  .nav .brand span,.nav .navlinks,.nav .wide-only{display:none}
+  .nav .nb{width:42px}
+  .nav .hist{width:38px;height:38px}
+  .tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+  .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;justify-content:center;border:0;background:none;color:var(--ink-3);font:500 12.5px/1.1 var(--sans);text-decoration:none;padding:0}
+  .tabbar .tb-ico{position:relative;width:56px;height:30px;border-radius:15px;display:grid;place-items:center}
+  .tabbar .tb-ico .ic{width:22px;height:22px}
+  .tabbar .is-active{color:var(--ink);font-weight:700}
+  .tabbar .is-active .tb-ico{background:color-mix(in srgb,var(--blue) 18%,transparent);color:var(--blue)}
+  .tabbar .badge{position:absolute;top:-3px;right:4px}
+  .bar.top.nav ~ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .bar.top.nav ~ .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .scrim.bottom{align-items:flex-end;padding:0}
+  .scrim.bottom .sheet{max-width:none;border-radius:20px 20px 0 0;padding:8px 18px calc(20px + env(safe-area-inset-bottom,0px));max-height:calc(86vh / var(--tz,1))}
+  .scrim.bottom .sheet::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+}
+@media (max-width:370px){ .nav .nb{width:38px} .nav .hist{width:34px} .nav .brand img{width:28px;height:28px} }
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.sheet .sheet-head h3{margin:0}
+.sheet-head .btn{min-height:40px;padding:6px 14px}
+/* More (☰) sheet */
+.msheet .mgroup{list-style:none;margin:0 0 6px;padding:0}
+.msheet .mgroup + .mgroup{border-top:1px solid var(--line);padding-top:6px}
+.msheet .mgroup li{margin:0}
+.msheet .mi{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:4px 6px;border:0;border-radius:10px;background:none;text-align:left;font-size:16px;color:var(--ink)}
+.msheet .mi:hover{background:var(--wash)}
+.msheet .mi .ic{width:22px;height:22px;color:var(--ink-2)}
+.msheet .mi .dot{width:10px;height:10px;border-radius:50%;background:var(--k,var(--blue));margin:0 6px;flex:none}
+.msheet .mi .aa{width:22px;text-align:center;font:700 15px/1 var(--sans);color:var(--ink-2)}
+.msheet .mi .badge{margin-left:auto}
+.msheet .mi[aria-current="page"]{font-weight:700;color:var(--blue)}
+/* Search (records by name, MRN or type) */
+.srch{position:fixed;inset:0;z-index:45;background:var(--page);display:flex;flex-direction:column}
+.srch-top{display:flex;align-items:center;gap:8px;background:var(--night);padding:calc(env(safe-area-inset-top,0px) + 8px) 8px 8px 12px}
+.srch-top .search{max-width:none;flex:1}
+.srch-top input{min-height:44px;font-size:17px}
+.srch-top #search-cancel{border:0;background:none;color:#fff;font-weight:600;font-size:16px;padding:0 10px;min-height:44px}
+.srch-res{flex:1;overflow:auto;padding:10px 12px 30px;width:100%;max-width:760px;margin:0 auto}
+.srch-res .hint{color:var(--ink-3);font-size:15px;margin:10px 4px}
+.srch-res ul{list-style:none;margin:0;padding:0}
+.srch-res li{border-bottom:1px solid var(--line)}
+.srch-res button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;padding:12px 4px;min-height:56px}
+.srch-res .who{flex:1;min-width:0}
+.srch-res .who strong{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srch-res .who span{font-size:14px;color:var(--ink-3)}
+body.search-open{overflow:hidden}
+/* Home hub (#/) */
+.home2{max-width:760px;margin:0 auto;padding:22px 18px 40px;display:flex;flex-direction:column;gap:16px}
+.home2__eyebrow{margin:0;font:700 12.5px/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.home2__h{margin:4px 0 0;font:600 clamp(28px,6vw,34px)/1.15 var(--serif);letter-spacing:-.01em;hyphens:manual;-webkit-hyphens:manual}
+.home2__search{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink-3);font-size:16px;text-align:left;cursor:text}
+.home2__search .ic{width:20px;height:20px}
+.resume{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;border-radius:16px;background:var(--wash);border:1px solid var(--line)}
+.resume__k{font:700 12px/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+.resume__t{font:600 21px/1.25 var(--serif);color:var(--ink);overflow-wrap:anywhere}
+.resume__m{font-size:14.5px;color:var(--ink-2)}
+.resume .btn{margin-top:10px}
+.home2 .sec-h{margin:6px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tiles button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:92px;box-shadow:0 1px 2px rgba(20,40,60,.05)}
+.tiles button:active{transform:scale(.98)}
+@media (hover:hover){ .tiles button:hover{border-color:var(--blue)} }
+.tiles .dot{width:10px;height:10px;border-radius:50%;background:var(--k);margin-bottom:6px;flex:none}
+.tiles strong{display:block;font-size:16px;line-height:1.25;color:var(--ink)}
+.tiles .s{display:block;font-size:13.5px;line-height:1.35;color:var(--ink-3)}
+.tiles .full{grid-column:1 / -1;min-height:0}
+.tiles button{display:grid;grid-template-columns:10px 1fr;column-gap:8px;row-gap:4px;align-content:start}
+.tiles button .dot{margin:6px 0 0}
+.tiles button>:not(.dot){grid-column:2}
+.tiles #new{background:color-mix(in srgb,var(--blue) 12%,var(--paper));border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
+.tiles #new strong{font-size:18px;color:var(--blue-deep)}
+.home2__news{display:flex;align-items:center;gap:10px;width:100%;padding:8px 2px;background:none;border:0;font-size:15px;color:var(--ink-2);text-align:left;min-height:44px}
+.home2__dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
+.home2__news .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home2__see{margin-left:auto;font-weight:700;color:var(--blue);white-space:nowrap}
+.home2 .credit{margin-top:24px}
+/* Records (#/records) */
+.home.recs-page{max-width:820px}
+.recs-page h2{margin:4px 0 14px}
+.recs-page .home-grid{grid-template-columns:minmax(0,1fr)}
 body.dropping::after{content:'Drop a Word file to open it, or a backup file to restore it';position:fixed;inset:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;border:3px dashed var(--blue);border-radius:18px;background:color-mix(in srgb, var(--paper) 88%, transparent);color:var(--blue-deep);font:600 22px/1.3 var(--sans);z-index:90;pointer-events:none}
 </style>
 </head>
@@ -4029,7 +4136,7 @@ const DocxImport = (() => {
 /* ---------- App ---------- */
 (function(){
   const KEY='psyCaseApp.v1';
-  const VERSION='December 8, 2026';
+  const VERSION='December 15, 2026';
   const $ = (s,el=document)=>el.querySelector(s);
   const h = s => String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const FIELDS = {}; Object.keys(SCHEMAS).forEach(k=>FIELDS[k]={});
@@ -4262,6 +4369,13 @@ const DocxImport = (() => {
   /* ----- What's new. Newest entry FIRST; id goes up by one each release (it is the key for the unseen badge).
      Add an entry on every release, with the cache number from sw.js as v. Types: feature (New), update (Improved), fix (Fixed). ----- */
   const CHANGELOG=[
+    {id:32, v:'v49', date:'2026-12-15', title:'Easier navigation', items:[
+      ['update','A calmer top bar: back and forward buttons, How to use, Open Word file, Search and Aa. On a phone, Home, Records and More sit in a bar at the bottom of the screen.'],
+      ['feature','Search: tap the magnifying glass (or press /) to find a saved record by patient name, MRN or type, and open it.'],
+      ['update','Aa is now Display: text size and theme (Match device, Light or Dark) in one place. The separate theme button is gone.'],
+      ['feature','A new home screen: your latest record to continue, and every kind of document to start. Saved records, backup and the passcode lock have their own Records page.'],
+      ['update','More (☰) lists every screen and new document, What\'s new, keyboard shortcuts, Display and Back up your data.']
+    ]},
     {id:31, v:'v48', date:'2026-12-08', title:'A second sample patient, with OPD visits', items:[
       ['feature','Sample patient Jose Protacio Santos: a made-up 32-year-old man with schizophrenia seen at the OPD five times (an initial consult, then follow-ups for early response, akathisia, a relapse after missed doses, and recovery). Export from any of his visits to practise making a case summary of all five as PDF, Word or text.'],
       ['update','New users get both sample patients the first time they open the app. Anyone else can add either one under How to use, which now has a card for each.']
@@ -4426,7 +4540,7 @@ const DocxImport = (() => {
   let homeQ='', homeK='all';
 
   /* ----- look: theme and text size, remembered in store.last (theme: undefined/'auto' = match the device; textSize: index into SIZES) ----- */
-  const THEMES=['auto','light','dark'], THEME_NAME={auto:'Match this device', light:'Light', dark:'Dark'}, THEME_ICON={auto:'auto', light:'sun', dark:'moon'};
+  const THEMES=['auto','light','dark'], THEME_NAME={auto:'Match device', light:'Light', dark:'Dark'}, THEME_ICON={auto:'auto', light:'sun', dark:'moon'};
   const SIZES=[['Small',.9],['Normal',1],['Large',1.12],['Larger',1.25]];
   const theme = () => THEMES.includes(store.last.theme) ? store.last.theme : 'auto';
   const sizeIdx = () => SIZES[store.last.textSize] ? store.last.textSize : 1;
@@ -4443,21 +4557,23 @@ const DocxImport = (() => {
       out+=css.slice(a,j-1).split(':root:not([data-theme="light"])').join(':root[data-theme="dark"]')+'\n'; i=j; }
     const st=document.createElement('style'); st.id='forcedDark'; st.textContent=out; document.head.appendChild(st);
   })();
-  const lookButtons = () => `<button class="btn ghost ico" id="aa" aria-label="Text size: ${SIZES[sizeIdx()][0]}">Aa</button><button class="btn ghost ico" id="theme" aria-label="Theme: ${THEME_NAME[theme()]}. Tap to change">${ic(THEME_ICON[theme()])}</button>`;
-  function wireLook(){
-    const tb=$('#theme'), set=t=>{ store.last.theme=t; applyLook(); persist(); if(tb){ tb.innerHTML=ic(THEME_ICON[t]); tb.setAttribute('aria-label','Theme: '+THEME_NAME[t]+'. Tap to change'); } };
-    if(tb) tb.onclick=()=>{ const t=THEMES[(THEMES.indexOf(theme())+1)%3]; set(t); toast('Theme: '+THEME_NAME[t]); };
-    $('#aa').onclick=()=>sheet(`<h3>Text size and theme</h3>
+  /* v49: the theme lives in the Display sheet (Aa); the separate theme button was removed. Values and store keys are unchanged. */
+  const lookButtons = () => `<button class="btn ghost ico" id="aa" aria-label="Display: text size and theme">Aa</button>`;
+  function openDisplayPanel(){
+    const set=t=>{ store.last.theme=t; applyLook(); persist(); };
+    sheet(`<div class="sheet-head"><h3>Display</h3><button class="btn primary" data-close>Done</button></div>
       <div class="look-row"><span class="lab">Text size</span><div class="seg" role="group" aria-label="Text size">${SIZES.map((z,i)=>`<button data-size="${i}" aria-pressed="${i===sizeIdx()}">${z[0]}</button>`).join('')}</div></div>
       <div class="look-row"><span class="lab">Theme</span><div class="seg" role="group" aria-label="Theme">${THEMES.map(t=>`<button data-theme-set="${t}" aria-pressed="${t===theme()}">${THEME_NAME[t]}</button>`).join('')}</div></div>
       <p class="small">These apply to every screen of PsychInterview and are remembered on this device. Exported Word files and slides are not affected.</p>
-      <p class="small">Using a keyboard? <button class="linkbtn" data-keys>See the keyboard shortcuts</button></p>
-      <div class="tools end"><button class="btn primary" data-close>Done</button></div>`, (s,close)=>{
+      <p class="small">Using a keyboard? <button class="linkbtn" data-keys>See the keyboard shortcuts</button></p>`, (s,close)=>{
+        s.classList.add('bottom');
         s.querySelector('[data-close]').onclick=close; s.querySelector('[data-keys]').onclick=()=>{ close(); shortcutsSheet(); };
-        s.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{ store.last.textSize=+b.dataset.size; applyLook(); persist(); s.querySelectorAll('[data-size]').forEach(x=>x.setAttribute('aria-pressed', x===b)); $('#aa').setAttribute('aria-label','Text size: '+SIZES[sizeIdx()][0]); });
+        s.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{ store.last.textSize=+b.dataset.size; applyLook(); persist(); s.querySelectorAll('[data-size]').forEach(x=>x.setAttribute('aria-pressed', x===b)); });
         s.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{ set(b.dataset.themeSet); s.querySelectorAll('[data-theme-set]').forEach(x=>x.setAttribute('aria-pressed', x===b)); });
       });
   }
+  window.openDisplayPanel = openDisplayPanel;
+  function wireLook(){ const a=$('#aa'); if(a) a.onclick=openDisplayPanel; }
 
   /* ----- home ----- */
   /* ----- patients: the records of one patient, grouped for the home list. The MRN decides when both sides have one;
@@ -4507,30 +4623,162 @@ const DocxImport = (() => {
     try{
       if(/(^#|&)(access_token|error)=/.test(location.hash) || location.hash===hash) return;
       const url = hash || location.pathname+location.search;
-      if(push) history.pushState({inApp:1}, '', url); else history.replaceState(history.state, '', url);
+      if(push){ hist.cur++; hist.max=hist.cur; history.pushState({inApp:1, idx:hist.cur}, '', url); } else history.replaceState(history.state, '', url);
     }catch(e){}
+    paintHist();
   }
+  /* v49: in-app back/forward buttons. Each entry this app adds carries idx; hist.max is the furthest entry ahead (kept in memory only). */
+  const hist = { cur:0, max:0 };
+  try{ const st=history.state; if(st && typeof st.idx==='number'){ hist.cur=hist.max=st.idx; } else history.replaceState(Object.assign({}, st||{}, {idx:0}), '', location.href); }catch(e){}
+  function paintHist(){ const b=$('#nav-back'), f=$('#nav-fwd'); if(b) b.disabled = hist.cur<=0; if(f) f.disabled = hist.cur>=hist.max; }
+  window.addEventListener('popstate', e=>{ const i = e.state && typeof e.state.idx==='number' ? e.state.idx : 0; hist.cur=i; if(i>hist.max) hist.max=i; paintHist(); });
+  const navBack = () => { if(hist.cur>0) history.back(); };
+  const navFwd = () => { if(hist.cur<hist.max) history.forward(); };
   function goBack(){ if(history.state && history.state.inApp && location.hash) history.back(); else { if(cur) persist(); renderHome(); } }
   function route(){
+    closeSearch();
     document.querySelectorAll('.scrim').forEach(x=>x.remove());
     if(cur) persist();
     const m = location.hash.match(/^#\/r\/([\w-]+)(?:\/([\w-]+))?$/), rec = m && store.cases[m[1]];
     if(rec){ if(m[2] && SECS(rec).some(x=>x.id===m[2])) rec.at=m[2]; cur=rec.id; secIdx=secAt(rec); railQ=''; renderEditor(); }
     else if(location.hash==='#/news') renderNews();
     else if(location.hash==='#/guide') renderGuide();
-    else renderHome();
+    else if(location.hash==='#/records') renderRecords();
+    else renderHub();
   }
   window.addEventListener('popstate', ()=>whenUnlocked(route));
 
-  function renderHome(){
-    cur=null; document.title='PsychInterview'; syncURL('', false);
-    const lastRec = store.cases[store.last.lastOpen], lastSec = lastRec && SECS(lastRec)[secAt(lastRec)];
+  /* ----- v49 navigation: one shell for the home-level screens (#/ Home, #/records, #/news, #/guide). The record editor keeps its own bar. ----- */
+  const NAV_ICONS={
+    menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+    back:'<path d="M15 5l-7 7 7 7" stroke-width="2.4"/>',
+    fwd:'<path d="M9 5l7 7-7 7" stroke-width="2.4"/>',
+    home:'<path d="M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5H9v5.5H5.5A1.5 1.5 0 0 1 4 19z"/>',
+    list:'<path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" stroke-width="2.2"/>',
+    kbd:'<rect x="3" y="6.5" width="18" height="11" rx="2"/><path d="M7 10.5h.01M10.5 10.5h.01M14 10.5h.01M17 10.5h.01M8 14h8"/>',
+    backup:'<path d="M12 4v10M8 10.5l4 4 4-4M5 15.5v3A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-3"/>'
+  };
+  const nic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${NAV_ICONS[n]}</svg>`;
+  const START_FN = { new:()=>newCase(), newpn:()=>chooseProgressSource(), newdc:()=>chooseDischargeSource(), newop:()=>chooseOPDSource(), newho:()=>newHandover(), newmc:()=>chooseCertSource(), newca:()=>chooseAbstractSource(), newsp:()=>chooseSafetySource() };
+  /* what Search and the Records filter match: patient name, document type and MRN */
+  const recSearchKey = c => (recTitle(c)+' '+recKind(c)+' '+str(c.data.mrn)).toLowerCase();
+  const kindShort = c => recKind(c).split(',')[0];
+  let backupJump=false;
+  /* scroll the Backup card to just under the sticky top bar */
+  const toBackup = (bk, smooth) => { const bar=$('.bar.top'); window.scrollTo({ top: Math.max(0, window.scrollY + bk.getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().height : 0) - 12), behavior: smooth ? 'smooth' : 'auto' }); };
+  const creditHTML = () => `<footer class="credit"><img class="logo" src="icon-192.png" alt="PsychInterview app icon" width="56" height="56"><p>Web app developed in 2026 by Isabella Navarro, MD.</p><p>Latest version ${VERSION}. <button class="linkbtn" id="newsLink">What's new</button> · <button class="linkbtn" id="guideLink">How to use</button><span class="kbd-only"> · <button class="linkbtn" id="keysLink">Keyboard shortcuts</button></span></p><p><a href="mailto:isaymotion@gmail.com">isaymotion@gmail.com</a></p></footer>`;
+  /* re-draw the home-level screen you are on (used after a delete, restore, backup, passcode change…) */
+  function renderHome(){ if(location.hash==='#/records') renderRecords(); else renderHub(); }
+  const goScreen = v => v==='records' ? renderRecords() : renderHub();
+  function navShell(active, mainHTML){
+    closeSearch();
+    const fresh=unseenNews().length, here = v => active===v ? ' aria-current="page"' : '';
+    document.body.innerHTML = `
+      <header class="bar top nav">
+        <button class="nb" id="menu-btn" aria-label="Open menu" aria-haspopup="dialog" title="Menu">${nic('menu')}</button>
+        <button class="nb hist" id="nav-back" aria-label="Back" title="Back (${KEY_ALT} + ←)" disabled>${nic('back')}</button>
+        <button class="nb hist" id="nav-fwd" aria-label="Forward" title="Forward (${KEY_ALT} + →)" disabled>${nic('fwd')}</button>
+        <a class="brand" href="#/" data-go="home" aria-label="PsychInterview, home"><img src="icon-192.png" alt="" width="32" height="32"><span>PsychInterview</span></a>
+        <nav class="navlinks" aria-label="Screens"><a href="#/" data-go="home"${here('home')}>Home</a><a href="#/records" data-go="records"${here('records')}>Records</a></nav>
+        <button class="btn ghost wide-only" id="news" aria-label="What's new${fresh?', '+fresh+' unread':''}">${ic('news')}<span class="lbl">What's new</span>${fresh?`<span class="badge">${fresh}</span>`:''}</button>
+        <button class="nb" id="guide" aria-label="How to use" title="How to use">${ic('help')}</button>
+        <button class="nb" id="imp" aria-label="Open Word file" title="Open Word file">${ic('file')}</button>
+        <button class="nb" id="search-btn" aria-label="Search records" title="Search records (/)">${ic('find')}</button>
+        <button class="nb aa" id="aa" aria-label="Display: text size and theme" title="Display">Aa</button>
+        <input type="file" id="impFile" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></header>
+      ${mainHTML}
+      <nav class="tabbar" aria-label="Main">
+        <a href="#/" data-go="home" class="${active==='home'?'is-active':''}"${here('home')}><span class="tb-ico">${nic('home')}</span>Home</a>
+        <a href="#/records" data-go="records" class="${active==='records'?'is-active':''}"${here('records')}><span class="tb-ico">${nic('list')}</span>Records</a>
+        <button type="button" id="tab-more" aria-haspopup="dialog" aria-label="More${fresh?', '+fresh+' unread':''}"><span class="tb-ico">${nic('menu')}${fresh?`<span class="badge">${fresh}</span>`:''}</span>More</button>
+      </nav>`;
+    const on=(q,fn)=>{ const b=$(q); if(b) b.onclick=fn; };
+    document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{ e.preventDefault(); goScreen(a.dataset.go); });
+    on('#menu-btn', moreSheet); on('#tab-more', moreSheet);
+    on('#nav-back', navBack); on('#nav-fwd', navFwd);
+    on('#news', renderNews); on('#newsLink', renderNews);
+    on('#guide', renderGuide); on('#guideLink', renderGuide);
+    on('#keysLink', shortcutsSheet);
+    on('#imp', ()=>{ pickFile(importFile); });
+    on('#search-btn', openSearch);
+    wireLook();
+    paintHist();
+  }
+  /* the ☰ menu: a bottom sheet on phones (More tab), a window on wider screens */
+  function moreSheet(){
+    const fresh=unseenNews().length, at=location.hash;
+    const it=(act, icon, label, extra, curr)=>`<li><button class="mi" data-act="${act}"${curr?' aria-current="page"':''}>${icon}<span>${label}</span>${extra||''}</button></li>`;
+    sheet(`<div class="sheet-head"><h3>Menu</h3><button class="btn" data-close>Close</button></div>
+      <ul class="mgroup">${it('home', nic('home'), 'Home', '', at==='#/'||!at)}${it('records', nic('list'), 'Records', '', at==='#/records')}</ul>
+      <ul class="mgroup" aria-label="Start something new">${STARTS.filter(x=>!x.g).map(x=>`<li class="k-${x.k}"><button class="mi" data-start="${x.id}"><span class="dot" aria-hidden="true"></span><span>${h(x.t)}</span></button></li>`).join('')}</ul>
+      <ul class="mgroup">${it('guide', ic('help'), 'How to use', '', at==='#/guide')}${it('news', ic('news'), "What's new", fresh?`<span class="badge" aria-label="${fresh} unread">${fresh}</span>`:'', at==='#/news')}${it('imp', ic('file'), 'Open Word file')}${it('keys', nic('kbd'), 'Keyboard shortcuts')}</ul>
+      <ul class="mgroup">${it('display', '<span class="aa" aria-hidden="true">Aa</span>', 'Display')}${it('backup', nic('backup'), 'Back up your data')}</ul>`,
+    (s2, close)=>{
+      s2.classList.add('bottom');
+      s2.querySelector('[data-close]').onclick=close;
+      s2.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{ close(); START_FN[b.dataset.start](); });
+      const act={ home:()=>renderHub(), records:()=>renderRecords(), guide:()=>renderGuide(), news:()=>renderNews(), imp:()=>pickFile(importFile), keys:()=>shortcutsSheet(), display:()=>openDisplayPanel(),
+        backup:()=>{ const bk=$('#bkCard'); if(location.hash==='#/records' && bk) toBackup(bk, true); else { backupJump=true; renderRecords(); } } };
+      s2.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{ close(); act[b.dataset.act](); });
+    }, 'msheet');
+  }
+  /* Search: a full-screen layer that finds saved records by name, MRN or type (the same match as the Records filter) */
+  function openSearch(){
+    if(cur) return;
+    if(document.body.classList.contains('search-open')){ const i=$('#sq'); if(i) i.focus(); return; }
+    const el=document.createElement('div'); el.className='srch'; el.id='srch';
+    el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label','Search records');
+    el.innerHTML=`<div class="srch-top"><label class="search">${ic('find')}<input type="search" id="sq" placeholder="Search name, MRN or type" aria-label="Search name, MRN or type" autocomplete="off" enterkeyhint="search"></label><button type="button" id="search-cancel">Cancel</button></div><div class="srch-res" id="sres" aria-live="polite"></div>`;
+    document.body.appendChild(el); document.body.classList.add('search-open');
+    const inp=el.querySelector('#sq'), res=el.querySelector('#sres');
+    const draw=()=>{
+      const q=inp.value.trim().toLowerCase(), list=Object.values(store.cases).sort((a,b)=>b.updated-a.updated), hits = q ? list.filter(c=>recSearchKey(c).includes(q)) : list.slice(0,8);
+      res.innerHTML = !list.length ? '<p class="hint">Nothing saved on this device yet.</p>'
+        : `<p class="hint">${q ? (hits.length ? hits.length+' record'+(hits.length===1?'':'s')+' found' : 'No record matches. Try part of the name, the MRN or a type such as "progress".') : 'Recently edited'}</p>
+          <ul>${hits.map(c=>`<li class="k-${c.kind}"><button data-open="${c.id}"><i class="kic">${ic(c.kind)}</i><span class="who"><strong>${h(recTitle(c))}${c.sample?' <span class="tag-sample">Sample</span>':''}</strong><span>${h(recKind(c))}${str(c.data.mrn)?'. MRN '+h(str(c.data.mrn)):''}. Edited ${h(when(c.updated))}</span></span></button></li>`).join('')}</ul>`;
+      res.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{ const id=b.dataset.open; closeSearch(); openRec(id); });
+    };
+    inp.oninput=draw; inp.onkeydown=e=>{ if(e.key==='Enter'){ const f=res.querySelector('[data-open]'); if(f && inp.value.trim()){ e.preventDefault(); f.click(); } } };
+    el.querySelector('#search-cancel').onclick=closeSearch;
+    draw(); inp.focus();
+  }
+  function closeSearch(){ const el=$('#srch'); if(el) el.remove(); document.body.classList.remove('search-open'); }
+  window.openSearch = openSearch;
+  /* Home (#/): a hub. Saved records, backup and the passcode lock are on #/records. */
+  function renderHub(){
+    cur=null; document.title='PsychInterview'; syncURL('#/', !!location.hash && !/^#\/r\//.test(location.hash));
+    const list=Object.values(store.cases), n=list.length, fresh=unseenNews();
+    const lastRec = store.cases[store.last.lastOpen] || list.slice().sort((a,b)=>b.updated-a.updated)[0];
+    const tiles = STARTS.filter(x=>!x.g);
+    navShell('home', `
+      <main class="home2" id="main" tabindex="-1">
+        <div><p class="home2__eyebrow">${n ? n+' record'+(n===1?'':'s')+' saved on this device' : 'Nothing saved on this device yet'}</p>
+          <h2 class="home2__h">Patient records</h2></div>
+        <button type="button" class="home2__search" id="homeSearch">${ic('find')}<span>Search name, MRN or type</span></button>
+        ${lastRec?`<section class="resume" aria-label="Continue">
+          <span class="resume__k">Continue · ${h(kindShort(lastRec))}${lastRec.sample?' · Sample':''}</span>
+          <span class="resume__t">${h(recTitle(lastRec))}</span>
+          <span class="resume__m">${str(lastRec.data.mrn)?'MRN '+h(str(lastRec.data.mrn))+' · ':''}edited ${h(when(lastRec.updated))}</span>
+          <button class="btn primary" id="cont">Open record</button></section>`:''}
+        <p class="sec-h">Start something new</p>
+        <div class="tiles">${tiles.map((x,i)=>`<button id="${x.id}" class="k-${x.k}${i===0||i===tiles.length-1?' full':''}"><span class="dot" aria-hidden="true"></span><strong>${h(x.t)}</strong><span class="s">${h(x.s)}</span></button>`).join('')}</div>
+        <button type="button" class="home2__news" id="newsLine">${fresh.length?'<span class="home2__dot" aria-hidden="true"></span>':''}<span class="t">What's new: ${h(CHANGELOG[0].title)}</span><span class="home2__see">See ›</span></button>
+        ${creditHTML()}
+      </main>`);
+    tiles.forEach(x=>{ const b=document.getElementById(x.id); if(b) b.onclick=START_FN[x.id]; });
+    { const c=$('#cont'); if(c) c.onclick=()=>openRec(lastRec.id); }
+    $('#homeSearch').onclick=openSearch;
+    $('#newsLine').onclick=renderNews;
+    window.scrollTo(0,0);
+  }
+  function renderRecords(){
+    cur=null; document.title='Records | PsychInterview'; syncURL('#/records', !/^#\/r\//.test(location.hash));
     const sortBy = HOME_SORTS[store.last.homeSort] ? store.last.homeSort : 'edited', byPt = store.last.homeView!=='docs';
     const list = Object.values(store.cases).sort((a,b)=> sortBy==='name' ? (recTitle(a).localeCompare(recTitle(b)) || b.updated-a.updated) : sortBy==='created' ? b.created-a.created : b.updated-a.updated);
     const due = backupDue(list);
-    const fresh = unseenNews(), kinds = Object.keys(KIND_PLURAL).filter(k=>list.some(c=>c.kind===k)), stale = list.filter(isStale).length;
+    const kinds = Object.keys(KIND_PLURAL).filter(k=>list.some(c=>c.kind===k)), stale = list.filter(isStale).length;
     if(homeK!=='all' && !kinds.includes(homeK) && !(homeK==='old' && stale)) homeK='all';
-    const attrs = c => `class="${'k-'+c.kind}" data-kind="${c.kind}"${isStale(c)?' data-old="1"':''} data-s="${h((recTitle(c)+' '+recKind(c)+' '+str(c.data.mrn)).toLowerCase())}"`;
+    const attrs = c => `class="${'k-'+c.kind}" data-kind="${c.kind}"${isStale(c)?' data-old="1"':''} data-s="${h(recSearchKey(c))}"`;
     const meter = c => { const n=SECS(c).length, p=progress(c); return `<span class="meter">${p} of ${n} sections<i><b style="width:${Math.round(p/n*100)}%"></b></i></span>`; };
     const bin = c => `<button class="rm" data-del="${c.id}" aria-label="Delete ${h(recTitle(c))}, ${h(recKind(c))}">${ic('bin')}</button>`;
     const card = c => `<li ${attrs(c)}><button class="open" data-open="${c.id}"><i class="kic">${ic(c.kind)}</i>
@@ -4548,22 +4796,10 @@ const DocxImport = (() => {
                 ${cases>1?`<p class="pt-note">${cases} cases are saved for this patient. If one is a duplicate, open it to check, then delete it with its bin.</p>`:''}
                 ${g.recs.map((c,i)=>doc(c,i,g.recs.length)).join('')}
                 ${extra?`<button class="pt-more" data-more>Show ${extra} more</button>`:''}</li>`; };
-    document.body.innerHTML = `
-      <header class="bar top"><img class="logo" src="icon-192.png" alt="" width="36" height="36"><h1>PsychInterview</h1>
-        <button class="btn ghost" id="news" aria-label="What's new${fresh.length?', '+fresh.length+' unread':''}">${ic('news')}<span class="lbl">What's new</span>${fresh.length?`<span class="badge">${fresh.length}</span>`:''}</button>
-        <button class="btn ghost" id="guide" aria-label="How to use">${ic('help')}<span class="lbl">How to use</span></button>
-        <button class="btn ghost" id="imp" aria-label="Open Word file">${ic('file')}<span class="lbl">Open Word file</span></button>${lookButtons()}
-        <input type="file" id="impFile" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></header>
-      <main class="home">
-        <div class="hero"><h2>Patient records</h2>
-          <p class="sub">${list.length ? list.length+' record'+(list.length===1?'':'s')+' saved on this device' : 'Nothing saved on this device yet'}</p></div>
-        ${lastRec && list.length>1?`<button class="news-strip cont" id="cont">${ic(lastRec.kind)}<span><strong>Continue: ${h(recTitle(lastRec).replace(/\.$/,''))}.</strong> <span class="d">${h(recKind(lastRec))}${lastRec.at?`, at ${h(lastSec.num)}. ${h(lastSec.title)}`:''}</span></span><span class="go"><span class="x">Open </span>›</span></button>`:''}
-        ${fresh.length?`<button class="news-strip" id="newsStrip">${ic('news')}<span><strong>${h(fresh[0].title)}.</strong> <span class="d">${h(longDate(fresh[0].date))}</span></span><span class="go"><span class="x">See what's new </span>›</span></button>`:''}
+    navShell('records', `
+      <main class="home recs-page">
+        <h2>Records</h2>
         <div class="home-grid">
-          <section class="start" aria-label="Start a new document">
-            <p class="sec-h">Start something new</p>
-            <div class="starts">${STARTS.map(x=>x.g ? `<p class="grp">${h(x.g)}</p>` : `<button id="${x.id}" class="k-${x.k}"><i class="kic">${ic(x.k)}</i><span class="tx"><strong>${h(x.t)}</strong><span class="s">${h(x.s)}</span></span></button>`).join('')}</div>
-          </section>
           <section class="recs" aria-label="Saved records">
             <div class="recs-head"><p class="sec-h">Saved records</p>
               ${list.length>1?`<label class="search">${ic('find')}<input type="search" id="q" placeholder="Search name, MRN or type" aria-label="Search records" value="${h(homeQ)}" autocomplete="off"></label>`:''}</div>
@@ -4577,7 +4813,7 @@ const DocxImport = (() => {
               : `<p class="empty">Nothing here yet. Tap <strong>New case</strong> to start an interview, or <strong>Open Word file</strong> to continue one you exported.</p>
                  <p class="empty-help">New to PsychInterview? <button class="linkbtn" id="emptyGuide">Read How to use</button>, where you can add two sample patients to practise on, or <button class="linkbtn" id="emptySample">open the sample case</button>.</p>`}
             <div class="privacy"><strong>Where your data lives.</strong> Records are saved only in this app on this device; nothing is uploaded anywhere, and nothing syncs between your devices. Export the Word file to your hospital's approved storage, then delete the record here.</div>
-            <div class="backup"><h3>Backup</h3>
+            <div class="backup" id="bkCard"><h3>Backup</h3>
               <p>${list.length?'Save every record on this device to one file, as a safety copy or to move them to another device (iPad, Mac or Windows laptop): save the file here, then on the other device choose Restore from a backup file. ':''}${store.last.backupAt?'Last backup saved '+h(when(store.last.backupAt))+'.':list.length?'No backup has been saved from this device yet.':'Have a backup file from this app? Bring its records back here.'}</p>
               <div class="row">${list.length?'<button class="btn" id="bkSave">Save a backup file</button>':''}<button class="btn" id="bkOpen">Restore from a backup file</button></div>
               <input type="file" id="bkFile" accept=".json,application/json" hidden></div>
@@ -4592,21 +4828,9 @@ const DocxImport = (() => {
             ${list.length?`<div class="foot"><button class="btn quiet danger" id="wipe">Delete all records</button></div>`:''}
           </section>
         </div>
-        <footer class="credit"><img class="logo" src="icon-192.png" alt="PsychInterview app icon" width="56" height="56"><p>Web app developed in 2026 by Isabella Navarro, MD.</p><p>Latest version ${VERSION}. <button class="linkbtn" id="newsLink">What's new</button> · <button class="linkbtn" id="guideLink">How to use</button><span class="kbd-only"> · <button class="linkbtn" id="keysLink">Keyboard shortcuts</button></span></p><p><a href="mailto:isaymotion@gmail.com">isaymotion@gmail.com</a></p></footer>
-      </main>`;
-    { const k=$('#keysLink'); if(k) k.onclick=shortcutsSheet; }
-    { const c=$('#cont'); if(c) c.onclick=()=>openRec(lastRec.id); }
-    $('#new').onclick = newCase;
-    $('#newpn').onclick = chooseProgressSource;
-    $('#newdc').onclick = chooseDischargeSource;
-    $('#newmc').onclick = chooseCertSource;
-    $('#newca').onclick = chooseAbstractSource;
-    $('#newho').onclick = newHandover;
-    $('#newsp').onclick = chooseSafetySource;
-    $('#newop').onclick = chooseOPDSource;
-    $('#imp').onclick = ()=>{ pickFile(importFile); }; wireLook();
-    ['#news','#newsStrip','#newsLink'].forEach(q=>{ const b=$(q); if(b) b.onclick=renderNews; });
-    ['#guide','#guideLink','#emptyGuide'].forEach(q=>{ const b=$(q); if(b) b.onclick=renderGuide; });
+        ${creditHTML()}
+      </main>`);
+    ['#emptyGuide'].forEach(q=>{ const b=$(q); if(b) b.onclick=renderGuide; });
     { const b=$('#emptySample'); if(b) b.onclick=()=>openRec(addSample('case')); }
     document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openRec(b.dataset.open));
     document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>askDelete(b.dataset.del));
@@ -4634,6 +4858,7 @@ const DocxImport = (() => {
     filter();
     const w=$('#wipe'); if(w) w.onclick=()=>{ if(confirm('Delete ALL '+list.length+' records from this device?')){ const kept=store.cases; store.cases={}; persist(); renderHome();
       toast('Deleted all '+list.length+' record'+(list.length===1?'':'s')+'.', 'Undo', ()=>{ store.cases=Object.assign({}, kept, store.cases); persist(); if(!cur) renderHome(); }); } };
+    if(backupJump){ backupJump=false; const bk=$('#bkCard'); if(bk){ toBackup(bk, false); return; } }
     window.scrollTo(0,0);
   }
   /* ----- export every document of one patient: one share with all the Word files, or one zip where the device cannot share several ----- */
@@ -4847,11 +5072,11 @@ const DocxImport = (() => {
     if(at==='slides') setTimeout(()=>{ const b=$('#pres'); if(b) b.click(); }, 60);
   }
   async function renderGuide(){
-    cur=null; document.title='How to use | PsychInterview'; syncURL('#/guide', !location.hash);
+    cur=null; document.title='How to use | PsychInterview'; syncURL('#/guide', !/^#\/r\//.test(location.hash));
     const G = await loadGuide(), sm = sampleRec(), so = sampleRec('opd'), nv = Object.values(store.cases).filter(c=>c.sample && c.kind==='op').length;
-    document.body.innerHTML = `
-      <header class="bar top"><button class="btn ghost" id="back" aria-label="Back to records">‹ Records</button><h1>How to use</h1>${lookButtons()}</header>
+    navShell('guide', `
       <main class="news guide">
+        <button class="crumb" id="back" aria-label="Back">‹ Back</button>
         <h2>How to use PsychInterview</h2>
         <p class="lead">A step-by-step guide for psychiatry residents: writing a case, notes and patient documents, and exporting them as Word files, slides and PDFs.</p>
         <h3 class="g-samples-h">Practise on the sample patients</h3>
@@ -4867,8 +5092,8 @@ const DocxImport = (() => {
           ${G.map(x=>`<section class="g-sec" id="g-${h(x.n)}"><h3><span>${h(x.n)}</span>${h(x.title)}</h3>${x.html}${GUIDE_TRY[x.n]?`<p class="g-try"><button class="btn sm" data-sm="${GUIDE_TRY[x.n][1]}">${h(GUIDE_TRY[x.n][0])} ›</button></p>`:''}<p class="g-top"><a href="#/guide" data-gtop>Back to contents</a></p></section>`).join('')}`
           : `<p class="warn-box">The guide could not be loaded. Open PsychInterview once with internet, then try again.</p>`}
         <footer class="credit"><p>Questions or corrections: <a href="mailto:isaymotion@gmail.com">isaymotion@gmail.com</a></p></footer>
-      </main>`;
-    $('#back').onclick = goBack; wireLook();
+      </main>`);
+    $('#back').onclick = goBack;
     document.querySelectorAll('[data-sm]').forEach(b=>b.onclick=()=>{ const v=b.dataset.sm; openSample(/^\d+$/.test(v) ? +v : v); });
     document.querySelectorAll('[data-g]').forEach(a=>a.onclick=e=>{ e.preventDefault(); const t=document.getElementById('g-'+a.dataset.g); if(t){ t.scrollIntoView({behavior:'smooth'}); t.querySelector('h3').focus({preventScroll:true}); } });
     document.querySelectorAll('[data-gtop]').forEach(a=>a.onclick=e=>{ e.preventDefault(); $('.g-toc').scrollIntoView({behavior:'smooth'}); });
@@ -4876,20 +5101,21 @@ const DocxImport = (() => {
     window.scrollTo(0,0);
   }
   function renderNews(){
-    cur=null; document.title="What's new | PsychInterview"; syncURL('#/news', !location.hash);
+    cur=null; document.title="What's new | PsychInterview"; syncURL('#/news', !/^#\/r\//.test(location.hash));
     const fresh=new Set(unseenNews().map(e=>e.id));
-    document.body.innerHTML = `
-      <header class="bar top"><button class="btn ghost" id="back" aria-label="Back to records">‹ Records</button><h1>What's new</h1>${lookButtons()}</header>
+    store.last.newsSeen = CHANGELOG[0].id;
+    navShell('news', `
       <main class="news">
+        <button class="crumb" id="back" aria-label="Back">‹ Back</button>
         <h2>What's new</h2>
         <p class="lead">Changes to PsychInterview, newest first. Entries marked <span class="news-new">New</span> were added since you last opened this page.</p>
         ${CHANGELOG.map(e=>`<article class="news-entry${fresh.has(e.id)?' is-new':''}">
           <div class="news-date"><time datetime="${e.date}">${h(longDate(e.date))}</time>${e.v?`<small>Version ${h(e.v.replace(/v/g,''))}</small>`:''}${fresh.has(e.id)?'<span class="news-new">New</span>':''}</div>
           <div class="news-body"><h3>${h(e.title)}</h3><ul>${e.items.map(([ty,tx])=>`<li><span class="news-type ${ty}">${NEWS_TYPE[ty]}</span><span>${h(tx)}</span></li>`).join('')}</ul></div></article>`).join('')}
         <footer class="credit"><p>Suggestions and corrections: <a href="mailto:isaymotion@gmail.com">isaymotion@gmail.com</a></p></footer>
-      </main>`;
-    $('#back').onclick = goBack; wireLook();
-    store.last.newsSeen = CHANGELOG[0].id; persist();
+      </main>`);
+    $('#back').onclick = goBack;
+    persist();
     window.scrollTo(0,0);
   }
   function pickFile(cb, multi){ const i=$('#impFile'); i.multiple=!!multi; i.onchange=e=>{ const fs=Array.from(e.target.files); e.target.value=''; if(fs.length) cb(multi?fs:fs[0]); }; i.click(); }
@@ -6342,7 +6568,7 @@ const DocxImport = (() => {
   window.addEventListener('storage', e=>{ if(e.key===INBOX && e.newValue) whenUnlocked(checkInbox); });
   /* ----- Keyboard shortcuts (laptops, and iPads with a keyboard) ----- */
   function shortcutsSheet(){
-    const rows=[[KEY_MOD+' + F','Find in this record (on the records screen: search records)'],[KEY_ALT+' + ↓ / ↑','Next / previous section'],[KEY_MOD+' + E','Export (Word file, or PDF / Word / text for OPD notes)'],[KEY_MOD+' + S','Check that your typing is saved (it saves as you type)'],['Esc','Close a window, or clear the find box'],['Tab / Shift + Tab','Next / previous box'],['?','This list (when not typing in a box)']];
+    const rows=[[KEY_MOD+' + F','Find in this record (on the records screen: search records)'],['/','Search saved records (home screens)'],[KEY_ALT+' + ← / →','Back / forward'],[KEY_ALT+' + ↓ / ↑','Next / previous section'],[KEY_MOD+' + E','Export (Word file, or PDF / Word / text for OPD notes)'],[KEY_MOD+' + S','Check that your typing is saved (it saves as you type)'],['Esc','Close a window, or clear the find box'],['Tab / Shift + Tab','Next / previous box'],['?','This list (when not typing in a box)']];
     sheet(`<h3>Keyboard shortcuts</h3><table class="keys">${rows.map(([k,t])=>`<tr><th scope="row"><kbd>${h(k)}</kbd></th><td>${h(t)}</td></tr>`).join('')}</table>
       <p class="small">You can also drop a Word file anywhere on the window to open it, or a backup file to restore it. The full guide is under <strong>How to use</strong> on the home screen.</p>
       <div class="tools end"><button class="btn primary" data-close>Done</button></div>`, (s2,close)=>{ s2.querySelector('[data-close]').onclick=close; });
@@ -6353,6 +6579,7 @@ const DocxImport = (() => {
     const k=e.key, low=(k||'').toLowerCase(), mod=(e.metaKey||e.ctrlKey) && !e.altKey && !e.shiftKey, scrims=document.querySelectorAll('.scrim');
     if(k==='Escape'){
       if(scrims.length){ e.preventDefault(); scrims[scrims.length-1].remove(); return; }
+      if(document.body.classList.contains('search-open')){ e.preventDefault(); closeSearch(); return; }
       const t=e.target; if(t && (t.id==='find'||t.id==='q') && t.value){ e.preventDefault(); t.value=''; t.dispatchEvent(new Event('input',{bubbles:true})); return; }
       const r=$('#rail'); if(r && r.classList.contains('open')){ r.classList.remove('open'); const m=$('#menu'); if(m){ m.setAttribute('aria-expanded','false'); m.focus(); } }
       return;
@@ -6360,12 +6587,15 @@ const DocxImport = (() => {
     if(scrims.length) return;   // other keys belong to the open window
     const ed = !!(cur && $('#railList'));
     if(mod && low==='s'){ e.preventDefault(); if(cur) persist(); toast('Saved on this device. Your typing is saved as you go.'); return; }
+    if(mod && low==='f' && !ed && !$('#q') && $('.nav')){ e.preventDefault(); openSearch(); return; }
     if(mod && low==='f'){ const f = ed ? $('#find') : $('#q'); if(!f) return; e.preventDefault();
       const m=$('#menu'); if(ed && m && getComputedStyle(m).display!=='none'){ $('#rail').classList.add('open'); m.setAttribute('aria-expanded','true'); }
       f.focus(); f.select(); return; }
     if(ed && mod && low==='e'){ e.preventDefault(); $('#export').click(); return; }
     if(ed && e.altKey && !e.metaKey && !e.ctrlKey && !e.shiftKey && (k==='ArrowDown'||k==='ArrowUp')){ const n=secIdx+(k==='ArrowDown'?1:-1); e.preventDefault(); if(n>=0 && n<SECS().length) goSec(n); return; }
-    if(k==='?' && !e.metaKey && !e.ctrlKey && !typingIn(document.activeElement)){ e.preventDefault(); shortcutsSheet(); }
+    if(k==='?' && !e.metaKey && !e.ctrlKey && !typingIn(document.activeElement)){ e.preventDefault(); shortcutsSheet(); return; }
+    if(k==='/' && !e.metaKey && !e.ctrlKey && !e.altKey && !ed && $('.nav') && !typingIn(document.activeElement) && !document.body.classList.contains('search-open')){ e.preventDefault(); openSearch(); return; }
+    if(e.altKey && !e.metaKey && !e.ctrlKey && !e.shiftKey && (k==='ArrowLeft'||k==='ArrowRight') && !typingIn(document.activeElement)){ e.preventDefault(); if(k==='ArrowLeft') navBack(); else navFwd(); }
   });
   /* ----- Drop a file on the window: a Word file opens as a record, a backup file restores ----- */
   { let dragN=0; const hasFiles = e => !!(e.dataTransfer && Array.from(e.dataTransfer.types||[]).includes('Files'));
@@ -6390,7 +6620,7 @@ const DocxImport = (() => {
   addSample();
   applyLook();
   if(lockOn()){ document.body.innerHTML=''; showLock(); }   // nothing about a patient is drawn until the passcode is in
-  whenUnlocked(()=>{ if(/^#\/(r\/|news$|guide$)/.test(location.hash)) route(); else renderHome(); checkInbox(); });
+  whenUnlocked(()=>{ if(/^#\/(r\/|news$|guide$|records$)/.test(location.hash)) route(); else renderHub(); checkInbox(); });
 })();
 
 </script>
