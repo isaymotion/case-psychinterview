@@ -89,6 +89,7 @@
   var list = null, busy = false;
   function el(id) { return document.getElementById(id); }
   function show(state, btnKey, canDel) {
+    if (!el('off-state')) return;   /* the app redrew the page while a check was running */
     el('off-state').textContent = state;
     var g = el('off-get');
     g.hidden = !btnKey; if (btnKey) g.textContent = t(btnKey);
@@ -96,8 +97,9 @@
     el('off-del').hidden = !canDel;
   }
   function persistLine() {
+    if (!el('off-meta')) return;
     if (!(navigator.storage && navigator.storage.persisted)) { el('off-meta').textContent = ''; return; }
-    navigator.storage.persisted().then(function (p) { el('off-meta').textContent = t(p ? 'kept' : 'notKept'); }).catch(function () {});
+    navigator.storage.persisted().then(function (p) { if (el('off-meta')) el('off-meta').textContent = t(p ? 'kept' : 'notKept'); }).catch(function () {});
   }
   function getList() {
     return fetch(LIST_URL, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -116,19 +118,21 @@
     if (busy || !el('offline')) return;
     if (!('caches' in window) || !window.fetch) { show(t('unsupported'), null, false); return; }
     getList().then(function (l) {
+      if (!el('offline')) return;
       if (!l || !l.files || !l.cache) { el('offline').hidden = true; return; }
       list = l;
       var total = l.files.length, size = mb(l.bytes);
       return Promise.all([count(l.cache), caches.keys()]).then(function (r) {
         var keep = l.keep || [];
         var n = r[0], older = r[1].some(function (k) { return k.indexOf(l.prefix) === 0 && k !== l.cache && keep.indexOf(k) < 0; });
+        if (!el('offline')) return;
         el('off-audio').hidden = !l.audioSeparate;
         var line;
         if (n >= total) { line = t('saved', { mb: size }); show(line, null, true); }
         else if (n > 0) { line = t('partly', { n: n, t: total, mb: size }); show(line, 'finish', true); }
         else if (older) { line = t('update', { mb: size }); show(line, 'getUpdate', true); }
         else { line = t('none', { mb: size }); show(line, 'download', false); }
-        if (!navigator.onLine) el('off-state').textContent = line + ' — ' + t('offlineNow');
+        if (!navigator.onLine && el('off-state')) el('off-state').textContent = line + ' — ' + t('offlineNow');
         persistLine();
       });
     }).catch(function () { show(t('unsupported'), null, false); });

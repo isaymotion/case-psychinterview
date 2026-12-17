@@ -152,6 +152,20 @@ ul.sorted li span{display:block;color:var(--ink-2);font-size:14.5px}
 .cert header{text-align:center;border-bottom:2px solid #365F91;padding-bottom:10px}
 .cert header .h0{font-weight:700;font-size:19px}
 .cert header .h2{font-size:13px;color:#6B7785}
+.cert header{position:relative}
+.cert header.himg{padding:0;border-bottom:2px solid currentColor;padding-bottom:8px}
+.cert header.himg img{display:block;width:100%;height:auto;max-height:150px;object-fit:contain}
+.carry.head-img,.carry.my-heads{display:block} .carry.head-img img{display:block;margin-bottom:10px} .carry.head-img .tools,.carry.my-heads .tools{margin-top:10px} .carry.own-logo{flex-wrap:wrap}
+.my-heads{margin-top:14px} .my-heads .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.my-heads .chipx{display:inline-flex;align-items:center;gap:2px} .head-img img{max-width:100%;max-height:120px;border:1px solid var(--line,#ccc);border-radius:6px;background:#fff}
+.cert header.has-logo{padding-left:72px;padding-right:72px;min-height:64px}
+.cert header .lg{position:absolute;top:0;width:60px;height:60px;object-fit:contain}
+.cert header .lg.l{left:0} .cert header .lg.r{right:0}
+.cert header .top{font-size:12.5px;color:#6B7785}
+.cert .sub{text-align:center;font-style:italic;color:#6B7785;margin:-14px 0 18px;font-size:13.5px}
+.cert ul.pwtypes{list-style:none;columns:2;padding-left:44px;margin:4px 0 12px}
+.cert ul.pwtypes li{color:#6B7785} .cert ul.pwtypes li.on{color:inherit;font-weight:700}
+.own-logo img{border:1px solid var(--line,#ccc);border-radius:8px;object-fit:contain;background:#fff}
 .cert h3{text-align:center;font:700 22px/1.2 Calibri,Carlito,var(--sans);letter-spacing:.04em;margin:30px 0 22px}
 .cert .date{text-align:right}
 .cert .body{text-align:justify;line-height:1.8}
@@ -367,8 +381,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .btn.ghost:active{background:rgba(255,255,255,.12)}
 .btn.ghost .ic{width:20px;height:20px}
 .badge{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--gold);color:#1B2A3A;font:700 12px/20px var(--sans);text-align:center}
-.k-case{--k:var(--blue)} .k-pn{--k:#2F7A6B} .k-dc{--k:#7A4E7E} .k-mc{--k:#8A5A12} .k-ca{--k:#4E5A96} .k-ho{--k:#9E3A38} .k-sp{--k:#1F7A8C} .k-op{--k:#3D7A35}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .k-pn{--k:#7FCBB9} :root:not([data-theme="light"]) .k-dc{--k:#D2A6D6} :root:not([data-theme="light"]) .k-mc{--k:#E0B66C} :root:not([data-theme="light"]) .k-ca{--k:#A9B4EA} :root:not([data-theme="light"]) .k-ho{--k:#E39A97} :root:not([data-theme="light"]) .k-sp{--k:#7CC7D6} :root:not([data-theme="light"]) .k-op{--k:#9BD08F} }
+.k-case{--k:var(--blue)} .k-pn{--k:#2F7A6B} .k-dc{--k:#7A4E7E} .k-mc{--k:#8A5A12} .k-ca{--k:#4E5A96} .k-pw{--k:#6B5B2E} .k-ho{--k:#9E3A38} .k-sp{--k:#1F7A8C} .k-op{--k:#3D7A35}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .k-pn{--k:#7FCBB9} :root:not([data-theme="light"]) .k-dc{--k:#D2A6D6} :root:not([data-theme="light"]) .k-mc{--k:#E0B66C} :root:not([data-theme="light"]) .k-ca{--k:#A9B4EA} :root:not([data-theme="light"]) .k-pw{--k:#D8C48A} :root:not([data-theme="light"]) .k-ho{--k:#E39A97} :root:not([data-theme="light"]) .k-sp{--k:#7CC7D6} :root:not([data-theme="light"]) .k-op{--k:#9BD08F} }
 .kic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none;color:var(--k);background:color-mix(in srgb,var(--k) 14%,transparent)}
 .home{max-width:1180px;padding:26px 20px 60px}
 .hero{margin:0 0 18px}
@@ -609,20 +623,21 @@ table.keys th{white-space:nowrap;width:1%}
 kbd{font:600 13px/1.2 var(--sans);background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:3px 7px}
 /* ----- Navigation (Dec 2026 refresh, v49): calm top bar, Display sheet, search, More sheet, tab bar, hub home. The record editor's bar is unchanged. ----- */
 .bar.top.nav{gap:6px;padding:0 12px}
+.bar.top.nav{zoom:calc(1 / var(--tz,1))}   /* the bar keeps its size at every text size, so it never runs off the screen */
 .nav .nb{width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:12px;background:transparent;color:#fff;position:relative}
 .nav .nb .ic{width:22px;height:22px}
 .nav .nb:active{background:rgba(255,255,255,.12)}
 @media (hover:hover){ .nav .nb:hover{background:rgba(255,255,255,.1)} }
 .nav .nb.aa{font:700 16px/1 var(--sans);letter-spacing:-.02em}
-.nav .hist{width:40px;height:40px;background:rgba(255,255,255,.08)}
+.nav .hist{width:44px;height:44px;background:rgba(255,255,255,.08)}
 .nav .hist:disabled{opacity:.35;cursor:default;background:rgba(255,255,255,.08)}
 .nav .brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto;margin-left:4px;color:#fff;text-decoration:none}
 .nav .brand img{width:32px;height:32px;border-radius:22.5%;display:block;flex:none}
 .nav .brand span{font:600 19px/1.2 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav .navlinks{display:flex;gap:4px;margin:0 8px}
-.nav .navlinks a{color:rgba(255,255,255,.8);text-decoration:none;font-weight:600;font-size:15.5px;padding:8px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.nav .navlinks a{color:rgba(255,255,255,.8);text-decoration:none;font-weight:600;font-size:15.5px;padding:8px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
 .nav .navlinks a[aria-current="page"]{background:rgba(255,255,255,.16);color:#fff}
-.nav .btn.ghost{min-height:40px}
+.nav .btn.ghost{min-height:44px}
 .nav .badge{position:absolute;top:2px;right:0}
 .nav .btn.ghost .badge{position:static}
 .nav .wide-only{display:inline-flex}
@@ -631,12 +646,11 @@ kbd{font:600 13px/1.2 var(--sans);background:var(--wash);border:1px solid var(--
 .crumb:hover{color:var(--ink)}
 @media (max-width:720px){
   .bar.top.nav{height:56px;gap:2px;padding:0 6px}
-  .bar.top.nav{zoom:calc(1 / var(--tz,1))}   /* the phone bar stays one 56px row at every text size */
   .nav .brand{flex:1 1 auto;min-width:0;overflow:hidden;margin-left:2px}
   .nav .brand img{flex-shrink:1;min-width:0}
   .nav .brand span,.nav .navlinks,.nav .wide-only{display:none}
-  .nav .nb{width:42px}
-  .nav .hist{width:38px;height:38px}
+  .nav .nb{width:44px}
+  .nav .hist{width:44px;height:44px}
   .tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
   .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;justify-content:center;border:0;background:none;color:var(--ink-3);font:500 12.5px/1.1 var(--sans);text-decoration:none;padding:0}
   .tabbar .tb-ico{position:relative;width:56px;height:30px;border-radius:15px;display:grid;place-items:center}
@@ -2137,13 +2151,28 @@ function draftCourse(notes){
 }
 if (typeof module !== 'undefined') module.exports = { DC_SECTIONS, dischargeFromSources, draftCourse, daysBetween };
 
+/* ---------- Letterheads for certificates and abstracts (v51) ----------
+   A preset fills the header lines; every line can still be changed. Only MMWGH's logos are built in (PROTOCOL_HEAD);
+   another hospital uses "My own logo", an image the user adds that stays on the device (store.last.ownLogo). */
+const HEADS = {
+  'Mariveles Mental Wellness and General Hospital': { instTop:'Republic of the Philippines · Department of Health', instName:'Mariveles Mental Wellness and General Hospital', instDept:'Department of Psychiatry', instAddress:'P. Monroe St. Poblacion, Mariveles, Bataan 2105', logo:'Hospital logos (MMWGH)' },
+  'Makati Medical Center': { instTop:'', instName:'Makati Medical Center', instDept:'Department of Neurological Sciences, Section of Psychiatry', instAddress:'2 Amorsolo Street, Legaspi Village, Makati City 1229', logo:'No logo' }
+};
+const HEAD_KEYS = ['headPreset','instTop','instName','instDept','instAddress','logo'];
+const headFields = () => [
+  {t:'radio', id:'headPreset', label:'Header', o:[...Object.keys(HEADS),'Custom'], hint:'Fills in the lines below; you can still change any of them. Remembered on this device.'},
+  {t:'text', id:'instTop', label:'Top line (optional)', hint:'For example: Republic of the Philippines · Department of Health.'},
+  {t:'text', id:'instName', label:'Hospital / institution'},
+  {t:'text', id:'instDept', label:'Department'},
+  {t:'text', id:'instAddress', label:'Address'},
+  {t:'radio', id:'logo', label:'Logo', o:['Hospital logos (MMWGH)','My own logo','Header image','No logo'], hint:'My own logo: a logo beside the lines above. Header image: a picture of your whole letterhead, printed instead of the lines. Both stay on this device only.'}
+];
+/* Header defaults for a new certificate or abstract: whatever this device used last */
+const headDefaults = last => { last=last||{}; const d={}; HEAD_KEYS.forEach(k=>{ if(str(last[k])) d[k]=last[k]; }); if(!d.instDept) d.instDept='Department of Psychiatry'; return d; };
+
 /* ---------- Medical certificate ---------- */
 const MC_SECTIONS = [
-  { id:'mcInst', num:'A', title:'Institution', note:'Remembered on this device for your next certificate.', fields:[
-    {t:'text', id:'instName', label:'Hospital / institution'},
-    {t:'text', id:'instDept', label:'Department'},
-    {t:'text', id:'instAddress', label:'Address'}
-  ]},
+  { id:'mcInst', num:'A', title:'Header', head:true, note:'Choose your hospital. Remembered on this device for your next certificate, abstract or PWD certificate.', fields:headFields() },
   { id:'mcPt', num:'1', title:'Patient', fields:[
     {t:'text', id:'patientName', label:'Patient name', hint:'Full name as it should appear on the certificate.'},
     {t:'text', id:'age', label:'Age'},
@@ -2183,7 +2212,7 @@ const normName = s => str(s).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 /* Pre-fill a certificate from a case, progress note, or discharge summary */
 function certFromSource(src, kind, now, last){
   last = last || {};
-  const d = { certDate: shortDate(now), instName:last.instName||'', instDept:last.instDept||'Department of Psychiatry', instAddress:last.instAddress||'',
+  const d = { certDate: shortDate(now), ...headDefaults(last),
     resTitle:last.resTitle||'Resident Physician', attTitle:last.attTitle||'Attending Physician' };
   if(src){
     d.patientName = splitPatient(src.patient).name;
@@ -2208,10 +2237,12 @@ function certFromSource(src, kind, now, last){
 
 /* Shared by certificates and abstracts */
 function headerOf(d){ return [str(d.instName), str(d.instDept), str(d.instAddress)]; }
+/* Which logos print: 'mmwgh' (both built-in), 'own' (the user's image, left), or '' */
+const logoOf = d => d.logo==='Hospital logos (MMWGH)' ? 'mmwgh' : d.logo==='My own logo' ? 'own' : d.logo==='Header image' ? 'image' : '';
 function signersOf(d){
   const s=[];
-  if(str(d.resName)) s.push({name:str(d.resName), title:str(d.resTitle)||'Resident Physician', lic:str(d.resLic)});
-  if(str(d.attName)) s.push({name:str(d.attName), title:str(d.attTitle)||'Attending Physician', lic:str(d.attLic)});
+  if(str(d.resName)) s.push({name:str(d.resName), title:str(d.resTitle)||'Resident Physician', lic:str(d.resLic), ptr:str(d.resPtr)});
+  if(str(d.attName)) s.push({name:str(d.attName), title:str(d.attTitle)||'Attending Physician', lic:str(d.attLic), ptr:str(d.attPtr)});
   return s;
 }
 /* Records from before the name and MRN had separate fields kept both in "Name / MRN" */
@@ -2249,7 +2280,7 @@ function certParts(d){
   const purpose = str(d.purpose).replace(/^for\s+/i,'').replace(/\.$/,'') || 'whatever purpose it may serve, except medico-legal';
   const signers = signersOf(d);
   return {
-    header:headerOf(d),
+    header:headerOf(d), top:str(d.instTop), logo:logoOf(d),
     date: str(d.certDate),
     lead: 'This is to certify that ',
     name: str(d.patientName) || blank,
@@ -2264,11 +2295,7 @@ if (typeof module !== 'undefined') module.exports = { MC_SECTIONS, certFromSourc
 
 /* ---------- Clinical abstract ---------- */
 const CA_SECTIONS = [
-  { id:'caInst', num:'A', title:'Institution', note:'Shared with medical certificates and remembered on this device.', fields:[
-    {t:'text', id:'instName', label:'Hospital / institution'},
-    {t:'text', id:'instDept', label:'Department'},
-    {t:'text', id:'instAddress', label:'Address'}
-  ]},
+  { id:'caInst', num:'A', title:'Header', head:true, note:'Choose your hospital. Shared with medical certificates and PWD certificates, and remembered on this device.', fields:headFields() },
   { id:'caPt', num:'1', title:'Patient information', fields:[
     {t:'text', id:'patientName', label:'Patient name', hint:'Full name as it should appear on the abstract.'},
     {t:'text', id:'mrn', label:'Hospital no. / MRN'},
@@ -2329,13 +2356,104 @@ const CA_SECTIONS = [
 ];
 SCHEMAS.ca = { sections:CA_SECTIONS, title:'Clinical Abstract', name:'Clinical abstract', file:'ClinicalAbstract' };
 
+/* ---------- PWD certificate (certificate of disability for a PWD ID), v51 ---------- */
+const PW_TYPES = ['Deaf or Hard of Hearing','Intellectual Disability','Learning Disability','Mental Disability','Physical (Orthopedic) Disability','Psychosocial Disability','Speech and Language Impairment','Visual Disability','Cancer (RA 11215)','Rare Disease (RA 10747)'];
+const PW_SECTIONS = [
+  { id:'pwHead', num:'A', title:'Header', head:true, note:'Choose your hospital. Shared with medical certificates and clinical abstracts, and remembered on this device.', fields:headFields() },
+  { id:'pwPt', num:'1', title:'Patient', fields:[
+    {t:'text', id:'patientName', label:'Patient name', hint:'Full name as it should appear on the PWD ID.'},
+    {t:'text', id:'mrn', label:'Hospital no. / MRN'},
+    {t:'text', id:'age', label:'Age'},
+    {t:'radio', id:'sex', label:'Sex', o:['Male','Female']},
+    {t:'text', id:'dob', label:'Date of birth'},
+    {t:'text', id:'address', label:'Address', hint:'The disability office checks it against the proof of residency.'}
+  ]},
+  { id:'pwCare', num:'2', title:'Care', fields:[
+    {t:'radio', id:'setting', label:'Under care as', o:['Outpatient','Inpatient']},
+    {t:'text', id:'careSince', label:'Under care since', hint:'For example: August 2026.'},
+    {t:'text', id:'lastExam', label:'Last examined on'}
+  ]},
+  { id:'pwDx', num:'3', title:'Diagnosis', fields:[
+    {t:'area', id:'diagnosis', label:'Diagnosis', hint:'With the DSM-5-TR name and ICD-10 code. Confirm the patient consents to disclosing it on this certificate.'}
+  ]},
+  { id:'pwDis', num:'4', title:'Disability', note:'The categories are those of the Philippine Registry Form for Persons with Disability.', fields:[
+    {t:'checks', id:'disType', label:'Type of disability', o:PW_TYPES},
+    {t:'radio', id:'cause', label:'Cause', o:['Acquired','Congenital / Inborn']},
+    {t:'text', id:'causeDetail', label:'Cause, in a few words', hint:'For example: chronic illness; injury.'},
+    {t:'radio', id:'duration', label:'Expected duration', o:['Permanent / long-term','For re-evaluation']},
+    {t:'text', id:'reevalDate', label:'Re-evaluate on', hint:'Only if for re-evaluation.'}
+  ]},
+  { id:'pwFn', num:'5', title:'Functional limitations', fields:[
+    {t:'area', id:'limits', label:'Functional limitations', hint:'What the illness keeps the patient from doing: self-care, work or school, social life, need for supervision or reminders. For example: cannot keep a regular job because of persistent negative symptoms; needs reminders to take medicines.'}
+  ]},
+  { id:'pwReq', num:'6', title:'Request & date issued', fields:[
+    {t:'text', id:'requestedBy', label:'Requested by', hint:'Leave blank if the patient requested it. For example: the patient and his mother.'},
+    {t:'text', id:'certDate', label:'Date issued'}
+  ]},
+  { id:'pwSign', num:'7', title:'Signing physicians', note:'Disability offices look for the PRC and PTR numbers. Both are remembered on this device for each physician.', fields:[
+    {t:'text', id:'resName', label:'Resident physician', hint:'Full name as signed, e.g., Juan S. Santos, MD.'},
+    {t:'text', id:'resTitle', label:'Resident title'},
+    {t:'text', id:'resLic', label:'Resident PRC Lic. No.'},
+    {t:'text', id:'resPtr', label:'Resident PTR No.'},
+    {t:'text', id:'attName', label:'Attending psychiatrist', hint:'Many offices want a specialist\'s signature for a psychosocial disability.'},
+    {t:'text', id:'attTitle', label:'Attending title'},
+    {t:'text', id:'attLic', label:'Attending PRC Lic. No.'},
+    {t:'text', id:'attPtr', label:'Attending PTR No.'}
+  ]},
+  { id:'pwPreview', num:'8', title:'Preview', preview:true, note:'This is how the certificate will read. Tap a section on the left to change anything.', fields:[] }
+];
+SCHEMAS.pw = { sections:PW_SECTIONS, title:'PWD Certificate', name:'PWD certificate', file:'PWD_Certificate' };
+
+/* Pre-fill from a case, progress note, discharge summary, OPD note or clinical abstract */
+function pwFromSource(src, kind, now, last){
+  last = last || {};
+  const d = { certDate: shortDate(now), ...headDefaults(last), resTitle:last.resTitle||'Resident Physician', attTitle:last.attTitle||'Attending Psychiatrist',
+    disType:['Psychosocial Disability'], cause:'Acquired', causeDetail:'chronic illness', duration:'Permanent / long-term' };
+  if(src){
+    const dateOnly = x => str(x).replace(/,?\s*\d{1,2}:\d{2}.*$/,'');
+    if(kind==='ca'){ ['patientName','mrn','age','sex','address'].forEach(k=>{ if(str(src[k])) d[k]=src[k]; }); }
+    else { const pt=splitPatient(src.patient); d.patientName=pt.name; d.mrn=str(src.mrn)||pt.mrn; Object.assign(d, splitAgeSex(src.agesex)); }
+    if(str(src.address) && !d.address) d.address=src.address;
+    if(kind==='op'){ d.setting='Outpatient'; d.lastExam=dateOnly(src.datetime); }
+    else if(kind==='dc'){ d.setting='Outpatient'; d.careSince=str(src.admitDate); }
+    else if(kind==='case'){ d.setting = /^Inpatient/.test(src.loc||'') ? 'Inpatient' : 'Outpatient'; d.careSince=dateOnly(src.datetime); }
+    else if(kind==='pn'){ d.setting='Inpatient'; d.careSince=str(src.admitDate); }
+    d.diagnosis = str(kind==='dc'||kind==='ca' ? (src.finalDx||src.admitDx) : src.primaryDx);
+    d.resName = str(src.author) || str(src.interviewer) || str(src.resName);
+    d.attName = str(src.attending) || str(src.attName);
+  }
+  const lic = last.lic || {}, ptr = last.ptr || {};
+  ['res','att'].forEach(p=>{ const n=normName(d[p+'Name']); if(n && lic[n]) d[p+'Lic']=lic[n]; if(n && ptr[n]) d[p+'Ptr']=ptr[n]; });
+  return d;
+}
+/* The certificate's wording, shared by the preview and the Word file */
+function pwParts(d){
+  const blank='________________', inst=str(d.instName)||'this institution';
+  const types = Array.isArray(d.disType) ? PW_TYPES.filter(t=>d.disType.includes(t)) : [];
+  const care = d.setting==='Inpatient' ? 'an inpatient' : d.setting==='Outpatient' ? 'an outpatient' : 'a patient';
+  const since = str(d.careSince) ? ' since '+str(d.careSince) : '';
+  const exam = str(d.lastExam) ? ` and was last examined on ${str(d.lastExam)}` : '';
+  const id = [['Name', str(d.patientName)], ['Age / sex', [str(d.age), str(d.sex)].filter(Boolean).join(' / ')], ['Date of birth', str(d.dob)], ['Address', str(d.address)], ['Hospital no. / MRN', str(d.mrn)]];
+  const cause = [str(d.cause), str(d.causeDetail)].filter(Boolean).join(': ');
+  const dur = d.duration==='For re-evaluation' ? 'For re-evaluation'+(str(d.reevalDate)?' on '+str(d.reevalDate):'') : str(d.duration);
+  return {
+    header:headerOf(d), top:str(d.instTop), logo:logoOf(d), date:str(d.certDate), id,
+    body:`This is to certify that the above-named patient has been under the care of the ${str(d.instDept)||'Department'} of ${inst} as ${care}${since}${exam}, with the following findings:`,
+    dx: str(d.diagnosis).split(/\n+/).map(x=>x.trim()).filter(Boolean),
+    types, cause, dur, limits:str(d.limits),
+    closing:`This certification is issued upon the request of ${str(d.requestedBy)||'the patient'} in support of the application for a Persons with Disability Identification Card (PWD ID) and the privileges granted under Republic Act No. 7277 (Magna Carta for Persons with Disability), as amended by Republic Acts No. 9442 and 10754, and related laws. It is not intended for medico-legal purposes.`,
+    signers:signersOf(d), blank
+  };
+}
+
+
 /* Fill an abstract from whatever this patient has: discharge summary, case, latest progress note */
 function abstractFromSources(dc, cs, pn, now, last){
   last = last || {}; dc = dc || null; cs = cs || null; pn = pn || null;
   const first = (...v) => { for(const x of v){ if(str(x)) return str(x); } return ''; };
   const any = dc || pn || cs || {};
   const pt = splitPatient(any.patient);
-  const d = { dateIssued: shortDate(now), instName:last.instName||'', instDept:last.instDept||'Department of Psychiatry', instAddress:last.instAddress||'',
+  const d = { dateIssued: shortDate(now), ...headDefaults(last),
     resTitle:last.resTitle||'Resident Physician', attTitle:last.attTitle||'Attending Physician',
     patientName:pt.name, mrn:str(any.mrn)||pt.mrn, ...splitAgeSex(first(dc&&dc.agesex, pn&&pn.agesex, cs&&cs.agesex)) };
   if(cs && str(cs.marital)) d.civil = cs.marital;
@@ -2403,7 +2521,7 @@ function abstractParts(d){
     {title:'Condition on discharge', items:[T('Condition', cond), T('Mental status on discharge', d.dcMSE), T('Disposition', d.disposition), T('Follow-up', d.followup)]}
   ].map(s=>({title:s.title, items:s.items.filter(i=>i && (i.table || i.text))})).filter(s=>s.items.length);
   const purpose = str(d.purpose).replace(/^for\s+/i,'').replace(/\.$/,'');
-  return { header:headerOf(d), date:str(d.dateIssued), info:info.filter(([,v])=>v), sections,
+  return { header:headerOf(d), top:str(d.instTop), logo:logoOf(d), date:str(d.dateIssued), info:info.filter(([,v])=>v), sections,
     closing:`This clinical abstract is issued upon the request of ${str(d.requestedBy)||'the patient'}${purpose?' for '+purpose:''}.`,
     signers:signersOf(d) };
 }
@@ -3668,21 +3786,40 @@ const DocxGen = (() => {
     return `<w:p><w:pPr>${pp}</w:pPr>${runs.map(run).join('')}</w:p>`;
   }
   const LMAR = 1296, CW = PAGE_W - 2*LMAR;
-  function headerXML(lines){
+  let HEADIMG = null;   // the user's letterhead picture for this build ({b64,w,h}), set by build()
+  function headerXML(lines, top, logo){
+    if(logo==='image' && HEADIMG && HEADIMG.w){   // a picture of the whole letterhead, full width, then a rule
+      // full width, but at most an inch tall (a taller picture is narrowed to keep its shape)
+      let cx=Math.round(CW/1440*EMU), cy=Math.round(cx*HEADIMG.h/HEADIMG.w); if(cy>EMU){ cx=Math.round(cx*EMU/cy); cy=EMU; }
+      const pic=`<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="310" name="Letterhead"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>`+
+        `<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="310" name="Letterhead"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdHead"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>`+
+        `<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+      return lpara([], {align:'center', after:120}).replace('</w:pPr>','</w:pPr>'+pic);
+    }
+    if(logo==='image') logo='';   // no picture added yet: the lines print as usual
     const hdr = lines.filter(Boolean);
-    return hdr.map((t,i)=>lpara([{text:t, b:i===0, sz:i===0?28:(i===1?22:18), color:i===hdr.length-1&&i>0&&i===2?C.grey:undefined}], {align:'center', after:i===hdr.length-1?120:20, border:i===hdr.length-1?'bottom':null, bcolor:C.head})).join('');
+    const out = hdr.map((t,i)=>lpara([{text:t, b:i===0, sz:i===0?28:(i===1?22:18), color:i===hdr.length-1&&i>0&&i===2?C.grey:undefined}], {align:'center', after:i===hdr.length-1?120:20, border:i===hdr.length-1?'bottom':null, bcolor:C.head}));
+    if(top) out.unshift(lpara([{text:top, sz:18}], {align:'center', after:20, border:hdr.length?null:'bottom', bcolor:C.head}));
+    // logos float beside the first line: MMWGH's two (left and right), or the user's own on the left
+    if(logo && out.length){
+      const sz=0.78, L=anchorRun('rIdLogoL', sz, 0, 0, 301, 'Logo left'), R=logo==='mmwgh' ? anchorRun('rIdLogoR', sz, Math.round((CW/1440-sz)*EMU), 0, 302, 'Logo right') : '';
+      out[0] = out[0].replace('</w:pPr>', '</w:pPr>'+L+R);
+      if(out.length<4) out.push(lpara([], {after:Math.round((4-out.length)*120)}));
+    }
+    return out.join('');
   }
-  function signaturesXML(signers){
+  function signaturesXML(signers, ptr){
     const half = CW/2, SZ=22;
     const signCell = s => s ? [
-        lpara([], {before:720, after:0}),
+        lpara([], {before:ptr?480:720, after:0}),
         lpara([{text:s.name, b:true, sz:SZ}], {align:'center', border:'top'}),
         lpara([{text:s.title, sz:20}], {align:'center'}),
-        lpara([{text:'PRC Lic. No. '+(s.lic||'________________'), sz:20}], {align:'center'})
+        lpara([{text:'PRC Lic. No. '+(s.lic||'________________'), sz:20}], {align:'center'}),
+        s.ptr||ptr ? lpara([{text:'PTR No. '+(s.ptr||'________________'), sz:20}], {align:'center'}) : ''
       ].join('') : lpara([]);
     const cells = signers.length>=2 ? [signers[0], signers[1]] : [null, signers[0]||{name:'________________', title:'Attending Physician', lic:''}];
     const nob = `<w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(b=>`<w:${b} w:val="nil"/>`).join('')}</w:tblBorders>`;
-    return lpara([], {after:360}) + `<w:tbl><w:tblPr><w:tblW w:w="${CW}" w:type="dxa"/>${nob}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="360" w:type="dxa"/><w:right w:w="360" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${half}"/><w:gridCol w:w="${half}"/></w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr>${cells.map(c=>`<w:tc><w:tcPr><w:tcW w:w="${half}" w:type="dxa"/></w:tcPr>${signCell(c)}</w:tc>`).join('')}</w:tr></w:tbl>`;
+    return lpara([], {after:ptr?60:360}) + `<w:tbl><w:tblPr><w:tblW w:w="${CW}" w:type="dxa"/>${nob}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="360" w:type="dxa"/><w:right w:w="360" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${half}"/><w:gridCol w:w="${half}"/></w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr>${cells.map(c=>`<w:tc><w:tcPr><w:tcW w:w="${half}" w:type="dxa"/></w:tcPr>${signCell(c)}</w:tc>`).join('')}</w:tr></w:tbl>`;
   }
   /* One paragraph per line, so justified text never stretches a short line before a break */
   function textParas(text, runOpt, o){
@@ -3690,11 +3827,11 @@ const DocxGen = (() => {
     return lines.map((l,i)=>lpara([{text:l, ...runOpt}], {...o, after: i===lines.length-1 ? o.after : 40})).join('');
   }
   const letterSect = footer => `<w:sectPr>${footer?'<w:footerReference w:type="default" r:id="rId2"/>':''}<w:pgSz w:w="${PAGE_W}" w:h="15840"/><w:pgMar w:top="1080" w:right="${LMAR}" w:bottom="1080" w:left="${LMAR}" w:header="432" w:footer="432" w:gutter="0"/></w:sectPr>`;
-  const wrapDoc = inner => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${inner}</w:body></w:document>`;
+  const wrapDoc = inner => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W_IMG}><w:body>${inner}</w:body></w:document>`;
 
   function buildCertificate(d){
     const P = certParts(d), B=[], SZ=22;
-    B.push(headerXML(P.header));
+    B.push(headerXML(P.header, P.top, P.logo));
     B.push(lpara([{text:'MEDICAL CERTIFICATE', b:true, sz:32}], {align:'center', before:P.header.some(Boolean)?480:0, after:360}));
     B.push(lpara([{text:'Date: '+(P.date||'________________'), sz:SZ}], {align:'right', after:360}));
     B.push(lpara([{text:'To whom it may concern:', b:true, sz:SZ}], {after:240}));
@@ -3708,7 +3845,7 @@ const DocxGen = (() => {
 
   function buildAbstract(d){
     const P = abstractParts(d), B=[], SZ=21;
-    B.push(headerXML(P.header));
+    B.push(headerXML(P.header, P.top, P.logo));
     B.push(lpara([{text:'CLINICAL ABSTRACT', b:true, sz:32}], {align:'center', before:P.header.some(Boolean)?360:0, after:240}));
     B.push(lpara([{text:'Date: '+(P.date||'________________'), sz:SZ}], {align:'right', after:200}));
     if(P.info.length){
@@ -3731,6 +3868,34 @@ const DocxGen = (() => {
     B.push(signaturesXML(P.signers));
     return wrapDoc(B.join('')+letterSect(true));
   }
+  /* ---- PWD certificate (certificate of disability) ---- */
+  function buildPWD(d){
+    const P = pwParts(d), B=[], SZ=22;
+    B.push(headerXML(P.header, P.top, P.logo));
+    B.push(lpara([{text:'CERTIFICATE OF DISABILITY', b:true, sz:32}], {align:'center', before:240, after:40}));
+    B.push(lpara([{text:'For application or renewal of a Persons with Disability Identification Card (PWD ID)', i:true, sz:19, color:C.grey}], {align:'center', after:240}));
+    B.push(lpara([{text:'Date: '+(P.date||P.blank), sz:SZ}], {align:'right', after:120}));
+    const LW=2600;
+    B.push(table([LW, CW-LW], P.id.map(([k,v])=>({cells:[{fill:C.label, paras:[{runs:[{text:k, b:true, sz:SZ}]}]},{paras:[{runs:[{text:v||' ', sz:SZ}]}]}]}))));
+    B.push(lpara([{text:P.body, sz:SZ}], {before:200, align:'both', line:300, after:100}));
+    B.push(lpara([{text:'Diagnosis:', b:true, sz:SZ}], {after:40, keepNext:true}));
+    (P.dx.length?P.dx:[P.blank]).forEach((t,i,a)=>B.push(lpara([{text:t, b:true, sz:SZ}], {ind:720, after:i===a.length-1?160:40})));
+    B.push(lpara([{text:'Type of disability:', b:true, sz:SZ}], {after:40, keepNext:true}));
+    { // two columns, no borders
+      const half=(CW-720)/2, nob=`<w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(b=>`<w:${b} w:val="nil"/>`).join('')}</w:tblBorders>`;
+      const cellX = t => `<w:tc><w:tcPr><w:tcW w:w="${half}" w:type="dxa"/></w:tcPr>${t?lpara([{text:(P.types.includes(t)?'☒  ':'☐  ')+t, sz:SZ, b:P.types.includes(t)}], {after:20}):lpara([])}</w:tc>`;
+      let rows=''; for(let i=0;i<PW_TYPES.length;i+=2) rows+=`<w:tr><w:trPr><w:cantSplit/></w:trPr>${cellX(PW_TYPES[i])}${cellX(PW_TYPES[i+1])}</w:tr>`;
+      B.push(`<w:tbl><w:tblPr><w:tblW w:w="${CW-720}" w:type="dxa"/><w:tblInd w:w="720" w:type="dxa"/>${nob}<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="${half}"/><w:gridCol w:w="${half}"/></w:tblGrid>${rows}</w:tbl>`);
+    }
+    B.push(lpara([{text:'Cause of disability: ', b:true, sz:SZ},{text:P.cause||P.blank, sz:SZ}], {before:160, after:60}));
+    B.push(lpara([{text:'Expected duration: ', b:true, sz:SZ},{text:P.dur||P.blank, sz:SZ}], {after:160}));
+    B.push(lpara([{text:'Functional limitations:', b:true, sz:SZ}], {after:40, keepNext:true}));
+    B.push(textParas(P.limits||P.blank, {sz:SZ}, {ind:720, line:276, after:160, align:'both'}));
+    B.push(lpara([{text:P.closing, sz:SZ}], {align:'both', line:276, after:0}));
+    B.push(signaturesXML(P.signers, true));
+    return wrapDoc(B.join('')+letterSect(true).replace('w:top="1080"','w:top="720"').replace('w:bottom="1080"','w:bottom="792"'));   // one page for a typical certificate
+  }
+
   /* ---- On-call handover: one landscape page ---- */
   function buildHandover(d){
     const LW=15840, LH=12240, M=720, SZ=16, B=[];
@@ -3899,11 +4064,22 @@ const DocxGen = (() => {
       imgs.forEach(([,t,bytes])=>files.push(['word/'+t, bytes]));
       return zip(files);
     }
-    if(kind==='mc' || kind==='ca' || kind==='ho' || kind==='sp'){
-      const doc = kind==='mc' ? buildCertificate(d) : kind==='ca' ? buildAbstract(d) : kind==='ho' ? buildHandover(d) : buildSafetyPlan(d);
-      const ct = CT.replace('</Types>','<Override PartName="/docProps/custom.xml" ContentType="application/vnd.openxmlformats-officedocument.custom-properties+xml"/></Types>');
+    if(kind==='mc' || kind==='ca' || kind==='ho' || kind==='sp' || kind==='pw'){
+      // letterhead logos or picture (certificates and abstracts); set before the document is built
+      const lg = ['mc','ca','pw'].includes(kind) ? logoOf(d) : '', imgs=[];
+      HEADIMG = lg==='image' && ex && ex.headImg && ex.headImg.b64 ? ex.headImg : null;
+      const doc = kind==='mc' ? buildCertificate(d) : kind==='ca' ? buildAbstract(d) : kind==='pw' ? buildPWD(d) : kind==='ho' ? buildHandover(d) : buildSafetyPlan(d);
+      if(lg==='mmwgh'){ imgs.push(['rIdLogoL','media/logo-left.png', b64bytes(PROTOCOL_HEAD.logoLeft)]); imgs.push(['rIdLogoR','media/logo-right.png', b64bytes(PROTOCOL_HEAD.logoRight)]); }
+      else if(lg==='own' && ex && ex.ownLogo){ imgs.push(['rIdLogoL','media/logo-left.png', b64bytes(ex.ownLogo)]); }
+      if(HEADIMG) imgs.push(['rIdHead','media/header.jpeg', b64bytes(HEADIMG.b64)]);
+      const docOut = imgs.length ? doc : doc.replace(/<w:r><w:drawing>[\s\S]*?<\/w:drawing><\/w:r>/g,'');
+      const ct = CT.replace('</Types>','<Override PartName="/docProps/custom.xml" ContentType="application/vnd.openxmlformats-officedocument.custom-properties+xml"/></Types>')
+        .replace('<Default Extension="xml" ContentType="application/xml"/>', imgs.length ? '<Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpeg" ContentType="image/jpeg"/>' : '<Default Extension="xml" ContentType="application/xml"/>');
       const rels = RELS.replace('</Relationships>','<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/custom-properties" Target="docProps/custom.xml"/></Relationships>');
-      return zip([['[Content_Types].xml',ct],['_rels/.rels',rels],['word/_rels/document.xml.rels',DOCRELS],['word/document.xml',doc],['word/styles.xml',STYLES],['word/footer1.xml',kind==='sp'?(P=>footerSP(P.footer,P.W.page,P.W.of))(safetyParts(d)):FOOTER],['docProps/custom.xml',customProps(kind,d,doc)]]);
+      const docRels = DOCRELS.replace('</Relationships>', imgs.map(([id,t])=>`<Relationship Id="${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="${t}"/>`).join('')+'</Relationships>');
+      const parts = [['[Content_Types].xml',ct],['_rels/.rels',rels],['word/_rels/document.xml.rels',docRels],['word/document.xml',docOut],['word/styles.xml',STYLES],['word/footer1.xml',kind==='sp'?(P=>footerSP(P.footer,P.W.page,P.W.of))(safetyParts(d)):FOOTER],['docProps/custom.xml',customProps(kind,d,docOut)]];
+      imgs.forEach(([,t,bytes])=>parts.push(['word/'+t, bytes]));
+      return zip(parts);
     }
     return zip([['[Content_Types].xml',CT],['_rels/.rels',RELS],['word/_rels/document.xml.rels',DOCRELS],['word/document.xml',buildDocument(d, kind)],['word/styles.xml',STYLES],['word/footer1.xml',FOOTER]]);
   }
@@ -4059,7 +4235,7 @@ const DocxImport = (() => {
     const body = doc.getElementsByTagNameNS(NS,'body')[0]; if(!body) throw new Error('not-docx');
     const firstText = Array.from(doc.getElementsByTagNameNS(NS,'p')).slice(0,8).map(paraText).join(' ');
     if(/^\s*on-call handover/i.test(firstText)){ const r=await handoverFrom(buf, null); if(r) return r; }
-    if(/medical certificate|clinical abstract|my safety plan|case presentation protocol|^\s*opd (progress note|initial consult|note)|case summary: opd/i.test(firstText)) throw new Error('letter-stripped');
+    if(/medical certificate|clinical abstract|certificate of disability|my safety plan|case presentation protocol|^\s*opd (progress note|initial consult|note)|case summary: opd/i.test(firstText)) throw new Error('letter-stripped');
     const kind = /discharge summary/i.test(firstText) ? 'dc' : /progress note/i.test(firstText) ? 'pn' : 'case';
     const SECS = SCHEMAS[kind].sections;
     const d={}, miss=[]; let sec=null, filled=0;
@@ -4354,8 +4530,8 @@ const DocxImport = (() => {
   const newId = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   const when = t => new Date(t).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'});
   const progress = rec => SECS(rec).filter(s=>sectionStarted(s,rec.data)).length;
-  const recTitle = rec => rec.kind==='ho' ? ((str(rec.data.unit)||'On-call handover')+', '+(rec.data.rows||[]).length+' patient'+((rec.data.rows||[]).length===1?'':'s')) : str(rec.data.patient) || str(rec.data.patientName) || ('Untitled '+SCHEMAS[rec.kind].name.toLowerCase());
-  const recKind = rec => rec.kind==='pn' ? ('Progress note'+(str(rec.data.hday)?', hospital day '+str(rec.data.hday):'')) : rec.kind==='dc' ? ('Discharge summary'+(str(rec.data.dischargeDate)?', '+str(rec.data.dischargeDate):'')) : rec.kind==='mc' ? ('Medical certificate'+(str(rec.data.certDate)?', '+str(rec.data.certDate):'')) : rec.kind==='ca' ? ('Clinical abstract'+(str(rec.data.dateIssued)?', '+str(rec.data.dateIssued):'')) : rec.kind==='ho' ? ('Handover sheet'+(str(rec.data.hoDate)?', '+str(rec.data.hoDate):'')) : rec.kind==='sp' ? ('Safety plan'+(str(rec.data.spDate)?', '+str(rec.data.spDate):'')) : rec.kind==='op' ? (opdVisitName(rec.data)+(str(rec.data.datetime)?', '+str(rec.data.datetime):'')) : 'Case';
+  const recTitle = rec => rec.kind==='ho' ? ((str(rec.data.unit)||'On-call handover')+', '+(rec.data.rows||[]).length+' patient'+((rec.data.rows||[]).length===1?'':'s')) : str(rec.data.patient) || str(rec.data.patientName) || ('Untitled '+SCHEMAS[rec.kind].name.toLowerCase().replace(/^pwd\b/,'PWD'));
+  const recKind = rec => rec.kind==='pn' ? ('Progress note'+(str(rec.data.hday)?', hospital day '+str(rec.data.hday):'')) : rec.kind==='dc' ? ('Discharge summary'+(str(rec.data.dischargeDate)?', '+str(rec.data.dischargeDate):'')) : rec.kind==='mc' ? ('Medical certificate'+(str(rec.data.certDate)?', '+str(rec.data.certDate):'')) : rec.kind==='ca' ? ('Clinical abstract'+(str(rec.data.dateIssued)?', '+str(rec.data.dateIssued):'')) : rec.kind==='pw' ? ('PWD certificate'+(str(rec.data.certDate)?', '+str(rec.data.certDate):'')) : rec.kind==='ho' ? ('Handover sheet'+(str(rec.data.hoDate)?', '+str(rec.data.hoDate):'')) : rec.kind==='sp' ? ('Safety plan'+(str(rec.data.spDate)?', '+str(rec.data.spDate):'')) : rec.kind==='op' ? (opdVisitName(rec.data)+(str(rec.data.datetime)?', '+str(rec.data.datetime):'')) : 'Case';
 
   function sheet(html, onReady, cls){
     const s=document.createElement('div'); s.className='scrim';
@@ -4369,6 +4545,14 @@ const DocxImport = (() => {
   /* ----- What's new. Newest entry FIRST; id goes up by one each release (it is the key for the unseen badge).
      Add an entry on every release, with the cache number from sw.js as v. Types: feature (New), update (Improved), fix (Fixed). ----- */
   const CHANGELOG=[
+    {id:34, v:'v51', date:'2026-12-17', title:'PWD certificate and your own header', items:[
+      ['feature','PWD certificate: a certificate of disability for a patient applying for a PWD 34. Start it from a case, note, discharge summary, OPD note or clinical abstract; the patient\'s details, diagnosis and doctors are copied and psychosocial disability is ticked. Add the functional limitations, PRC and PTR numbers, then export to Word.'],
+      ['feature','Choose your header on medical certificates, clinical abstracts and PWD certificates: Mariveles Mental Wellness and General Hospital, Makati Medical Center, or your own. MMWGH\'s logos are built in; add your own logo, or a picture of your whole letterhead.'],
+      ['feature','My headers: save a header under a name (for example your clinic) and switch to it in one tap. Saved on this device with its logo or picture.'],
+      ['update','PTR numbers are remembered for each doctor, like PRC numbers.'],
+      ['fix','The top bar keeps its size at every text size (it no longer runs off the screen at Larger), and its buttons are easier to tap. ‹ Records in a record opened from a link now goes to Records.'],
+      ['update','How to use and the PDF user guide now cover the new Home, Records page, menu, Search, Display and the PWD certificate.']
+    ]},
     {id:33, v:'v50', date:'2026-12-17', title:'Save the app for offline use', items:[
       ['feature','New Offline copy panel at the bottom of the page: see whether the whole app is saved on this device, how big it is and whether an update is waiting, then download it (or remove it) in one tap. Your saved records are not affected.']
     ]},
@@ -4512,6 +4696,7 @@ const DocxImport = (() => {
     dc:'<path d="M10 4.5H7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3M14.5 8.5 18 12l-3.5 3.5M18 12H9.5"/>',
     ho:'<path d="M5 9h13l-3-3M19 15H6l3 3"/>',
     mc:'<circle cx="12" cy="9.5" r="4.5"/><path d="M9.3 13.3 8 20l4-2 4 2-1.3-6.7"/>',
+    pw:'<circle cx="12" cy="5" r="2"/><path d="M12 7.5v6h4.5l2 5M12 10.5h4"/><path d="M9 11.2a5 5 0 1 0 6.4 6.8"/>',
     ca:'<path d="M7.5 3.5h6l4 4v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M13.5 3.5v4h4M8.5 12h7M8.5 15.5h7"/>',
     sp:'<path d="M12 3.5l7 2.6v5.2c0 4.3-2.8 7.6-7 9.2-4.2-1.6-7-4.9-7-9.2V6.1z"/><path d="M9.2 12l2 2 3.6-4"/>',
     bin:'<path d="M5 7h14M10 7V4.8h4V7M7 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h5.4a1.5 1.5 0 0 0 1.5-1.4L17 7M10.3 10.5v6M13.7 10.5v6"/>',
@@ -4537,9 +4722,10 @@ const DocxImport = (() => {
     {g:'Documents for the patient'},
     {id:'newmc', k:'mc', t:'Medical certificate', s:'Diagnosis, dates of care, signatures'},
     {id:'newca', k:'ca', t:'Clinical abstract', s:'For claims, referrals and transfers'},
+    {id:'newpw', k:'pw', t:'PWD certificate', s:'Certificate of disability for a PWD ID'},
     {id:'newsp', k:'sp', t:'Safety plan', s:'Six steps the patient takes home'}
   ];
-  const KIND_PLURAL={case:'Cases', pn:'Progress notes', dc:'Discharge summaries', ho:'Handovers', mc:'Certificates', ca:'Abstracts', sp:'Safety plans', op:'OPD notes'};
+  const KIND_PLURAL={case:'Cases', pn:'Progress notes', dc:'Discharge summaries', ho:'Handovers', mc:'Certificates', ca:'Abstracts', pw:'PWD certificates', sp:'Safety plans', op:'OPD notes'};
   let homeQ='', homeK='all';
 
   /* ----- look: theme and text size, remembered in store.last (theme: undefined/'auto' = match the device; textSize: index into SIZES) ----- */
@@ -4637,7 +4823,7 @@ const DocxImport = (() => {
   window.addEventListener('popstate', e=>{ const i = e.state && typeof e.state.idx==='number' ? e.state.idx : 0; hist.cur=i; if(i>hist.max) hist.max=i; paintHist(); });
   const navBack = () => { if(hist.cur>0) history.back(); };
   const navFwd = () => { if(hist.cur<hist.max) history.forward(); };
-  function goBack(){ if(history.state && history.state.inApp && location.hash) history.back(); else { if(cur) persist(); renderHome(); } }
+  function goBack(){ if(history.state && history.state.inApp && location.hash) history.back(); else if(cur){ persist(); renderRecords(); } else renderHome(); }   // from a record opened by its address: its list
   function route(){
     closeSearch();
     document.querySelectorAll('.scrim').forEach(x=>x.remove());
@@ -4662,7 +4848,7 @@ const DocxImport = (() => {
     backup:'<path d="M12 4v10M8 10.5l4 4 4-4M5 15.5v3A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-3"/>'
   };
   const nic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${NAV_ICONS[n]}</svg>`;
-  const START_FN = { new:()=>newCase(), newpn:()=>chooseProgressSource(), newdc:()=>chooseDischargeSource(), newop:()=>chooseOPDSource(), newho:()=>newHandover(), newmc:()=>chooseCertSource(), newca:()=>chooseAbstractSource(), newsp:()=>chooseSafetySource() };
+  const START_FN = { new:()=>newCase(), newpn:()=>chooseProgressSource(), newdc:()=>chooseDischargeSource(), newop:()=>chooseOPDSource(), newho:()=>newHandover(), newmc:()=>chooseCertSource(), newca:()=>chooseAbstractSource(), newpw:()=>choosePWSource(), newsp:()=>chooseSafetySource() };
   /* what Search and the Records filter match: patient name, document type and MRN */
   const recSearchKey = c => (recTitle(c)+' '+recKind(c)+' '+str(c.data.mrn)).toLowerCase();
   const kindShort = c => recKind(c).split(',')[0];
@@ -4764,7 +4950,7 @@ const DocxImport = (() => {
           <span class="resume__m">${str(lastRec.data.mrn)?'MRN '+h(str(lastRec.data.mrn))+' · ':''}edited ${h(when(lastRec.updated))}</span>
           <button class="btn primary" id="cont">Open record</button></section>`:''}
         <p class="sec-h">Start something new</p>
-        <div class="tiles">${tiles.map((x,i)=>`<button id="${x.id}" class="k-${x.k}${i===0||i===tiles.length-1?' full':''}"><span class="dot" aria-hidden="true"></span><strong>${h(x.t)}</strong><span class="s">${h(x.s)}</span></button>`).join('')}</div>
+        <div class="tiles">${tiles.map((x,i)=>`<button id="${x.id}" class="k-${x.k}${i===0||(tiles.length%2===0&&i===tiles.length-1)?' full':''}"><span class="dot" aria-hidden="true"></span><strong>${h(x.t)}</strong><span class="s">${h(x.s)}</span></button>`).join('')}</div>
         <button type="button" class="home2__news" id="newsLine">${fresh.length?'<span class="home2__dot" aria-hidden="true"></span>':''}<span class="t">What's new: ${h(CHANGELOG[0].title)}</span><span class="home2__see">See ›</span></button>
         ${creditHTML()}
       </main>`);
@@ -5406,6 +5592,28 @@ const DocxImport = (() => {
     persist(); openRec(id);
     if(label) toast('Started from '+label+'. Check every detail before printing.');
   }
+  /* ----- PWD certificates (v51) ----- */
+  function choosePWSource(){
+    const ORD = {ca:0, dc:1, op:2, pn:3, case:4};
+    const list = Object.values(store.cases).filter(c=>c.kind in ORD).sort((a,b)=>ORD[a.kind]-ORD[b.kind] || b.updated-a.updated).slice(0,30);
+    sheet(`<h3>New PWD certificate</h3>
+      <p>Choose the record to build it from: the patient's details, diagnosis and signing physicians are copied. Psychosocial disability is ticked for you; change it if needed.</p>
+      ${list.length?`<ul class="pick">${list.map(c=>`<li><button data-src="${c.id}"><strong>${h(recTitle(c))}</strong><span>${h(recKind(c))}</span></button></li>`).join('')}</ul>`:''}
+      <div class="tools"><button class="btn primary" data-file>Choose Word file</button><button class="btn" data-blank>Start blank</button><button class="btn quiet" data-close>Cancel</button></div>`,
+    (s,close)=>{
+      s.querySelectorAll('[data-src]').forEach(b=>b.onclick=()=>{ close(); const r=store.cases[b.dataset.src]; createPW(r.data, r.kind, recTitle(r)+' ('+lc(recKind(r))+')'); });
+      s.querySelector('[data-file]').onclick=()=>{ close(); pickFile(async f=>{ const res=await readWord(f); if(!res) return; if(!(res.kind in ORD)){ toast('Choose a case, progress note, discharge summary, OPD note or clinical abstract.'); return; } createPW(res.data, res.kind, f.name); }); };
+      s.querySelector('[data-blank]').onclick=()=>{ close(); createPW(null, null, null); };
+      s.querySelector('[data-close]').onclick=close;
+    });
+  }
+  function createPW(src, kind, label){
+    const d = pwFromSource(src, kind, new Date(), store.last);
+    const id=newId();
+    store.cases[id] = {id, kind:'pw', created:Date.now(), updated:Date.now(), source:label, data:d};
+    persist(); openRec(id);
+    if(label) toast('Started from '+label+'. Check every detail before printing.');
+  }
   function chooseAbstractSource(){
     const list = Object.values(store.cases).filter(c=>c.kind in ORDER).sort((a,b)=>ORDER[a.kind]-ORDER[b.kind] || b.updated-a.updated);
     sheet(`<h3>New clinical abstract</h3>
@@ -5446,7 +5654,7 @@ const DocxImport = (() => {
     const sig = s => s ? `<div class="sig"><div class="line"></div><strong>${h(s.name)}</strong><span>${h(s.title)}</span><span>PRC Lic. No. ${s.lic?h(s.lic):'<em>missing</em>'}</span></div>` : '<div class="sig empty"></div>';
     const cells = P.signers.length>=2 ? [P.signers[0],P.signers[1]] : [null, P.signers[0]];
     return `<article class="cert abstract" aria-label="Abstract preview">
-      <header>${P.header.filter(Boolean).map((t,i)=>`<div class="h${i}">${h(t)}</div>`).join('') || '<div class="h2"><em>Institution not entered</em></div>'}</header>
+      ${headHTML(P)}
       <h3>CLINICAL ABSTRACT</h3>
       <p class="date">Date: ${P.date?h(P.date):'<em>missing</em>'}</p>
       ${P.info.length?`<table class="info">${P.info.map(([k,v])=>`<tr><th scope="row">${h(k)}</th><td>${h(v)}</td></tr>`).join('')}</table>`:''}
@@ -5594,12 +5802,103 @@ const DocxImport = (() => {
       (s,close)=>{ s.querySelector('[data-close]').onclick=close; s.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ close(); openRec(b.dataset.go); }); });
   }
 
+  /* Letterhead in the in-app previews: top line, hospital lines, logos */
+  function headHTML(P){
+    const hi = store.last.headImg;
+    if(P.logo==='image' && hi && hi.b64) return `<header class="himg"><img src="data:image/jpeg;base64,${hi.b64}" alt="Letterhead"></header>`;
+    const own = store.last.ownLogo, img = (b64, side) => `<img class="lg ${side}" src="data:image/png;base64,${b64}" alt="">`;
+    const logos = P.logo==='mmwgh' ? img(PROTOCOL_HEAD.logoLeft,'l')+img(PROTOCOL_HEAD.logoRight,'r') : P.logo==='own' && own ? img(own,'l') : '';
+    const lines = P.header.filter(Boolean).map((t,i)=>`<div class="h${i}">${h(t)}</div>`).join('');
+    return `<header class="${logos?'has-logo':''}">${logos}${P.top?`<div class="top">${h(P.top)}</div>`:''}${lines || '<div class="h2"><em>Hospital not entered</em></div>'}${P.logo==='own'&&!own?'<p class="warn">No logo added yet: Section A, My own logo.</p>':''}${P.logo==='image'?'<p class="warn">No header image added yet: Section A, Header image.</p>':''}</header>`;
+  }
+  /* "My own logo": one image kept on this device (store.last.ownLogo, PNG base64, at most 360 px) */
+  function ownLogoHTML(){
+    const own=store.last.ownLogo;
+    return `<div class="carry own-logo">${own?`<img src="data:image/png;base64,${own}" alt="Your logo" width="64" height="64">`:''}<div><strong>${own?'Your logo':'Add your hospital\'s logo'}</strong> It prints on the left of the header and stays on this device only. Use a square image with a plain background.</div>
+      <div class="tools"><button class="btn" id="logoPick">${own?'Change logo':'Choose logo image'}</button>${own?'<button class="btn quiet" id="logoDel">Remove</button>':''}</div>
+      <input type="file" id="logoFile" accept="image/png,image/jpeg,image/*" hidden></div>`;
+  }
+  /* Section A extras: the letterhead picture, and headers saved on this device by name (v51) */
+  function headExtrasHTML(d){
+    const hi=store.last.headImg, mine=store.last.myHeads||[];
+    let out = d.logo==='My own logo' ? ownLogoHTML() : '';
+    if(d.logo==='Header image') out += `<div class="carry head-img">${hi&&hi.b64?`<img src="data:image/jpeg;base64,${hi.b64}" alt="Your letterhead">`:''}<div><strong>${hi?'Your header image':'Add a picture of your letterhead'}</strong> It prints across the top instead of the lines above. Use a wide image (a scan, a photo cropped to the header, or a screenshot of your Word letterhead). It stays on this device only.</div>
+      <div class="tools"><button class="btn" id="himgPick">${hi?'Change header image':'Choose header image'}</button>${hi?'<button class="btn quiet" id="himgDel">Remove</button>':''}</div>
+      <input type="file" id="himgFile" accept="image/png,image/jpeg,image/*" hidden></div>`;
+    out += `<div class="carry my-heads"><div><strong>My headers</strong> Save this header under a name (for example your clinic) to switch between headers in one tap. Saved on this device, with its logo or picture.</div>
+      ${mine.length?`<div class="row">${mine.map((m,i)=>`<span class="chipx"><button class="btn" data-myhead="${i}">${h(m.name)}</button><button class="btn quiet" data-myheaddel="${i}" aria-label="Delete header ${h(m.name)}">×</button></span>`).join('')}</div>`:''}
+      <div class="tools"><button class="btn" id="myHeadSave">Save this header…</button></div></div>`;
+    return out;
+  }
+  function wireHeadExtras(){
+    const p=$('#himgPick'), f=$('#himgFile'), x=$('#himgDel');
+    if(p&&f){ p.onclick=()=>f.click();
+      f.onchange=()=>{ const file=f.files&&f.files[0]; if(!file) return;
+        const url=URL.createObjectURL(file), im=new Image();
+        im.onload=()=>{ const k=Math.min(1, 1600/im.width), c=document.createElement('canvas'); c.width=Math.max(1,Math.round(im.width*k)); c.height=Math.max(1,Math.round(im.height*k));
+          const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(url);
+          store.last.headImg={ b64:c.toDataURL('image/jpeg',0.88).split(',')[1], w:c.width, h:c.height }; persist(); renderSection(); toast('Header image saved on this device.'); };
+        im.onerror=()=>{ URL.revokeObjectURL(url); toast('That image could not be read. Try a PNG or JPEG.'); };
+        im.src=url; }; }
+    if(x) x.onclick=()=>{ delete store.last.headImg; persist(); renderSection(); toast('Header image removed from this device.'); };
+    const d=R() && R().data, save=$('#myHeadSave'); if(!d||!save) return;
+    save.onclick=()=>sheet(`<h3>Save this header</h3><p>Give it a name you will recognise, for example “My clinic” or “Makati Medical Center”.</p>
+      <input id="myHeadName" type="text" value="${h(str(d.instName)||'My header')}" maxlength="60" style="width:100%">
+      <div class="tools"><button class="btn primary" data-ok>Save</button><button class="btn quiet" data-close>Cancel</button></div>`, (sh,close)=>{
+        const inp=sh.querySelector('#myHeadName'); inp.focus(); inp.select();
+        const ok=()=>{ const name=inp.value.trim(); if(!name){ inp.focus(); return; }
+          const m={ name, f:{} }; ['instTop','instName','instDept','instAddress','logo'].forEach(k=>m.f[k]=str(d[k]));
+          if(d.logo==='My own logo' && store.last.ownLogo) m.ownLogo=store.last.ownLogo;
+          if(d.logo==='Header image' && store.last.headImg) m.headImg=store.last.headImg;
+          const list=(store.last.myHeads||[]).filter(x=>x.name!==name); list.push(m); store.last.myHeads=list; persist(); close(); renderSection(); toast('Saved as “'+name+'” on this device.'); };
+        sh.querySelector('[data-ok]').onclick=ok; inp.onkeydown=e=>{ if(e.key==='Enter') ok(); };
+        sh.querySelector('[data-close]').onclick=close; });
+    document.querySelectorAll('[data-myhead]').forEach(b=>b.onclick=()=>{ const m=(store.last.myHeads||[])[+b.dataset.myhead]; if(!m) return;
+      Object.entries(m.f).forEach(([k,v])=>{ d[k]=v; store.last[k]=v; }); d.headPreset='Custom'; store.last.headPreset='Custom';
+      if(m.ownLogo) store.last.ownLogo=m.ownLogo; if(m.headImg) store.last.headImg=m.headImg;
+      touch(); renderSection(); toast('Header “'+m.name+'” applied.'); });
+    document.querySelectorAll('[data-myheaddel]').forEach(b=>b.onclick=()=>{ const list=store.last.myHeads||[], m=list[+b.dataset.myheaddel]; if(!m) return;
+      list.splice(+b.dataset.myheaddel,1); persist(); renderSection(); toast('Header “'+m.name+'” deleted from this device.'); });
+  }
+  function wireOwnLogo(){
+    const p=$('#logoPick'), f=$('#logoFile'), x=$('#logoDel'); if(!p||!f) return;
+    p.onclick=()=>f.click();
+    f.onchange=()=>{ const file=f.files&&f.files[0]; if(!file) return;
+      const url=URL.createObjectURL(file), im=new Image();
+      im.onload=()=>{ const k=Math.min(1, 360/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.max(1,Math.round(im.width*k)); c.height=Math.max(1,Math.round(im.height*k));
+        c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(url);
+        store.last.ownLogo=c.toDataURL('image/png').split(',')[1]; persist(); renderSection(); toast('Logo saved on this device.'); };
+      im.onerror=()=>{ URL.revokeObjectURL(url); toast('That image could not be read. Try a PNG or JPEG.'); };
+      im.src=url; };
+    if(x) x.onclick=()=>{ delete store.last.ownLogo; persist(); renderSection(); toast('Logo removed from this device.'); };
+  }
+  function pwPreviewHTML(d){
+    const P=pwParts(d), e=t=>h(t).replace(/\n/g,'<br>');
+    const sig = s => s ? `<div class="sig"><div class="line"></div><strong>${h(s.name)}</strong><span>${h(s.title)}</span><span>PRC Lic. No. ${s.lic?h(s.lic):'<em>missing</em>'}</span><span>PTR No. ${s.ptr?h(s.ptr):'<em>missing</em>'}</span></div>` : '<div class="sig empty"></div>';
+    const cells = P.signers.length>=2 ? [P.signers[0],P.signers[1]] : [null, P.signers[0]];
+    return `<article class="cert" aria-label="PWD certificate preview">
+      ${headHTML(P)}
+      <h3>CERTIFICATE OF DISABILITY</h3>
+      <p class="sub">For application or renewal of a Persons with Disability Identification Card (PWD ID)</p>
+      <p class="date">Date: ${P.date?h(P.date):'<em>missing</em>'}</p>
+      <div class="tblwrap"><table class="info">${P.id.map(([k,v])=>`<tr><th>${h(k)}</th><td>${v?h(v):'<em>missing</em>'}</td></tr>`).join('')}</table></div>
+      <p class="body">${h(P.body)}</p>
+      <p class="lbl">Diagnosis:</p>${P.dx.length?P.dx.map(t=>`<p class="dx">${h(t)}</p>`).join(''):'<p class="dx"><em>missing</em></p>'}
+      <p class="lbl">Type of disability:</p><ul class="pwtypes">${PW_TYPES.map(t=>`<li${P.types.includes(t)?' class="on"':''}>${P.types.includes(t)?'☒':'☐'} ${h(t)}</li>`).join('')}</ul>
+      <p><strong>Cause of disability:</strong> ${P.cause?h(P.cause):'<em>missing</em>'}</p>
+      <p><strong>Expected duration:</strong> ${P.dur?h(P.dur):'<em>missing</em>'}</p>
+      <p class="lbl">Functional limitations:</p><p class="dx normal">${P.limits?e(P.limits):'<em>missing</em>'}</p>
+      <p class="body">${h(P.closing)}</p>
+      <div class="sigs">${cells.map(sig).join('')}</div>
+      ${P.signers.length?'':'<p class="warn">No signing physician entered.</p>'}
+    </article>`;
+  }
   function previewHTML(d){
     const P=certParts(d), e=t=>h(t).replace(/\n/g,'<br>');
     const sig = s => s ? `<div class="sig"><div class="line"></div><strong>${h(s.name)}</strong><span>${h(s.title)}</span><span>PRC Lic. No. ${s.lic?h(s.lic):'<em>missing</em>'}</span></div>` : '<div class="sig empty"></div>';
     const cells = P.signers.length>=2 ? [P.signers[0],P.signers[1]] : [null, P.signers[0]];
     return `<article class="cert" aria-label="Certificate preview">
-      <header>${P.header.filter(Boolean).map((t,i)=>`<div class="h${i}">${h(t)}</div>`).join('') || '<div class="h2"><em>Institution not entered</em></div>'}</header>
+      ${headHTML(P)}
       <h3>MEDICAL CERTIFICATE</h3>
       <p class="date">Date: ${P.date?h(P.date):'<em>missing</em>'}</p>
       <p><strong>To whom it may concern:</strong></p>
@@ -5695,7 +5994,7 @@ const DocxImport = (() => {
         <button class="btn only-narrow" id="menu" aria-expanded="false" aria-controls="rail">Sections</button>
         <h1 id="title"${rec.kind==='ho'?'':' class="tap" role="button" tabindex="0" aria-haspopup="dialog" title="This patient\'s documents"'}>${h(recTitle(rec))}<small>${h(recKind(rec))}${rec.kind==='ho'?'':'<span class="chev" aria-hidden="true">▾</span>'}</small></h1>
         <span class="status" id="status">Saved on this device</span>
-        ${['mc','ca','ho','sp','op'].includes(rec.kind)?'':'<button class="btn hide-sm" id="rem">Reminders</button>'}
+        ${['mc','ca','pw','ho','sp','op'].includes(rec.kind)?'':'<button class="btn hide-sm" id="rem">Reminders</button>'}
         <button class="btn quiet danger hide-sm" id="del">Delete</button>
         ${rec.kind==='case'?'<button class="btn" id="pres" aria-label="Create presentation slides">Slides</button>':''}
         <button class="btn primary" id="export" aria-label="${rec.kind==='op'?'Export PDF, Word or text':'Export Word file'}">Export<span class="x-long">${rec.kind==='op'?'':' Word file'}</span></button>
@@ -5963,12 +6262,13 @@ const DocxImport = (() => {
       </div>
       ${hasLast?`<div class="carry"><div><strong>Start from the last MSE?</strong> Copies the previous selections for 3A–3C so you only change what's different. SI, HI, and self-harm stay blank to be asked today.</div><button class="btn" id="copymse">Start from last MSE</button></div>`:''}
       ${(s.id==='pnInfo'||s.id==='dcInfo'||s.id==='opInfo') && rec.source?`<p class="source">Started from ${h(rec.source)}.</p>`:''}
-      ${(s.id==='mcInst'||s.id==='caInst'||s.id==='spInfo') && rec.source?`<p class="source">Started from ${h(rec.source)}.</p>`:''}
+      ${(s.id==='mcInst'||s.id==='caInst'||s.id==='pwHead'||s.id==='spInfo') && rec.source?`<p class="source">Started from ${h(rec.source)}.</p>`:''}
       ${rec.kind==='sp'?refsHTML(s,rec):''}
-      ${s.preview?(rec.kind==='ca'?abstractPreviewHTML(d):rec.kind==='ho'?handoverPreviewHTML(d):rec.kind==='sp'?safetyPreviewHTML(d):previewHTML(d)):''}
+      ${s.preview?(rec.kind==='ca'?abstractPreviewHTML(d):rec.kind==='pw'?pwPreviewHTML(d):rec.kind==='ho'?handoverPreviewHTML(d):rec.kind==='sp'?safetyPreviewHTML(d):previewHTML(d)):''}
       ${s.morning?morningHTML(rec):''}
       ${s.id==='pph' && d.admChart && Array.isArray(d.admChart.adm) && d.admChart.adm.length ? `<div class="carry"><div><strong>Hospitalization timeline slide.</strong> ${d.admChart.adm.length} admissions sent from the DSM-5-TR Study Companion; drawn as its own slide after Past Psychiatric History. ${h(d.admChart.stats||'')} Send again from the DSM app to update it.</div><button class="btn" id="rmChart">Remove</button></div>` : ''}
       <div class="fields${s.risk?' risky':''}">${s.fields.map(f=>fieldHTML(f,d,rec)).join('')}</div>
+      ${s.head ? headExtrasHTML(d) : ''}
       ${s.id==='opScan'?scanToolsHTML(d):''}
       <div class="pager">
         ${prev?`<button class="btn" id="prev">‹ ${h(prev.num)} ${h(prev.title)}</button>`:'<span></span>'}
@@ -5979,6 +6279,7 @@ const DocxImport = (() => {
     if(next) $('#next').onclick=()=>go(secIdx+1); else { $('#done').onclick=exportDocx; if($('#donePres')) $('#donePres').onclick=presentationSheet; }
     renderSide();
     const rc=$('#rmChart'); if(rc) rc.onclick=()=>{ if(confirm('Remove the hospitalization timeline slide? You can send it again from the DSM app.')){ delete d.admChart; touch(); renderSection(); } };
+    wireOwnLogo(); wireHeadExtras();
     const cm=$('#copymse'); if(cm) cm.onclick=()=>{
       const L=rec.lastMSE, touched=Object.keys(L).some(k=>{ const x=d[k]; return Array.isArray(x)?x.length:!!x; });
       if(touched && !confirm('Replace your current 3A–3C selections with the last MSE?')) return;
@@ -6043,14 +6344,17 @@ const DocxImport = (() => {
     if(id==='unit') store.last.unit=val;
     if(id==='supervisedBy') store.last.supervisedBy=val;
     if(id==='fromRes') store.last.interviewer=val;
-    if(['mc','ca','sp'].includes(R().kind)){
-      if(['instName','instDept','instAddress','resTitle','attTitle'].includes(id)) store.last[id]=val;
-      store.last.lic = store.last.lic || {};
+    if(['mc','ca','pw','sp'].includes(R().kind)){
+      if([...HEAD_KEYS,'resTitle','attTitle'].includes(id)) store.last[id]=val;
+      store.last.lic = store.last.lic || {}; store.last.ptr = store.last.ptr || {};
+      if(id==='resPtr' && str(d.resName)) store.last.ptr[normName(d.resName)]=val;
+      if(id==='attPtr' && str(d.attName)) store.last.ptr[normName(d.attName)]=val;
+      if((id==='resName'||id==='attName') && store.last.ptr[normName(val)]){ const pk=id==='resName'?'resPtr':'attPtr'; if(!str(d[pk])){ d[pk]=store.last.ptr[normName(val)]; const el=$(`[data-f="${pk}"]`); if(el) el.value=d[pk]; } }
       if(id==='resLic' && str(d.resName)) store.last.lic[normName(d.resName)]=val;
       if(id==='attLic' && str(d.attName)) store.last.lic[normName(d.attName)]=val;
       if((id==='resName'||id==='attName') && store.last.lic[normName(val)]){ const lk=id==='resName'?'resLic':'attLic'; if(!str(d[lk])){ d[lk]=store.last.lic[normName(val)]; const el=$(`[data-f="${lk}"]`); if(el) el.value=d[lk]; } }
     }
-    if(id==='patientName'){ const t=$('#title'); if(t) t.firstChild.textContent=str(val)||'Untitled medical certificate'; }
+    if(id==='patientName'){ const t=$('#title'); if(t) t.firstChild.textContent=str(val)||recTitle({kind:R().kind,data:{}}); }
     if(R().kind==='dc' && (id==='admitDate'||id==='dischargeDate')){ const l=daysBetween(d.admitDate,d.dischargeDate); if(l){ d.los=l; const el=$('[data-f="los"]'); if(el) el.value=l; } }
     touch();
   }
@@ -6099,6 +6403,10 @@ const DocxImport = (() => {
       const f=F[id]; d[id]=f.o.filter(x=>a.includes(x));
       b.setAttribute('aria-pressed', i<0); const sc=$('#sc-'+id); if(sc) sc.textContent=`${d[id].length}/${f.o.length} positive`; touch(); }
     else if(b.dataset.rad){ const id=b.dataset.rad, o=b.dataset.o; const was=d[id]; d[id] = d[id]===o ? null : o;
+      if(['mc','ca','pw'].includes(R().kind) && (id==='headPreset'||id==='logo')){   // header picker: fill the lines from the chosen hospital, remember it, redraw
+        if(id==='headPreset' && !d[id]) d[id]=o;   // tapping the chosen hospital again fills its lines again
+        store.last[id]=d[id]; if(id==='headPreset' && HEADS[d[id]]) Object.entries(HEADS[d[id]]).forEach(([k,v])=>{ d[k]=v; store.last[k]=v; });
+        touch(); const y=window.scrollY; renderSection(); window.scrollTo(0,y); return; }
       if(R().kind==='sp' && id==='lang'){ if(!d.lang) d.lang='English'; if(d.lang!==(was||'English')){ spSwapDefaults(d, d.lang); store.last.spLang=d.lang; } b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.o===d.lang)); touch(); return; }
       b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.o===d[id])); if(id==='parentsRel'||id==='ptRel') refreshGeno(); touch(); if(R().kind==='op' && id==='visit'){ const t=$('#title small'); if(t) t.firstChild.textContent=recKind(R()); renderRail(); } }
     else if(b.dataset.rads){ const id=b.dataset.rads, k=b.dataset.k, o=b.dataset.o; d[id]=d[id]||{};
@@ -6145,7 +6453,7 @@ const DocxImport = (() => {
     if(rec.kind==='case'){ let geno=null; try{ geno = await genogramPNG(d); }catch(e){ geno=null; }
       return { bytes: DocxGen.build(d, 'case', { layout, geno }), name: `${fileBase(d,'case')}_${layout==='protocol'?'Case_Protocol':'Case'}_${today()}.docx` }; }
     const hd = rec.kind==='pn' && /^\d+$/.test(str(d.hday)) ? '_HD'+str(d.hday) : '';
-    return { bytes: DocxGen.build(d, rec.kind), name: `${fileBase(d,rec.kind)}_${SCHEMAS[rec.kind].file}${hd}_${today()}.docx` };
+    return { bytes: DocxGen.build(d, rec.kind, { ownLogo: store.last.ownLogo, headImg: store.last.headImg }), name: `${fileBase(d,rec.kind)}_${SCHEMAS[rec.kind].file}${hd}_${today()}.docx` };
   }
   async function slidesFor(rec, P){
     const T = CaseSlides.TEMPLATES, t = T.find(x=>x.id===P.tpl) || T[0];
@@ -6354,7 +6662,7 @@ const DocxImport = (() => {
       return;
     }
     const rec=R(), d=D();
-    const bytes = DocxGen.build(d, rec.kind);
+    const bytes = DocxGen.build(d, rec.kind, { ownLogo: store.last.ownLogo, headImg: store.last.headImg });
     const base = (str(d.patient)||str(d.patientName)||(R().kind==='ho'?(str(d.unit)||'Unit'):'')||'Patient').replace(/[^\w\- ]+/g,' ').trim().replace(/\s+/g,'_').slice(0,50) || 'Patient';
     const hd = rec.kind==='pn' && /^\d+$/.test(str(d.hday)) ? '_HD'+str(d.hday) : '';
     const name = `${base}_${SCHEMAS[rec.kind].file}${hd}_${new Date().toISOString().slice(0,10)}.docx`;
