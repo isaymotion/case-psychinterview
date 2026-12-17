@@ -4,7 +4,7 @@
    Run: node build-web.js   (from native/). Nothing here changes the website itself. */
 const fs = require('fs'), path = require('path');
 const root = path.resolve(__dirname, '..'), out = path.join(__dirname, 'www');
-const COPY = ['index.html', 'slides.js', 'pdf.js', 'fonts', 'templates', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'favicon-32.png'];
+const COPY = ['index.html', 'slides.js', 'pdf.js', 'guide.js', 'fonts', 'templates', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'favicon-32.png'];
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(path.join(out, 'js'), { recursive: true });
 for (const f of COPY) fs.cpSync(path.join(root, f), path.join(out, f), { recursive: true });
 fs.copyFileSync(path.join(__dirname, 'js', 'native.js'), path.join(out, 'js', 'native.js'));

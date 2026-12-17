@@ -7,6 +7,8 @@
 #   ASC_KEY_P8       The whole text of the downloaded AuthKey_XXXX.p8 file
 #   APPLE_TEAM_ID    10-character Team ID (developer.apple.com > Account > Membership details)
 # Signing is automatic: Xcode uses the API key to make the certificate and profile it needs, so nothing else is stored here.
+# Each new GitHub Mac makes a new development certificate, so ci/clean_dev_certs.py deletes those robot-made ones before and after
+# the build (Apple's limit was reached in Dec 2026; same Apple team and fix as the Genogram app).
 # The build number is the run number, so every upload is accepted; the version (1.0.0) comes from Xcode's MARKETING_VERSION.
 name: iOS build and upload
 on:
@@ -47,6 +49,8 @@ jobs:
           else printf -- '-----BEGIN PRIVATE KEY-----\n%s\n-----END PRIVATE KEY-----\n' "$(printf '%s' "$ASC_KEY_P8" | tr -d ' \r\n' | fold -w 64)"; fi \
             > ~/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8
           echo "KEY_PATH=$HOME/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8" >> $GITHUB_ENV
+      - name: Remove development certificates left by earlier cloud builds
+        run: pip3 install --quiet --break-system-packages pyjwt cryptography && python3 ci/clean_dev_certs.py
       - name: Archive
         run: |
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
@@ -58,7 +62,7 @@ jobs:
       - name: Check the app (bundled files, app ID, version)
         run: |
           APP=$RUNNER_TEMP/PsychInterview.xcarchive/Products/Applications/App.app
-          ls $APP/public/index.html $APP/public/js/capacitor.js $APP/public/js/native.js $APP/public/js/app.js $APP/public/slides.js
+          ls $APP/public/index.html $APP/public/js/capacitor.js $APP/public/js/native.js $APP/public/js/app.js $APP/public/slides.js $APP/public/guide.js
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' $APP/Info.plist | grep -qx com.isaymotion.psychinterview
           echo "Version $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' $APP/Info.plist) build $(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' $APP/Info.plist)"
       - name: Export and upload to App Store Connect
@@ -79,5 +83,8 @@ jobs:
             -exportOptionsPlist $RUNNER_TEMP/ExportOptions.plist -exportPath $RUNNER_TEMP/out \
             -allowProvisioningUpdates -authenticationKeyPath "$KEY_PATH" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+      - name: Remove this run's development certificate
+        if: always()
+        run: python3 ci/clean_dev_certs.py || true
       - if: always()
         run: rm -f ~/.appstoreconnect/private_keys/*.p8
