@@ -3,6 +3,7 @@
    then loads the app. The big inline script becomes js/app.js so it can run after native.js.
    Run: node build-web.js   (from native/). Nothing here changes the website itself. */
 const fs = require('fs'), path = require('path');
+const wording = require('./store-wording.js');   // App Store wording: no other apps, stores or platforms
 const root = path.resolve(__dirname, '..'), out = path.join(__dirname, 'www');
 const COPY = ['index.html', 'slides.js', 'pdf.js', 'guide.js', 'fonts', 'templates', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'favicon-32.png'];
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(path.join(out, 'js'), { recursive: true });
@@ -18,9 +19,12 @@ html = html.replace(/<script>([\s\S]{100000,}?)<\/script>/, (m, code) => { app =
 if (!list.includes('slides.js') || !app) throw new Error('index.html: app scripts not found');
 // The App Store app also runs on iPhone and Mac, so say "this device" instead of "this iPad".
 app = app.replace(/\bthis iPad\b/g, 'this device').replace(/\bThis iPad\b/g, 'This device');
+app = wording.app(app);
+fs.writeFileSync(path.join(out, 'guide.js'), wording.guide(fs.readFileSync(path.join(out, 'guide.js'), 'utf8')));
 fs.writeFileSync(path.join(out, 'js', 'app.js'), app);
 list.push('js/app.js');
 html = html.replace('<link rel="manifest" href="manifest.webmanifest">', '')
   .replace('</body>', '<script>window.PI_SCRIPTS = ' + JSON.stringify(list) + ';</script>\n<script src="js/capacitor.js"></script>\n<script src="js/native.js"></script>\n</body>');
 fs.writeFileSync(path.join(out, 'index.html'), html);
+wording.check(out);
 console.log('www ready: ' + list.join(', ') + ' load after js/native.js');

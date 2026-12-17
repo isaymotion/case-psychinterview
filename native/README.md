@@ -14,3 +14,13 @@ This folder lives on the `store` branch only. GitHub Pages publishes `main`, so 
 - v46 laptop release (ported from main by patch, 2026-12-07): keyboard shortcuts, two-column short fields at 1300 px+, side panel at 1500 px+, drag-and-drop of Word/backup files, laptop scan steps, "this device" wording. On Apple silicon Macs (Designed for iPad) the shortcuts and wide layout apply; Scan Text is iPad-only, so Mac users follow the laptop steps (Live Text in Preview/Photos, then paste). The install hint is hidden in the app (`window.PINative`). Not yet checked on a real Mac: file drop into the app window, the share sheet, Touch ID unlock.
 - Build and upload from anywhere: Actions tab > "iOS build and upload" > Run workflow (`.github/workflows/ios.yml`). It needs the four secrets listed at the top of that file, added to this repository.
 - Updating: make app changes on this branch (never merge main into store), then `npm run sync`. Bump the version in Xcode (`MARKETING_VERSION`) for each new App Store version.
+
+## App Store wording (no other apps, stores, platforms or the website)
+Owner's rule since 2026-12-17 (after the Genogram app was rejected under App Review 2.3.10): the App Store app names no
+other apps (Genogram app, DSM-5-TR Study Companion, Claude), no Google, Windows, Chrome, Edge, Android or app stores,
+and no website install steps. Word, PowerPoint and Keynote stay (file types). Features stay; only the wording changes.
+The changes live in `store-wording.js` and are made by `build-web.js` while it copies the app into `www/`, so
+`index.html` and `guide.js` here stay as on main and ports keep applying. Every replacement must match, and `check()`
+stops the build if a banned name is left in `www/`. If a port changes one of those sentences, the build stops: update
+`store-wording.js`. Test: `python3 -I ../dt/tools/tests/t_store_www.py ../dt/tools/tests "$PWD"` (from the store folder).
+`build-web.js` also copies `guide.js` (How to use), which was missing from the app before 2026-12-17.
