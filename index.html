@@ -4136,7 +4136,7 @@ const DocxImport = (() => {
 /* ---------- App ---------- */
 (function(){
   const KEY='psyCaseApp.v1';
-  const VERSION='December 15, 2026';
+  const VERSION='December 17, 2026';
   const $ = (s,el=document)=>el.querySelector(s);
   const h = s => String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const FIELDS = {}; Object.keys(SCHEMAS).forEach(k=>FIELDS[k]={});
@@ -4369,6 +4369,9 @@ const DocxImport = (() => {
   /* ----- What's new. Newest entry FIRST; id goes up by one each release (it is the key for the unseen badge).
      Add an entry on every release, with the cache number from sw.js as v. Types: feature (New), update (Improved), fix (Fixed). ----- */
   const CHANGELOG=[
+    {id:33, v:'v50', date:'2026-12-17', title:'Save the app for offline use', items:[
+      ['feature','New Offline copy panel at the bottom of the page: see whether the whole app is saved on this device, how big it is and whether an update is waiting, then download it (or remove it) in one tap. Your saved records are not affected.']
+    ]},
     {id:32, v:'v49', date:'2026-12-15', title:'Easier navigation', items:[
       ['update','A calmer top bar: back and forward buttons, How to use, Open Word file, Search and Aa. On a phone, Home, Records and More sit in a bar at the bottom of the screen.'],
       ['feature','Search: tap the magnifying glass (or press /) to find a saved record by patient name, MRN or type, and open it.'],
@@ -6624,5 +6627,6 @@ const DocxImport = (() => {
 })();
 
 </script>
+<script src="js/offline.js" defer></script>
 </body>
 </html>

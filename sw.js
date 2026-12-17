@@ -1,7 +1,9 @@
 /* Offline support: serve the app from the iPad's cache when there is no connection. */
 const PREFIX = 'case-mse-';   // this app's own caches only — never clear other apps' caches (shared origin)
-const CACHE = PREFIX + 'v49';
+const CACHE = PREFIX + 'v50';
 const FILES = [
+  './js/offline.js',
+  './offline-files.json',
   './',
   './index.html',
   './slides.js',
