@@ -18,7 +18,9 @@ This folder lives on the `store` branch only. GitHub Pages publishes `main`, so 
 ## App Store wording (no other apps, stores, platforms or the website)
 Owner's rule since 2026-12-17 (after the Genogram app was rejected under App Review 2.3.10): the App Store app names no
 other apps (Genogram app, DSM-5-TR Study Companion, Claude), no Google, Windows, Chrome, Edge, Android or app stores,
-and no website install steps. Word, PowerPoint and Keynote stay (file types). Features stay; only the wording changes.
+and no website install steps. No hospital's name, logos or letterhead are built in (owner's choice 2026-12-17, Apple's
+rule on third-party logos): no MMWGH/Makati presets, no MMWGH logos (PROTOCOL_HEAD emptied), no hospital on OPD
+summaries; residents add their own letterhead, logo or header image on the device. Word, PowerPoint and Keynote stay (file types). Features stay; only the wording changes.
 The changes live in `store-wording.js` and are made by `build-web.js` while it copies the app into `www/`, so
 `index.html` and `guide.js` here stay as on main and ports keep applying. Every replacement must match, and `check()`
 stops the build if a banned name is left in `www/`. If a port changes one of those sentences, the build stops: update

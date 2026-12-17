@@ -1,6 +1,6 @@
 /* App Store wording (owner's rule, Dec 2026, after Genogram's rejection under App Review guideline 2.3.10):
    the App Store app names no other stores, platforms, browsers, websites or apps (Genogram app, DSM-5-TR Study
-   Companion, Claude, Google, Windows, Chrome, Edge, Android). Word, PowerPoint and Keynote stay: they are file types.
+   Companion, Claude, Google, Windows, Chrome, Edge, Android), and no hospital's name, logos or letterhead (MMWGH, Makati Medical Center). Word, PowerPoint and Keynote stay: they are file types.
    The website keeps its own wording, so the changes are made here, while build-web.js copies the app into www:
    index.html in the repo stays as on main, and patches from main keep applying cleanly.
    Each replacement must match exactly the number of times given (default 1), or the build stops, so a change on
@@ -62,6 +62,22 @@ const APP = [
   ['!/iPad|iPhone|Android/.test(navigator.userAgent)', '!/iPad|iPhone/.test(navigator.userAgent)'],
   ["const GUIDE_PDF = 'https://isaymotion.github.io/case-psychinterview/guide/PsychInterview-User-Guide.pdf';", ''],
   ['<p class="g-pdf">The full guide with pictures: <a href="${GUIDE_PDF}" target="_blank" rel="noopener">open the PDF</a> (needs internet).</p>', ''],
+  // No hospital's name, logos or letterhead built in (owner's choice 2026-12-17: Apple's rule on third-party logos).
+  // Residents add their own: Letterhead (case protocol), My own logo / Header image / My headers (certificates).
+  [/const PROTOCOL_HEAD = \{[\s\S]*?\n\};/, "const PROTOCOL_HEAD = { lines: [], logoLeft: null, logoRight: null };   // App Store: no built-in letterhead"],
+  [/const HEADS = \{[\s\S]*?\n\};/, 'const HEADS = {};'],
+  ["  {t:'radio', id:'headPreset', label:'Header', o:[...Object.keys(HEADS),'Custom'], hint:'Fills in the lines below; you can still change any of them. Remembered on this device.'},\n", ''],
+  ["hint:'For example: Republic of the Philippines · Department of Health.'", "hint:'For example: Republic of the Philippines.'"],
+  ["o:['Hospital logos (MMWGH)','My own logo','Header image','No logo']", "o:['My own logo','Header image','No logo']"],
+  ["d.logo==='Hospital logos (MMWGH)' ? 'mmwgh' : ", ''],
+  ["A preset fills the header lines; every line can still be changed. Only MMWGH's logos are built in (PROTOCOL_HEAD);\n   another hospital uses", 'No logos are built in: a hospital uses'],
+  ["const OPD_HOSPITAL = 'Mariveles Mental Wellness and General Hospital';", "const OPD_HOSPITAL = '';"],
+  ["[OPD_HOSPITAL, unit && !/^opd$/i.test(unit) ? unit : 'Out-Patient Unit'].join(' · ')", "[OPD_HOSPITAL, unit && !/^opd$/i.test(unit) ? unit : 'Out-Patient Unit'].filter(Boolean).join(' · ')"],
+  ['        <p class="small"><button class="linkbtn" id="lhMM">Use the MMWGH letterhead</button></p>\n', ''],
+  ["        s2.querySelector('#lhMM').onclick=()=>{ L.logoLeft=PROTOCOL_HEAD.logoLeft; L.logoRight=PROTOCOL_HEAD.logoRight;\n          s2.querySelector('#lhLines').value=PROTOCOL_HEAD.lines.map(l=>l.b?'*'+l.t:l.t).join('\\n'); show(); };\n", ''],
+  ["MMWGH's two (left and right), or the user's own on the left", "two (left and right), or the user's own on the left"],
+  ["'Choose your header on medical certificates, clinical abstracts and PWD certificates: Mariveles Mental Wellness and General Hospital, Makati Medical Center, or your own. MMWGH\\'s logos are built in; add your own logo, or a picture of your whole letterhead.'", "'Choose your header on medical certificates, clinical abstracts and PWD certificates: type your hospital\\'s lines, add its logo, or a picture of your whole letterhead.'"],
+  ['for example “My clinic” or “Makati Medical Center”.', 'for example “My clinic” or “My hospital”.'],
 ];
 
 // How to use (guide.js): changes per chapter number, on the decoded HTML. Chapter 2 is replaced whole.
@@ -82,6 +98,7 @@ const GUIDE = {
       ['<h3>Very messy pages: ask Claude</h3>', '<h3>Visits already in a case JSON</h3>'],
       ['<p>Send the chart photos in a Claude chat and ask for the <i>case JSON</i>. Copy the reply, paste it into the Chart text box', '<p>Paste a <i>case JSON</i> (the OPD case summary format) into the Chart text box'],
       [" Photos sent to Claude leave your device, so follow your hospital's rules for patient data.", '']],
+  8: [["Tap your hospital (<b>Mariveles Mental Wellness and General Hospital</b> or <b>Makati Medical Center</b>), or <b>Custom</b> and type your own. Every line can still be changed. Under <b>Logo</b>, MMWGH's two logos are built in; another hospital can tap <b>My own logo</b>", "Type your hospital's lines. Under <b>Logo</b>, tap <b>My own logo</b>"]],
   12: [['On a Mac use ⌘ and ⌥ Option; on Windows use Ctrl and Alt.', 'On a Mac use ⌘ and ⌥ Option, or Ctrl and Alt on other keyboards.']],
   13: [['It works offline; the PDF with pictures needs internet.', 'It works offline.'],
        ['Only the first time, and for updates or Google export. Everything else works offline. The <b>Offline copy</b> panel at the bottom of the page shows whether the whole app is saved.', 'No. Everything works offline. Updates come through the App Store.'],
@@ -92,17 +109,17 @@ const GUIDE = {
 };
 
 // Names that must not appear anywhere in www (comments included). "edge" in lower case is ordinary English.
-const BANNED_CS = /\bWindows\b|\bEdge\b/;
-const BANNED = /google play|play store|play console|android|chrome|\bclaude\b|genogram app\b|study companion|\bDSM app\b|github\.io(?!\/case-psychinterview\/privacy\.html)|start menu|address bar|microsoft/i;
+const BANNED_CS = /\bWindows\b|\bEdge\b|MMWGH/;   // 'mmwgh' in lower case is an internal code value
+const BANNED = /google play|play store|play console|android|chrome|\bclaude\b|genogram app\b|study companion|\bDSM app\b|github\.io(?!\/case-psychinterview\/privacy\.html)|start menu|address bar|microsoft|Mariveles|Makati|Central Luzon|Department of Health/i;
 // "Google" is checked in the visible text: guide.js, What's new, and the app script outside the hidden Google export code
 // (lines that only run when gReady(), i.e. never inside the App Store app).
 const GOOGLE_OK = /wgoogle|gReady|gStart|gSignIn|GOOGLE_CLIENT_ID|googleusercontent|accounts\.google|vnd\.google-apps|googleapis|'google-|psyCaseApp\.google/;
 
 function rep(s, list, where) {
   for (const [from, to, times = 1] of list) {
-    const n = s.split(from).length - 1;
-    if (n !== times) throw new Error(`store-wording: ${where}: expected ${times} of ${JSON.stringify(from.slice(0, 80))}, found ${n}`);
-    s = s.split(from).join(to);
+    const re = from instanceof RegExp, n = re ? (s.match(new RegExp(from.source, 'g')) || []).length : s.split(from).length - 1;
+    if (n !== times) throw new Error(`store-wording: ${where}: expected ${times} of ${re ? from : JSON.stringify(from.slice(0, 80))}, found ${n}`);
+    s = re ? s.replace(from, () => to) : s.split(from).join(to);
   }
   return s;
 }
