@@ -63,7 +63,7 @@ th { background: var(--soft); color: var(--navy); }
   <p class="sub">User guide for new users</p>
   <p class="for">A step-by-step guide for psychiatry residents of Mariveles Mental Wellness and General Hospital: how to write a case, notes and patient documents on an iPad or laptop, and how to export them as Word files, slides and PDFs.</p>
   <div class="shot"><img src="img/02-home-records.jpg" alt=""></div>
-  <p class="meta">For app version 48 (December 8, 2026) · Prepared by Ma. Isabella P. Navarro, MD · isaymotion@gmail.com<br>All patient details in the screenshots are fictional.</p>
+  <p class="meta">For app version 51 (December 17, 2026) · Prepared by Ma. Isabella P. Navarro, MD · isaymotion@gmail.com<br>All patient details in the screenshots are fictional.</p>
 </section>
 
 <section class="toc">
@@ -71,15 +71,15 @@ th { background: var(--soft); color: var(--navy); }
   <ol>
     <li><span class="n">1</span>Before you start: what the app is and where your data lives</li>
     <li><span class="n">2</span>Installing the app on an iPad or laptop</li>
-    <li><span class="n">3</span>The home screen</li>
+    <li><span class="n">3</span>Home, Records and the menu</li>
     <li><span class="n">4</span>Writing a case: the interview and MSE</li>
     <li><span class="n">5</span>Helpers inside a record</li>
     <li><span class="n">6</span>Exporting the case as a Word file</li>
     <li><span class="n">7</span>Case presentation slides</li>
-    <li><span class="n">8</span>Progress notes, discharge summaries and patient documents</li>
+    <li><span class="n">8</span>Progress notes, discharge summaries, certificates and patient documents</li>
     <li><span class="n">9</span>OPD notes and case summaries</li>
     <li><span class="n">10</span>Keeping records safe: backup, passcode, clean-up</li>
-    <li><span class="n">11</span>Text size, theme and What's new</li>
+    <li><span class="n">11</span>Display (text size and theme) and What's new</li>
     <li><span class="n">12</span>Using it on a laptop or Mac: shortcuts, wide screens, drag and drop</li>
     <li><span class="n">13</span>Quick answers</li>
   </ol>
@@ -95,7 +95,7 @@ th { background: var(--soft); color: var(--navy); }
 <ul>
   <li><b>Case:</b> the full initial interview and mental status examination (MSE), following the hospital's case presentation protocol. It has 29 numbered sections plus the MSE, and a genogram the app draws for you.</li>
   <li><b>Exports:</b> the case presentation protocol as a Word file, a labelled case form, and case presentation slides (PowerPoint, PDF, Keynote or Google Slides).</li>
-  <li><b>Other documents:</b> progress notes, discharge summaries, OPD notes, handover sheets, medical certificates, clinical abstracts and safety plans. Each one can take data from the patient's earlier records so you do not retype it.</li>
+  <li><b>Other documents:</b> progress notes, discharge summaries, OPD notes, handover sheets, medical certificates, clinical abstracts, PWD certificates and safety plans. Each one can take data from the patient's earlier records so you do not retype it.</li>
 </ul>
 <h3>Where your data lives</h3>
 <p>Records are saved <b>only in the app on your device</b> (your iPad or laptop). Nothing syncs between devices. Nothing is uploaded anywhere, and the app works without internet once it has been opened once. Each change is saved as you type (the top bar says <b>Saved on this device</b>).</p>
@@ -118,27 +118,39 @@ th { background: var(--soft); color: var(--navy); }
   <li>Tap the <b>Share</b> button (the square with an arrow pointing up) in Safari's toolbar.</li>
   <li>Scroll down and tap <b>Add to Home Screen</b>, then tap <b>Add</b>.</li>
   <li>Open PsychInterview from its new icon on the Home Screen. Always open it from this icon, because records saved in the icon version are separate from records in a Safari tab.</li>
-  <li>Open the app once while you have internet. After that it works offline, for example on the ward.</li>
+  <li>Open the app once while you have internet. After that it works offline, for example on the ward. To be sure the whole app is saved, scroll to the bottom of any page: the <b>Offline copy</b> panel says whether it is saved on this device, and <span class="btn">Download for offline</span> saves the rest.</li>
 </ol>
 <h3>On a laptop (Mac or Windows)</h3>
 <ol class="steps">
   <li>Open <b>Chrome</b> or <b>Edge</b> (or <b>Safari</b> on a Mac) and go to <b>isaymotion.github.io/case-psychinterview</b></li>
-  <li><b>Chrome or Edge:</b> click the install button at the right end of the address bar, then <b>Install</b>. <b>Safari on a Mac:</b> choose <b>File &gt; Add to Dock</b>. The home screen also shows these steps in a <b>Use it like an app on this computer</b> card (Figure 38, section 12).</li>
+  <li><b>Chrome or Edge:</b> click the install button at the right end of the address bar, then <b>Install</b>. <b>Safari on a Mac:</b> choose <b>File &gt; Add to Dock</b>. The Records page also shows these steps in a <b>Use it like an app on this computer</b> card (Figure 38, section 12).</li>
   <li>Open PsychInterview from the new app icon (Dock, Launchpad or Start menu). As on the iPad, records saved in the installed app are separate from records in a browser tab, so always open it the same way.</li>
 </ol>
 <div class="box tip"><span class="t">Two sample patients to practise on</span>
-<p>The first time you open the app, it adds two made-up patients, marked <b>Sample</b>: <b>Maria Clara Santos</b>, a 24-year-old outpatient with a first depressive episode (a full case with PHQ-9, GAD-7 and a family genogram), and <b>Jose Protacio Santos</b>, a 32-year-old man with schizophrenia seen at the OPD five times (an initial consult and four follow-ups; Export from any visit makes his case summary). Try every screen and export on them, then delete them. <span class="btn">How to use</span> on the home screen adds them again, and has this guide inside the app.</p></div>
+<p>The first time you open the app, it adds two made-up patients, marked <b>Sample</b>: <b>Maria Clara Santos</b>, a 24-year-old outpatient with a first depressive episode (a full case with PHQ-9, GAD-7 and a family genogram), and <b>Jose Protacio Santos</b>, a 32-year-old man with schizophrenia seen at the OPD five times (an initial consult and four follow-ups; Export from any visit makes his case summary). Try every screen and export on them, then delete them. <span class="btn">How to use</span> (the <b>?</b> in the top bar) adds them again, and has this guide inside the app.</p></div>
 <div class="box"><span class="t">Updates</span>
-<p>The app updates itself the next time you open it with internet. A number on <span class="btn">What's new</span> in the top bar shows updates you have not read yet (section 11).</p></div>
-<figure class="half"><img src="img/01-home-empty.jpg" alt=""><figcaption><b>Figure 1.</b> The home screen the first time you open the app. New documents are on the left; saved records are on the right, starting with the two sample patients.</figcaption></figure>
+<p>The app updates itself the next time you open it with internet. A number on <span class="btn">What's new</span> (in the top bar on a wide screen, otherwise in the ☰ menu or on <b>More</b>) shows updates you have not read yet (section 11).</p></div>
+<figure class="half"><img src="img/01-home-empty.jpg" alt=""><figcaption><b>Figure 1.</b> Home, the first time you open the app: the record to continue (one of the two sample patients), then every kind of document you can start.</figcaption></figure>
 </section>
 
 <!-- 3 -->
 <section>
-<h2><span class="n">3</span>The home screen</h2>
-<p class="lead">Everything starts here: new documents on the left, your saved records on the right.</p>
-<figure><img src="img/02-home-records.jpg" alt=""><figcaption><b>Figure 2.</b> Home screen with one patient's records, grouped on a patient card.</figcaption></figure>
-<h3>Start something new (left side)</h3>
+<h2><span class="n">3</span>Home, Records and the menu</h2>
+<p class="lead"><b>Home</b> is where you start something new or pick up where you left off. <b>Records</b> lists everything saved on the device. The top bar is the same on both.</p>
+<h3>The top bar</h3>
+<table>
+<tr><th style="width:30%">Button</th><th>What it does</th></tr>
+<tr><td><b>☰</b> (menu)</td><td>Opens the menu: every screen and every new document (see below).</td></tr>
+<tr><td><b>‹ ›</b></td><td>Back and forward between the screens you have visited.</td></tr>
+<tr><td><b>Home</b> · <b>Records</b></td><td>Switch between the two main pages (on a wide screen; otherwise in the bar at the bottom).</td></tr>
+<tr><td><b>?</b></td><td>How to use: this guide inside the app, and the sample patients.</td></tr>
+<tr><td><b>Folder</b></td><td>Open Word file: continue a record from a Word file the app exported (section 6).</td></tr>
+<tr><td><b>Magnifying glass</b></td><td>Search saved records by patient name, MRN or type, then tap one to open it. On a keyboard, press <b>/</b>.</td></tr>
+<tr><td><b>Aa</b></td><td>Display: text size and theme (section 11).</td></tr>
+</table>
+<p>On a narrow screen (an iPad in Split View, or a phone), <b>Home</b>, <b>Records</b> and <b>More</b> sit in a bar at the bottom of the screen. <b>More</b> opens the same menu as ☰.</p>
+<h3>Home</h3>
+<p>At the top, the <b>Continue</b> card reopens the record you were last working on, at the same section. Below it, <b>Start something new</b> has a tile for each kind of document:</p>
 <table>
 <tr><th style="width:30%">Tile</th><th>Use it for</th></tr>
 <tr><td><b>New case</b></td><td>The initial interview and MSE of an admitted patient.</td></tr>
@@ -148,34 +160,41 @@ th { background: var(--soft); color: var(--navy); }
 <tr><td><b>Handover sheet</b></td><td>The on-call list of active inpatients on one printed page.</td></tr>
 <tr><td><b>Medical certificate</b></td><td>Diagnosis, dates of care and signatures.</td></tr>
 <tr><td><b>Clinical abstract</b></td><td>For claims, referrals and transfers.</td></tr>
+<tr><td><b>PWD certificate</b></td><td>Certificate of disability for a patient applying for a PWD ID.</td></tr>
 <tr><td><b>Safety plan</b></td><td>Six steps the patient takes home, printed in English or Filipino.</td></tr>
 </table>
-<h3>Saved records (right side)</h3>
+<p>The line at the bottom shows the latest update; tap it for What's new.</p>
+<h3>Records</h3>
+<figure><img src="img/02-home-records.jpg" alt=""><figcaption><b>Figure 2.</b> The Records page, with one patient's records grouped on a patient card.</figcaption></figure>
 <ul>
   <li><b>By patient / All documents:</b> by patient shows one card per patient listing all of their documents. All documents shows a flat list.</li>
-  <li><b>Search:</b> type a patient name, MRN or document type. The chips under it (Cases, Progress notes, …) show one type only.</li>
+  <li><b>Filter:</b> type a patient name, MRN or document type. The chips under it (Cases, Progress notes, …) show one type only.</li>
   <li><b>Sort by:</b> last edited, patient name or date created.</li>
   <li><b>Progress bar:</b> how many sections of each record have something in them (for example 36 of 37 sections).</li>
   <li><b>Patient card buttons:</b> <span class="btn">+ Progress note</span> starts a note pre-filled from the newest case or note. <span class="btn">Export all</span> makes the Word files of all that patient's documents at once.</li>
   <li><b>Exported marks:</b> each record shows when its Word file was last exported, or “Edited since export”.</li>
-  <li><b>Continue card:</b> at the top, it reopens the record you were last working on, at the same section.</li>
   <li><b>Delete one record:</b> tap the bin beside it. <span class="btn">Undo</span> stays on screen for 15 seconds.</li>
+  <li><b>Lower down:</b> Backup, Passcode lock and Delete all records (section 10), and the version line.</li>
 </ul>
-<figure><img src="img/02b-home-bottom.jpg" alt=""><figcaption><b>Figure 3.</b> Lower part of the home screen: Backup, Passcode lock, Delete all records, and the version line. These are covered in section 10.</figcaption></figure>
-<div class="box"><span class="t">Holding the iPad upright</span><p>In portrait the new-document tiles become a compact block above your records, so both fit without much scrolling. On a wide laptop screen the layout gets roomier instead (section 12).</p></div>
+<h3>The menu (☰ or More)</h3>
+<p>The menu lists Home and Records, every new document, <b>How to use</b>, <b>What's new</b> (with the number of unread updates), <b>Open Word file</b>, <b>Keyboard shortcuts</b>, <b>Display</b> and <b>Back up your data</b>, which takes you straight to the Backup card on Records.</p>
+<div class="pair">
+<figure><img src="img/02b-more.jpg" alt=""><figcaption><b>Figure 3.</b> Left: the menu. Every screen and new document is one tap away.</figcaption></figure>
+<figure><img src="img/02c-search.jpg" alt=""><figcaption>Right: Search. Type part of a name, the MRN or a type such as “progress”; press Enter to open the first match.</figcaption></figure>
+</div>
 </section>
 
 <!-- 4 -->
 <section>
 <h2><span class="n">4</span>Writing a case</h2>
-<p class="lead">Tap <span class="btn">New case</span> on the home screen. The case opens at section A.</p>
+<p class="lead">Tap <span class="btn">New case</span> on Home. The case opens at section A.</p>
 <figure><img src="img/03-case-A.jpg" alt=""><figcaption><b>Figure 4.</b> Inside a case. Left: the section list. Right: the fields of the current section. Top bar: record actions.</figcaption></figure>
 <h3>Find your way around</h3>
 <ul>
   <li><b>Section list (left):</b> tap any section to go there. Sections follow the hospital protocol: A and B (encounter and presentation details), 1 to 17 (history and examination), 18A to 18G (MSE), 19 to 29 (impression to discussion).</li>
   <li class="dots"><b>Dots beside each section:</b> <span></span> empty, <span class="h"></span> partly filled, <span class="f"></span> every field filled. Risk sections, such as Safety &amp; lethality history, have a red dot so they are easy to find.</li>
   <li><b>Next and back buttons</b> at the bottom of every section move to the next or previous section.</li>
-  <li><span class="btn">‹ Records</span> (or the iPad's back swipe) returns to the home screen. The record reopens at the section you left.</li>
+  <li><span class="btn">‹ Records</span> (or the iPad's back swipe) returns to Home or Records, wherever you came from. The record reopens at the section you left.</li>
   <li>The top bar shows the patient's name and the document type. <b>Saved on this device</b> means your typing is stored.</li>
 </ul>
 <h3>Start with section A</h3>
@@ -264,7 +283,7 @@ th { background: var(--soft); color: var(--navy); }
 <figure><img src="img/doc-3.jpg" alt=""><figcaption><b>Figure 18.</b> The genogram as it prints in the protocol.</figcaption></figure>
 </div>
 <h3>Continue a case later from its Word file</h3>
-<p>Every Word file the app makes carries the case data inside it. On any iPad or laptop with the app, tap <span class="btn">Open Word file</span> on the home screen and choose the file: the case reopens exactly as it was, ready to edit. This is also how you continue a case after deleting it from the iPad.</p>
+<p>Every Word file the app makes carries the case data inside it. On any iPad or laptop with the app, tap <span class="btn">Open Word file</span> (the folder in the top bar, or in the ☰ menu) and choose the file: the case reopens exactly as it was, ready to edit. This is also how you continue a case after deleting it from the iPad.</p>
 <div class="box tip"><span class="t">Good habit</span><p>Export the full-name protocol for the chart as soon as the case is complete, save it to your hospital's approved storage, then delete the record from the iPad.</p></div>
 </section>
 
@@ -294,11 +313,11 @@ th { background: var(--soft); color: var(--navy); }
 
 <!-- 8 -->
 <section>
-<h2><span class="n">8</span>Progress notes, discharge summaries and patient documents</h2>
+<h2><span class="n">8</span>Progress notes, discharge summaries, certificates and patient documents</h2>
 <p class="lead">These documents start from the patient's earlier records, so identifiers, diagnosis, medicines and plan carry over.</p>
 <h3>Progress note</h3>
 <ol class="steps">
-  <li>Tap <span class="btn">Progress note</span> on the home screen, or <span class="btn">+ Progress note</span> on the patient card (fastest).</li>
+  <li>Tap <span class="btn">Progress note</span> on Home, or <span class="btn">+ Progress note</span> on the patient card in Records (fastest).</li>
   <li>Choose the case or the most recent progress note to start from. You can also start from a Word file, or start blank.</li>
   <li>Fill in A (note information), 1 Subjective / interval history, 2 Objective (with PHQ-9 and GAD-7), 3 MSE, 4 Risk assessment, 5 Assessment &amp; diagnosis, 6 Plan.</li>
   <li>Tap <span class="btn">Export Word file</span>.</li>
@@ -313,8 +332,20 @@ th { background: var(--soft); color: var(--navy); }
 
 <section>
 <h3 style="margin-top:0">Medical certificate and clinical abstract</h3>
-<p>Choose the record to build from. A <b>discharge summary</b> gives the best start: inpatient dates, final diagnosis and signing physicians. For a clinical abstract, the case, the latest progress note and the discharge summary of the same patient are all used. The hospital, department and address you enter are remembered for the next certificate. Each has a <b>Preview</b> section showing the finished wording.</p>
-<figure><img src="img/17b-medcert.jpg" alt=""><figcaption><b>Figure 25.</b> Medical certificate: institution, patient, treatment setting and dates, diagnosis, request, signing physicians, preview.</figcaption></figure>
+<p>Choose the record to build from. A <b>discharge summary</b> gives the best start: inpatient dates, final diagnosis and signing physicians. For a clinical abstract, the case, the latest progress note and the discharge summary of the same patient are all used. The header (section A: your hospital, department and address, see below) is remembered for the next certificate. Each has a <b>Preview</b> section showing the finished wording.</p>
+<figure><img src="img/17b-medcert.jpg" alt=""><figcaption><b>Figure 25.</b> Medical certificate: header, patient, treatment setting and dates, diagnosis, request, signing physicians, preview.</figcaption></figure>
+<h3>PWD certificate</h3>
+<p>For a patient applying for (or renewing) a PWD ID. City and municipal disability offices ask for a certificate of disability from a specialist for disabilities that cannot be seen, psychosocial disability included.</p>
+<ol class="steps">
+  <li>Tap <span class="btn">PWD certificate</span> on Home and choose the patient's clinical abstract, discharge summary, OPD note, progress note or case. The name, age, sex, MRN, diagnosis and signing physicians are copied, and <b>Psychosocial disability</b> is ticked for you.</li>
+  <li>Fill in what the office checks: date of birth and address, when the patient has been under your care, the cause, whether it is permanent, and the <b>functional limitations</b> (what the illness keeps the patient from doing).</li>
+  <li>Add the PRC and PTR numbers of both physicians; the app remembers them for each name on this device. Check the <b>Preview</b>, then <span class="btn">Export Word file</span>.</li>
+</ol>
+<p>Some cities hand out their own form. The certificate's wording can be copied onto it.</p>
+<h3>Choosing the header (other hospitals)</h3>
+<p>Section A of a medical certificate, clinical abstract or PWD certificate is the <b>Header</b>. Tap your hospital (<b>Mariveles Mental Wellness and General Hospital</b> or <b>Makati Medical Center</b>), or <b>Custom</b> and type your own. Every line can still be changed. Under <b>Logo</b>, MMWGH's two logos are built in; another hospital can tap <b>My own logo</b> and choose an image of its logo, which stays on that device only. The header you choose is used for your next certificates and abstracts too.</p>
+<p><b>Your own header.</b> If you use your own letterhead (a clinic, for example), tap <b>Header image</b> under Logo and choose a picture of it: a scan, a photo cropped to the header, or a screenshot of your Word letterhead. It prints across the top instead of the lines. To switch between headers, set one up and tap <span class="btn">Save this header…</span> under <b>My headers</b>, give it a name, and next time tap its name to use it again. Saved headers, logos and pictures stay on that device: on a new device, add them again (a backup file carries records, not headers).</p>
+<figure><img src="img/17c-pwd.jpg" alt=""><figcaption><b>Figure 25a.</b> A PWD certificate with the Makati Medical Center header, in the preview.</figcaption></figure>
 <h3>Safety plan</h3>
 <p>Choose any record for the patient: their name, your name and the hospital's numbers are filled in, and relevant notes from the chart are shown for reference. Work through the six steps <b>with the patient</b>: warning signs, things I can do on my own, people and places that take my mind off things, people I can ask for help, professionals and crisis lines, and making my surroundings safer, plus what matters most to me. Choose the <b>printout language</b>: English or Filipino.</p>
 <figure><img src="img/16-safety.jpg" alt=""><figcaption><b>Figure 26.</b> Safety plan. The app stays in English; only the printout changes language.</figcaption></figure>
@@ -379,11 +410,11 @@ th { background: var(--soft); color: var(--navy); }
 <h3>Backup and restore</h3>
 <p>A backup file holds <b>every record</b> on the device, with every patient detail in it. Use it as a safety copy or to move records to another device, for example from your iPad to your laptop: save the file on one, then tap <span class="btn">Restore from a backup file</span> on the other (on a laptop you can also drop the file onto the window).</p>
 <ol class="steps">
-  <li>On the home screen, scroll to <b>Backup</b> and tap <span class="btn">Save a backup file</span>.</li>
+  <li>Open <b>Records</b> (or choose <b>Back up your data</b> in the ☰ menu), scroll to <b>Backup</b> and tap <span class="btn">Save a backup file</span>.</li>
   <li>Type a password twice (recommended). Without it, the file cannot be opened; a forgotten password cannot be recovered.</li>
   <li>Tap <span class="btn">Create backup</span> and save the file to your hospital's approved storage.</li>
 </ol>
-<p>To bring records back, tap <span class="btn">Restore from a backup file</span>. Restoring only adds records or replaces older copies, and can be undone. The home screen reminds you when records have changed and the last backup is 14 or more days old.</p>
+<p>To bring records back, tap <span class="btn">Restore from a backup file</span>. Restoring only adds records or replaces older copies, and can be undone. The Records page reminds you when records have changed and the last backup is 14 or more days old.</p>
 <div class="pair">
 <figure><img src="img/24-backup.jpg" alt=""><figcaption><b>Figure 34.</b> Save a backup file.</figcaption></figure>
 <figure><img src="img/25-lock.jpg" alt=""><figcaption><b>Figure 35.</b> Turn on the passcode lock.</figcaption></figure>
@@ -392,15 +423,15 @@ th { background: var(--soft); color: var(--navy); }
 <p>Tap <span class="btn">Turn on passcode lock</span> and choose 4 to 8 digits. The app then asks for it when it opens and after 1, 5 or 15 minutes without use. It keeps a casual look out on a shared iPad or laptop; it does not encrypt the records.</p>
 <div class="box warn"><span class="t">Forgotten passcode</span><p>The only way back in is to erase the records on the device. Save a backup file before you turn the lock on.</p></div>
 <h3>Clean-up</h3>
-<p>Records exported 7 or more days ago and not edited since are flagged <b>ready to delete</b>, with a chip that shows only those. Delete them with the bin; the Word file you exported is the record that stays. <span class="btn">Delete all records</span> at the bottom of the home screen clears the device, with Undo for 15 seconds.</p>
+<p>Records exported 7 or more days ago and not edited since are flagged <b>ready to delete</b>, with a chip that shows only those. Delete them with the bin; the Word file you exported is the record that stays. <span class="btn">Delete all records</span> at the bottom of the Records page clears the device, with Undo for 15 seconds.</p>
 </section>
 
 <!-- 11 -->
 <section>
-<h2><span class="n">11</span>Text size, theme and What's new</h2>
-<p>Tap <span class="btn">Aa</span> in the top bar for <b>text size</b> (Small, Normal, Large, Larger) and <b>theme</b> (Match this device, Light, Dark). The settings apply to every screen and are remembered on this device. Exported files are not affected. On the home screen, the round button beside Aa switches the theme directly.</p>
-<figure class="half"><img src="img/26-aa.jpg" alt=""><figcaption><b>Figure 36.</b> Text size and theme.</figcaption></figure>
-<p><span class="btn">What's new</span> lists every update, newest first. Entries added since you last opened the page are marked <b>NEW</b>.</p>
+<h2><span class="n">11</span>Display and What's new</h2>
+<p>Tap <span class="btn">Aa</span> in the top bar (or <b>Display</b> in the ☰ menu) for <b>text size</b> (Small, Normal, Large, Larger) and <b>theme</b> (Match this device, Light, Dark), together in one place. The settings apply to every screen and are remembered on this device. Exported files are not affected.</p>
+<figure class="half"><img src="img/26-aa.jpg" alt=""><figcaption><b>Figure 36.</b> Display: text size and theme.</figcaption></figure>
+<p><span class="btn">What's new</span> (top bar on a wide screen, the ☰ menu, or the line at the bottom of Home) lists every update, newest first. Entries added since you last opened the page are marked <b>NEW</b>.</p>
 <figure class="half"><img src="img/27-news.jpg" alt=""><figcaption><b>Figure 37.</b> What's new.</figcaption></figure>
 </section>
 
@@ -408,12 +439,14 @@ th { background: var(--soft); color: var(--navy); }
 <section>
 <h2><span class="n">12</span>Using it on a laptop or Mac</h2>
 <p class="lead">Everything in this guide works the same on a laptop: click where the guide says tap. A keyboard and a wider screen add a few extras.</p>
-<figure class="half"><img src="img/40-install-card.jpg" alt=""><figcaption><b>Figure 38.</b> On a laptop browser, the home screen shows how to install the app. <span class="btn">Hide this</span> removes the card.</figcaption></figure>
+<figure class="half"><img src="img/40-install-card.jpg" alt=""><figcaption><b>Figure 38.</b> On a laptop browser, the Records page shows how to install the app. <span class="btn">Hide this</span> removes the card.</figcaption></figure>
 <h3>Keyboard shortcuts</h3>
-<p>Press <b>?</b> (when you are not typing in a box) or click <b>Keyboard shortcuts</b> at the bottom of the home screen. On a Mac use ⌘ and ⌥ Option; on Windows use Ctrl and Alt. They also work on an iPad with a keyboard.</p>
+<p>Press <b>?</b> (when you are not typing in a box), or choose <b>Keyboard shortcuts</b> in the ☰ menu or at the bottom of the page. On a Mac use ⌘ and ⌥ Option; on Windows use Ctrl and Alt. They also work on an iPad with a keyboard.</p>
 <table>
 <tr><th style="width:30%">Keys</th><th>What it does</th></tr>
-<tr><td><b>⌘F</b> / <b>Ctrl+F</b></td><td>Find in this record. On the home screen: search records.</td></tr>
+<tr><td><b>⌘F</b> / <b>Ctrl+F</b></td><td>Find in this record. On Records: filter the records.</td></tr>
+<tr><td><b>/</b></td><td>Search saved records (Home and Records).</td></tr>
+<tr><td><b>⌥ Option + ← / →</b> or <b>Alt + ← / →</b></td><td>Back or forward.</td></tr>
 <tr><td><b>⌥ Option + ↓ / ↑</b> or <b>Alt + ↓ / ↑</b></td><td>Next or previous section.</td></tr>
 <tr><td><b>⌘E</b> / <b>Ctrl+E</b></td><td>Export (Word file; PDF, Word or text for OPD notes).</td></tr>
 <tr><td><b>⌘S</b> / <b>Ctrl+S</b></td><td>Confirms your typing is saved (it already saves as you type).</td></tr>
@@ -433,8 +466,10 @@ th { background: var(--soft); color: var(--navy); }
 <h2><span class="n">13</span>Quick answers</h2>
 <table>
 <tr><th style="width:38%">Question</th><th>Answer</th></tr>
-<tr><td>Where is this guide in the app?</td><td>Tap <span class="btn">How to use</span> in the top bar of the home screen. It works offline; the PDF with pictures needs internet.</td></tr>
-<tr><td>Do I need internet?</td><td>Only the first time, and for updates or Google export. Everything else works offline.</td></tr>
+<tr><td>Where is this guide in the app?</td><td>Tap the <b>?</b> in the top bar, or <b>How to use</b> in the ☰ menu. It works offline; the PDF with pictures needs internet.</td></tr>
+<tr><td>Do I need internet?</td><td>Only the first time, and for updates or Google export. Everything else works offline. The <b>Offline copy</b> panel at the bottom of the page shows whether the whole app is saved.</td></tr>
+<tr><td>Where did my saved records go on Home?</td><td>Since version 49 they have their own page: tap <b>Records</b> (top bar, or the bottom bar on a narrow screen). Home shows only the record you were last working on.</td></tr>
+<tr><td>Where is the theme button?</td><td>Theme is now with text size under <span class="btn">Aa</span> (Display).</td></tr>
 <tr><td>Did my typing save?</td><td>Yes, as you type. The top bar says <b>Saved on this device</b>.</td></tr>
 <tr><td>How do I keep the full name for the chart?</td><td>Case Word file: <b>Full name</b> is the default. OPD export and slides: tap <b>Full name</b> under “Show the patient as”. Progress notes and other documents always use the full name.</td></tr>
 <tr><td>I deleted a record by mistake.</td><td>Tap <span class="btn">Undo</span> within 15 seconds. Later, open its Word file with <span class="btn">Open Word file</span>, or restore a backup.</td></tr>
@@ -451,6 +486,6 @@ th { background: var(--soft); color: var(--navy); }
   <li>Full name for the chart; initials or “Patient A” for anything shared.</li>
   <li>Export, file in approved storage, then delete from the device. Back up regularly.</li>
 </ul></div>
-<p class="small" style="margin-top:14pt">PsychInterview web app developed in 2026 by Isabella Navarro, MD. This guide describes version 48 (December 8, 2026). Screens may change slightly in later versions; see What's new.</p>
+<p class="small" style="margin-top:14pt">PsychInterview web app developed in 2026 by Isabella Navarro, MD. This guide describes version 51 (December 17, 2026). Screens may change slightly in later versions; see What's new.</p>
 </section>
 </body></html>

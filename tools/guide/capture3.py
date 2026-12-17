@@ -3,7 +3,7 @@ start('/home/claude/case-psychinterview', 8901)
 with sync_playwright() as p:
     b=p.chromium.launch(); cx=b.new_context(viewport={'width':1180,'height':820}, device_scale_factor=2)
     pg=cx.new_page(); pg.goto(U); pg.wait_for_timeout(400)
-    pg.evaluate(SEED, DATA); pg.goto(U); pg.wait_for_timeout(400)
+    pg.evaluate(SEED, DATA); recs(pg)
     pg.click('[data-open="c1"]'); pg.wait_for_timeout(500); pg.click('[data-sec="7"]'); pg.wait_for_timeout(300)
     el=pg.locator('text=Little interest or pleasure').first
     rows=pg.evaluate("""(()=>{const lab=[...document.querySelectorAll('*')].find(e=>e.children.length==0&&/Little interest or pleasure/.test(e.textContent));

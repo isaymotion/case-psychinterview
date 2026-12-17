@@ -9,3 +9,6 @@ SEED = SEED.replace("cases.c2={id:'c2',kind:'case',created:20,updated:20,data:{p
 U='http://127.0.0.1:8901/index.html'
 def BTNS(pg, sel='body'):
     return pg.evaluate(f"Array.from(document.querySelectorAll('{sel} button')).filter(e=>e.offsetParent).map(e=>(e.id||'')+'|'+[...e.attributes].filter(a=>a.name.startsWith('data-')).map(a=>a.name+'='+a.value).join(',')+'|'+e.innerText.replace(/\\s+/g,' ').slice(0,40)).join('\\n')")
+RECS=U+'#/records'
+def recs(pg):
+    pg.goto(RECS); pg.reload(); pg.wait_for_timeout(450)
