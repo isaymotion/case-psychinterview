@@ -11,7 +11,7 @@ r = subprocess.run(['node', 'build-web.js'], cwd=os.path.join(store, 'native'), 
 print(r.stdout.strip()); check(r.returncode == 0, 'build-web.js failed: ' + r.stderr.strip()[:600])
 www = os.path.join(store, 'native', 'www')
 check(os.path.exists(os.path.join(www, 'guide.js')), 'guide.js not in www')
-BAD = re.compile(r'Google|Play Store|Android|\bWindows\b|Chrome|\bEdge\b|Claude|Genogram app|Study Companion|DSM app|github\.io|Start menu|Microsoft')
+BAD = re.compile(r'Google|Play Store|Android|\bWindows\b|Chrome|\bEdge\b|Claude|Genogram app|Study Companion|DSM app|github\.io|Start menu|Microsoft|MMWGH|Mariveles|Makati|Department of Health')
 start(www, 8851); U = 'http://127.0.0.1:8851/index.html'
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1024, 'height': 1366}); pe = []
@@ -37,6 +37,16 @@ with sync_playwright() as p:
     check(pg.inner_text('[data-cj]') == 'Import case JSON', 'OPD: import button label')
     pg.click('[data-cj]'); pg.wait_for_timeout(200)
     t = pg.inner_text('.sheet'); check('Import a case JSON' in t and not BAD.search(t), 'OPD: import sheet wording')
+    # no hospital's name, logos or letterhead built in (owner's choice 2026-12-17)
+    pg.goto(U); pg.wait_for_timeout(500); pg.click('#newmc'); pg.wait_for_timeout(300); pg.click('.sheet [data-blank]'); pg.wait_for_timeout(500)
+    t = pg.inner_text('body'); m = BAD.search(t); check(not m, 'medical certificate shows "%s"' % (m and m.group(0)))
+    check('My own logo' in t and 'Header image' in t, 'medical certificate: logo choices missing')
+    pg.goto(U + '#/records'); pg.reload(); pg.wait_for_timeout(700)
+    if pg.query_selector('#lhEdit'):
+        pg.click('#lhEdit'); pg.wait_for_timeout(300)
+        check(pg.query_selector('#lhMM') is None, 'letterhead: hospital letterhead button still there')
+        t = pg.inner_text('.sheet'); check(not BAD.search(t), 'letterhead sheet wording')
+    else: check(False, 'records: letterhead button not found')
     check(not pe, 'page errors: ' + '; '.join(pe[:3]))
     b.close()
 print('errors', errs)
