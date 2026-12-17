@@ -18,10 +18,10 @@ with sync_playwright() as p:
     def page(w,h, **kw):
         cx=b.new_context(viewport={'width':w,'height':h}, **kw); pg=cx.new_page()
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type=='error' and errs.append(m.text))
-        pg.goto(U); pg.wait_for_timeout(250); pg.evaluate(SEED, data); pg.reload(); pg.wait_for_timeout(350); return cx, pg
+        pg.goto(U+'#/records'); pg.wait_for_timeout(250); pg.evaluate(SEED, data); pg.reload(); pg.wait_for_timeout(350); return cx, pg   # v49: the record list is on Records
     cx, pg = page(1440, 900)
     body=pg.inner_text('body')
-    check('this iPad' not in body and 'saved on this device' in body, 'home says "this device", not "this iPad"')
+    check('this iPad' not in body and 'on this device' in body, 'Records says "this device", not "this iPad"')
     check(pg.locator('#instCard').count()==1, 'install hint shows in a desktop browser')
     check(pg.locator('#keysLink').is_visible(), 'Keyboard shortcuts link in the footer with a mouse')
     pg.keyboard.press('Control+f'); check(pg.evaluate("document.activeElement.id")=='q', 'Ctrl+F on home focuses the record search')
@@ -33,6 +33,10 @@ with sync_playwright() as p:
     pg.click('#instOff'); pg.wait_for_timeout(100); pg.reload(); pg.wait_for_timeout(300)
     check(pg.locator('#instCard').count()==0, 'Hide this keeps the install hint away')
     pg.screenshot(path=os.path.join(out,'laptop-home-1440.png'))
+    # v49 Home: / opens record search
+    pg.click('.navlinks a[data-go="home"]'); pg.wait_for_timeout(200); pg.locator('body').click(position={'x':5,'y':400}); pg.keyboard.press('/'); pg.wait_for_timeout(150)
+    check(pg.locator('#srch').count()==1 and pg.evaluate("document.activeElement.id")=='sq', '/ opens Search on Home'); pg.keyboard.press('Escape') if pg.locator('#srch').count() else None
+    pg.goto(U+'#/records'); pg.wait_for_timeout(250)
     # editor
     pg.click('[data-open="c1"]'); pg.wait_for_timeout(250)
     check('Saved on this device' in pg.inner_text('#status'), 'status says Saved on this device')

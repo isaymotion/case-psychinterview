@@ -5,7 +5,7 @@ root, fx, out = sys.argv[2], sys.argv[3], sys.argv[4]; start(root, 8819)
 data=json.load(open(fx)); errs=[]
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={'width':820,'height':1180}, has_touch=True); pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto('http://127.0.0.1:8819/index.html')
+    pg.goto('http://127.0.0.1:8819/index.html#/records')
     pg.evaluate("d=>{ localStorage.setItem('psyCaseApp.v1', JSON.stringify({cases:{c1:{id:'c1',kind:'case',created:1,updated:2,data:d}}, last:{}})); }", data)
     pg.reload(); pg.wait_for_timeout(300); pg.click('[data-open="c1"]')
     secs = pg.evaluate("Array.from(document.querySelectorAll('#rail [data-sec]')).map(b=>b.textContent.replace(/\\s+/g,' ').trim())")

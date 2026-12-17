@@ -6,7 +6,7 @@ data=json.load(open(fx)); errs=[]
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={'width':1180,'height':820})
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type=='error' and errs.append(m.text))
-    pg.goto('http://127.0.0.1:8818/index.html'); pg.wait_for_timeout(300)
+    pg.goto('http://127.0.0.1:8818/index.html#/records'); pg.wait_for_timeout(300)
     res = pg.evaluate("""async (c)=>{
       const now=new Date(2026,9,7), out={}, b64=u=>{ let s=''; for(let i=0;i<u.length;i+=0x8000) s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000)); return btoa(s); };
       const pn = progressFromSource(c,'case',now,'').data; pn.changes='Increase sertraline'; pn.assessment='Improving.'; pn.suicideRisk='Low';

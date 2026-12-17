@@ -18,7 +18,7 @@ def alltext(path):
 with sync_playwright() as p:
     b=p.chromium.launch(); cx=b.new_context(viewport={'width':1180,'height':820}, accept_downloads=True)
     pg=cx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type=='error' and errs.append(m.text))
-    pg.goto(U); pg.wait_for_timeout(300); now=pg.evaluate("Date.now()"); pg.evaluate(SEED, [data, now]); pg.reload(); pg.wait_for_timeout(300)
+    pg.goto(U+'#/records'); pg.wait_for_timeout(300); now=pg.evaluate("Date.now()"); pg.evaluate(SEED, [data, now]); pg.reload(); pg.wait_for_timeout(300)
     # ---- backup reminder ----
     n=pg.locator('#bkNudge'); check(n.count()==1 and 'No backup has been saved' in n.inner_text() and '20 days' in n.inner_text(), 'reminder when nothing was ever backed up and the oldest record is 20 days old')
     pg.screenshot(path=os.path.join(out,'more-backup-nudge.png'))
@@ -67,7 +67,7 @@ with sync_playwright() as p:
     check('J.R.D.C.' in names and 'Dela Cruz, Juana R.' in names, 'the initials file opens as a separate record: '+str(names))
     # ---- rating scales (v42) ----
     pg.evaluate("document.querySelectorAll('.scrim').forEach(x=>x.remove())")
-    pg.goto(U); pg.reload(); pg.wait_for_timeout(300)
+    pg.goto(U+'#/records'); pg.reload(); pg.wait_for_timeout(300)   # v49: saved records and the backup reminder are on Records
     ROS=pg.evaluate("SCHEMAS.case.sections.findIndex(s=>s.id==='ros')")
     pg.click('[data-open="c2"]'); pg.wait_for_timeout(150); pg.click(f'#railList [data-sec="{ROS}"]'); pg.wait_for_timeout(150)
     check(pg.locator('#sc-phq9').inner_text().strip()=='Not scored.' and pg.locator('#sc-gad7').count()==1, 'both scales are in the psychiatric review of systems, not scored')

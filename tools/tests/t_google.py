@@ -36,7 +36,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(); ctx=b.new_context(viewport={'width':1180,'height':820}, accept_downloads=True)
     ctx.route('https://accounts.google.com/**', google_auth); ctx.route('https://www.googleapis.com/**', api)
     pg=ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto('http://127.0.0.1:8820/index.html'); pg.wait_for_timeout(300)
+    pg.goto('http://127.0.0.1:8820/index.html#/records'); pg.wait_for_timeout(300)
     pg.evaluate("d=>{ localStorage.setItem('psyCaseApp.v1', JSON.stringify({cases:{c1:{id:'c1',kind:'case',created:1,updated:2,data:d}, p1:{id:'p1',kind:'pn',created:3,updated:3,data:{patient:'Dela Cruz, Juana R.',mrn:'004512',datetime:'Oct 7, 2026',hday:'8',interval:'Better.'}}}, last:{}})); }", data)
     pg.reload(); pg.wait_for_timeout(300); pg.click('[data-open="c1"]')
     # 1. case protocol to Google Docs (first time: signs in, comes back, finishes)
@@ -56,7 +56,7 @@ with sync_playwright() as p:
         print('3', tpl, '->', u[0], u[1]['mimeType'], '| size MB', round(len(u[2])/1048576,2), '| valid pptx:', ok_file(u[2],'slides')); pg.click('[data-close]')
     pg.screenshot(path='gt-pres.png')
     # 4. expired access: Google says 401, app signs in again and finishes
-    fail401['n']=1; pg.click('#back'); pg.click('[data-open="p1"]'); pg.click('#export'); pg.wait_for_selector('#wgoogle'); pg.click('#wgoogle')
+    fail401['n']=1; pg.goto('http://127.0.0.1:8820/index.html#/records'); pg.wait_for_timeout(300); pg.click('[data-open="p1"]'); pg.click('#export'); pg.wait_for_selector('#wgoogle'); pg.click('#wgoogle')
     pg.wait_for_selector('text=Saved to Google Docs', timeout=20000)
     print('4 progress note after expired access ->', uploads[-1][1]['mimeType'], uploads[-1][1]['name'], '| token used:', uploads[-1][3])
     # 5. sign-in cancelled

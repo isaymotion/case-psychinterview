@@ -7,7 +7,7 @@ errs=[]
 with sync_playwright() as p:
     b=p.chromium.launch(); ctx=b.new_context(viewport={'width':1180,'height':820}, accept_downloads=True)
     pg=ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type=='error' and errs.append(m.text))
-    pg.goto('http://127.0.0.1:8812/index.html'); pg.wait_for_timeout(300)
+    pg.goto('http://127.0.0.1:8812/index.html#/records'); pg.wait_for_timeout(300)
     pg.evaluate("d=>{ localStorage.setItem('psyCaseApp.v1', JSON.stringify({cases:{c1:{id:'c1',kind:'case',created:1,updated:2,data:d}}, last:{}})); }", data)
     pg.reload(); pg.wait_for_timeout(300); pg.click('[data-open="c1"]'); pg.wait_for_timeout(200)
     for lay in ['protocol','form']:

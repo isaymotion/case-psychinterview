@@ -15,13 +15,14 @@ SEED = """(c)=>{ const now=new Date(2026,9,7);
   for(const [k,d] of Object.entries(recs)) cases['r'+i]={id:'r'+i,kind:k,created:i,updated:i++,data:d};
   cases.c2={id:'c2',kind:'case',created:20,updated:20,data:{patient:'Zeta Testcase',mrn:'99-0042'}};
   localStorage.setItem('psyCaseApp.v1', JSON.stringify({cases,last:{}})); }"""
-U='http://127.0.0.1:8827/index.html'
+U='http://127.0.0.1:8827/index.html'; RECS=U+'#/records'   # v49: Home (#/) is a hub with a Continue card; the record list is on #/records
+HUB="main.home2"; RECL="main.recs-page"
 cur_sec = "document.querySelector('#railList button.cur').dataset.sec"
 with sync_playwright() as p:
     b=p.chromium.launch(); cx=b.new_context(viewport={'width':1180,'height':820})
     pg=cx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type=='error' and errs.append(m.text))
-    pg.goto(U); pg.wait_for_timeout(300); pg.evaluate(SEED, data); pg.reload(); pg.wait_for_timeout(300)
-    check(pg.locator('#cont').count()==0, 'no Continue card before any record was opened')
+    pg.goto(RECS); pg.wait_for_timeout(300); pg.evaluate(SEED, data); pg.reload(); pg.wait_for_timeout(300)
+    check(pg.locator(RECL).count()==1 and pg.url.endswith('#/records'), 'Records has its own address')
     # resume + address
     pg.click('[data-open="c1"]'); pg.wait_for_timeout(150)
     check(pg.evaluate(cur_sec)=='0' and '#/r/c1/' in pg.url, 'a record opens at its first section, address names it: '+pg.url)
@@ -29,18 +30,21 @@ with sync_playwright() as p:
     check(pg.url.endswith('#/r/c1/'+pg.evaluate("SCHEMAS.case.sections[8].id")), 'address follows the section')
     check('Dela Cruz' not in pg.url and '004512' not in pg.url, 'no patient detail in the address')
     pg.click('#back'); pg.wait_for_timeout(200)
-    check(pg.locator('main.home').count()==1 and '#' not in pg.url, 'Records button returns home with a clean address: '+pg.url)
-    c=pg.locator('#cont'); check(c.count()==1 and 'Dela Cruz' in c.inner_text() and sec8.split('. ',1)[1] in c.inner_text(), 'Continue card names the record and section')
+    check(pg.locator(RECL).count()==1 and pg.url.endswith('#/records'), 'Records button returns to Records with a clean address: '+pg.url)
+    pg.click('.navlinks a[data-go="home"]'); pg.wait_for_timeout(200)
+    c=pg.locator('.resume'); check(c.count()==1 and 'Dela Cruz' in c.inner_text() and pg.url.endswith('#/'), 'Home Continue card names the record last opened')
+    c=pg.locator('#cont')
     pg.screenshot(path=os.path.join(out,'nav-continue.png'))
     c.click(); pg.wait_for_timeout(150); check(pg.evaluate(cur_sec)=='8', 'Continue reopens at the section last used')
-    pg.go_back(); pg.wait_for_timeout(250); check(pg.locator('main.home').count()==1, 'back swipe from a record shows the home screen')
+    pg.go_back(); pg.wait_for_timeout(250); check(pg.locator(HUB).count()==1, 'back swipe from a record shows the home screen')
     pg.go_forward(); pg.wait_for_timeout(250); check(pg.locator('#railList').count()==1 and pg.evaluate(cur_sec)=='8', 'forward returns to the record and section')
     pg.reload(); pg.wait_for_timeout(350); check(pg.locator('#railList').count()==1 and pg.evaluate(cur_sec)=='8', 'reload keeps the record and section')
-    pg.go_back(); pg.wait_for_timeout(250); check(pg.locator('main.home').count()==1, 'back after a reload shows the home screen')
+    pg.go_back(); pg.wait_for_timeout(250); check(pg.locator(HUB).count()==1, 'back after a reload shows the home screen')
     pg.click('#news'); pg.wait_for_timeout(150); check(pg.url.endswith('#/news'), "What's new has an address")
-    pg.go_back(); pg.wait_for_timeout(250); check(pg.locator('main.home').count()==1, "back from What's new shows the home screen")
-    pg.click('#news'); pg.click('#back'); pg.wait_for_timeout(250); check(pg.locator('main.home').count()==1 and '#' not in pg.url, "Records button on What's new")
-    pg.goto(U+'#/r/nosuchrecord/x'); pg.reload(); pg.wait_for_timeout(300); check(pg.locator('main.home').count()==1, 'an address for a record that is gone shows the home screen')
+    pg.go_back(); pg.wait_for_timeout(250); check(pg.locator(HUB).count()==1, "back from What's new shows the home screen")
+    pg.click('#news'); pg.click('#back'); pg.wait_for_timeout(250); check(pg.locator(HUB).count()==1 and pg.url.endswith('#/'), "Back button on What's new")
+    pg.goto(U+'#/r/nosuchrecord/x'); pg.reload(); pg.wait_for_timeout(300); check(pg.locator(HUB).count()==1, 'an address for a record that is gone shows the home screen')
+    pg.goto(RECS); pg.wait_for_timeout(250)
     # dots: three states
     pg.click('[data-open="c2"]'); pg.wait_for_timeout(150)
     check(pg.evaluate("(()=>{const d=document.querySelector('#railList [data-sec=\"0\"] .dot'); return d.classList.contains('on') && !d.classList.contains('full') && d.getAttribute('aria-label')==='partly filled'})()"), 'partly filled section has a half dot')
@@ -77,7 +81,7 @@ with sync_playwright() as p:
     pg.screenshot(path=os.path.join(out,'nav-docs.png'))
     pg.locator('.sheet [data-go]:not([aria-current])').first.click(); pg.wait_for_timeout(200)
     check('#/r/c1/' not in pg.url and '#/r/' in pg.url, 'switching opens the other document')
-    pg.go_back(); pg.wait_for_timeout(250); check(pg.locator('main.home').count()==1, 'one back from a switched document shows the home screen')
+    pg.go_back(); pg.wait_for_timeout(250); check(pg.locator(RECL).count()==1, 'one back from a switched document shows Records')
     n0=pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('psyCaseApp.v1')).cases).length")
     pg.click('[data-open="c1"]'); pg.click('#title'); pg.click('#dsPn'); pg.wait_for_timeout(300)
     check(pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('psyCaseApp.v1')).cases).length")==n0+1 and 'Progress note' in pg.locator('#title').inner_text(), '+ Progress note from inside a record')
@@ -100,6 +104,6 @@ with sync_playwright() as p:
         q.locator('#railList .hit[data-hf]').first.click(); q.wait_for_timeout(350)
         check(not q.evaluate("document.querySelector('#rail').classList.contains('open')") and q.locator('.flash').count()==1, f'{w}: a hit closes the drawer and shows the field')
         check(q.evaluate("document.documentElement.scrollWidth<=window.innerWidth"), f'{w}: record scrolls sideways')
-        q.click('#back'); q.wait_for_timeout(200); check(q.locator('main.home').count()==1, f'{w}: Records after a direct address'); q.close()
+        q.click('#back'); q.wait_for_timeout(200); check(q.locator(RECL).count()==1, f'{w}: the ‹ Records button shows Records after a direct address'); q.close()
     b.close()
 print('errors', errs)

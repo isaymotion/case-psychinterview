@@ -32,7 +32,7 @@ VALID = """()=>{ const s=JSON.parse(localStorage.getItem('psyCaseApp.v1')), rec=
 with sync_playwright() as p:
     b=p.chromium.launch(); cx=b.new_context(viewport={'width':1180,'height':820}, has_touch=True, accept_downloads=True); pg=cx.new_page()
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type=='error' and errs.append(m.text))
-    pg.goto(U); pg.wait_for_timeout(500)
+    pg.goto(U+'#/records'); pg.wait_for_timeout(500)   # v49: saved records are on Records
     check('Santos, Maria Clara' in pg.inner_text('#main, main') and pg.locator('.tag-sample').count()>=1, 'first launch adds the sample patient, marked Sample')
     r=pg.evaluate(VALID); check(r['n']==6 and r['nop']==5 and not r['bad'], 'both sample patients match their forms: %s %s'%(r['n'], r['bad']))
     pg.screenshot(path=os.path.join(out,'sample-home.png'))
@@ -79,7 +79,7 @@ with sync_playwright() as p:
     pg.click('[data-sm="geno"]'); pg.wait_for_timeout(500)
     check(pg.locator('#geno svg').count()==1, 'See her genogram opens the genogram section')
     # delete her, then add her again from the guide
-    pg.goto(U); pg.wait_for_timeout(300)
+    pg.goto(U+'#/records'); pg.wait_for_timeout(300)
     pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem('psyCaseApp.v1')); s.cases={}; localStorage.setItem('psyCaseApp.v1',JSON.stringify(s));}")
     pg.reload(); pg.wait_for_timeout(300)
     check(pg.locator('#emptySample').count()==1, 'empty home offers the sample case')
@@ -93,7 +93,7 @@ with sync_playwright() as p:
     check(pg.locator('.sheet').count()==1, 'Try it: slides opens the slides sheet')
     cx.close()
     # existing user (records already saved): no sample on update, even after Delete all
-    cx=b.new_context(viewport={'width':1180,'height':820}); pg=cx.new_page(); pg.goto(U); pg.wait_for_timeout(200)
+    cx=b.new_context(viewport={'width':1180,'height':820}); pg=cx.new_page(); pg.goto(U+'#/records'); pg.wait_for_timeout(200)
     pg.evaluate("()=>localStorage.setItem('psyCaseApp.v1', JSON.stringify({cases:{a1:{id:'a1',kind:'case',created:1,updated:1,data:{patient:'Old, Record'}}}, last:{}}))")
     pg.reload(); pg.wait_for_timeout(300); check(pg.locator('.tag-sample').count()==0, 'existing users do not get the sample on update')
     pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem('psyCaseApp.v1')); s.cases={}; localStorage.setItem('psyCaseApp.v1',JSON.stringify(s));}")

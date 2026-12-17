@@ -1,4 +1,4 @@
-# Home screen (v30): layout at four sizes, What's new + unseen badge, search, type chips, delete one record + undo.
+# Home (v49: Hub at #/ and Records at #/records): layout at four sizes, What's new + unseen badge, search, type chips, delete one record + undo.
 # Usage: python3 t_home.py <tests folder> <app folder> <fixture json> <out folder>
 import sys, json, os; sys.path.insert(0, sys.argv[1])
 from serve import start
@@ -15,6 +15,7 @@ SEED = """(c)=>{ const now=new Date(2026,9,7);
   for(const [k,d] of Object.entries(recs)) cases['r'+i]={id:'r'+i,kind:k,created:i,updated:i++,data:d};
   cases.c2={id:'c2',kind:'case',created:20,updated:20,data:{patient:'Zeta Testcase',mrn:'99-0042'}};
   localStorage.setItem('psyCaseApp.v1', JSON.stringify({cases,last:{}})); }"""
+HUB='http://127.0.0.1:8826/index.html'; RECS=HUB+'#/records'   # v49: Home is a hub; saved records, backup and the lock are on Records
 N = "Object.keys(JSON.parse(localStorage.getItem('psyCaseApp.v1')).cases).length"
 with sync_playwright() as p:
     b=p.chromium.launch(); cx=b.new_context()   # one context, so every page sees the same saved records
@@ -22,18 +23,36 @@ with sync_playwright() as p:
     def page(w,hh,scheme='light'):
         pg=cx.new_page(); pg.set_viewport_size({'width':w,'height':hh}); pg.emulate_media(color_scheme=scheme)
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type=='error' and errs.append(m.text))
-        pg.goto('http://127.0.0.1:8826/index.html'); pg.wait_for_timeout(300); return pg
+        pg.goto(RECS); pg.wait_for_timeout(300); return pg
     pg=page(1180,820)
     check(pg.locator('.empty').count()==1 and pg.locator('#wipe').count()==0, 'empty state')
     pg.screenshot(path=os.path.join(out,'home-empty.png'))
+    h=page(1180,820); h.goto(HUB); h.wait_for_timeout(300)
+    check(h.locator('.resume').count()==0 and 'Nothing saved' in h.text_content('.home2__eyebrow') and h.locator('.tiles button').count()>=8, 'empty hub: no Continue card, every new document offered')
+    h.screenshot(path=os.path.join(out,'hub-empty.png')); h.close()
     pg.evaluate(SEED, data); pg.reload(); pg.wait_for_timeout(300)
     check(pg.locator('[data-open]').count()==8, 'eight records listed')
     check(pg.locator('#news .badge').inner_text()=='1', 'first visit: one unread entry')
+    h=page(1180,820); h.goto(HUB); h.wait_for_timeout(300)
+    check('8 records saved' in h.text_content('.home2__eyebrow') and h.locator('.resume #cont').count()==1 and h.locator('[data-open]').count()==0, 'hub: record count and one Continue card, no record list')
+    check("What's new" in h.inner_text('#newsLine') and h.locator('#newsLine .home2__dot').count()==1, 'hub: unread What\'s new line')
+    h.click('#cont'); h.wait_for_selector('#export'); check('Zeta' in h.locator('#title').inner_text(), 'hub Continue opens the latest record')
+    h.click('#back'); h.wait_for_timeout(200); check(h.locator('.home2').count()==1, 'Back from that record returns to Home')
+    h.click('.tabbar a[data-go="records"]' if h.locator('.tabbar a[data-go="records"]').is_visible() else '.navlinks a[data-go="records"]'); h.wait_for_timeout(200)
+    check(h.url.endswith('#/records') and h.locator('[data-open]').count()==8, 'Records link shows the saved records')
+    h.screenshot(path=os.path.join(out,'hub.png')); h.close()
+    h=page(390,844); h.goto(HUB); h.wait_for_timeout(300)
+    check(h.locator('.tabbar').is_visible() and h.locator('.tabbar a').count()==2 and h.locator('#tab-more').count()==1, 'phone: Home / Records / More tab bar')
+    h.click('#tab-more'); h.wait_for_selector('.msheet [data-act="records"]'); h.screenshot(path=os.path.join(out,'more-phone.png'))
+    check(h.locator('.msheet [data-start]').count()>=8 and h.locator('.msheet [data-act="news"]').count()==1 and h.locator('.msheet [data-act="imp"]').count()==1, 'More sheet: new documents, What\'s new, Open Word file')
+    h.click('.msheet [data-act="records"]'); h.wait_for_timeout(200); check(h.url.endswith('#/records'), 'More > Records')
+    h.click('#search-btn'); h.fill('#sq','99-0042'); h.wait_for_timeout(100); check(h.locator('#sres [data-open]').count()==1, 'Search sheet finds by MRN')
+    h.keyboard.press('Enter'); h.wait_for_selector('#export'); check('Zeta' in h.locator('#title').inner_text(), 'Search: Enter opens the match'); h.close()
     # no tile, card or bar button may be clipped or overflow the page
     for name,(w,hh,sc) in {'landscape':(1180,820,'light'),'portrait':(820,1180,'light'),'phone':(390,844,'light'),'dark':(1180,820,'dark'),'portrait-dark':(820,1180,'dark')}.items():
         q=page(w,hh,sc)
         check(q.evaluate("document.documentElement.scrollWidth<=window.innerWidth"), name+': page scrolls sideways')
-        small=q.evaluate("Array.from(document.querySelectorAll('.starts button,.cases button,.bar button,.fchip')).filter(e=>{const r=e.getBoundingClientRect(); return r.height<43.5||r.width<43.5}).map(e=>e.id||e.className)")
+        small=q.evaluate("Array.from(document.querySelectorAll('.tiles button,.cases button,.bar button,.fchip,.tabbar a,.tabbar button')).filter(e=>{const r=e.getBoundingClientRect(); return r.width>0 && (r.height<43.5||r.width<43.5)}).map(e=>e.id||e.className)")
         check(not small, name+': tap targets under 44px '+str(small))
         q.screenshot(path=os.path.join(out,f'home-{name}.png'), full_page=(name!='landscape')); q.close()
     # by patient: one card for the six Dela Cruz documents; the handover and the other patient stand alone
@@ -67,7 +86,7 @@ with sync_playwright() as p:
     pg.click('#back')
     check('Exported today' in pg.locator('[data-open="r4"]').inner_text(), 'export marks the record: '+pg.locator('[data-open="r4"]').inner_text()[:80])
     # duplicate MRN notice
-    pg.click('#new'); pg.wait_for_selector('[data-f="mrn"]'); pg.fill('[data-f="mrn"]','99 0042'); pg.locator('[data-f="mrn"]').blur(); pg.wait_for_selector('.sheet [data-go]')
+    pg.click('#menu-btn'); pg.click('.msheet [data-start="new"]'); pg.wait_for_selector('[data-f="mrn"]'); pg.fill('[data-f="mrn"]','99 0042'); pg.locator('[data-f="mrn"]').blur(); pg.wait_for_selector('.sheet [data-go]')
     check('Zeta Testcase' in pg.locator('.sheet').inner_text(), 'duplicate MRN notice names the other case'); pg.screenshot(path=os.path.join(out,'dup-mrn.png'))
     pg.click('.sheet [data-close]'); pg.click('#back'); check(pg.locator('.pt-note').count()==1 and pg.locator('li.pt').count()==2, 'two cases under one patient are flagged')
     dup=pg.evaluate("Object.values(JSON.parse(localStorage.getItem('psyCaseApp.v1')).cases).sort((a,b)=>b.created-a.created)[0].id")
@@ -89,18 +108,20 @@ with sync_playwright() as p:
     pg.once('dialog', lambda d: d.accept()); pg.click('[data-open="r7"]'); pg.click('#del'); pg.wait_for_selector('.toast button')
     check(pg.evaluate(N)==6, 'editor delete'); pg.click('.toast button'); check(pg.evaluate(N)==7, 'editor delete undone')
     # delete all, undo, then delete all for good on a throwaway page at the end
-    pg.once('dialog', lambda d: d.accept()); pg.click('#back') if pg.locator('#back').count() else None; pg.click('#wipe'); pg.wait_for_selector('.toast button')
+    pg.once('dialog', lambda d: d.accept()); pg.click('.navlinks a[data-go="records"]') if pg.locator('#wipe').count()==0 else None; pg.wait_for_selector('#wipe'); pg.click('#wipe')   # v49: deleting inside a record lands on Home; pg.wait_for_selector('.toast button')
     check(pg.evaluate(N)==0 and pg.locator('.empty').count()==1, 'delete all empties the list'); pg.screenshot(path=os.path.join(out,'home-undo-all.png'))
     pg.click('.toast button'); check(pg.evaluate(N)==7 and pg.locator('[data-open]').count()==7, 'undo brings all records back')
     pg.once('dialog', lambda d: d.dismiss()); pg.click('#wipe'); check(pg.evaluate(N)==7, 'cancelling delete all keeps everything')
     # theme button: match device -> light -> dark -> match device; forced dark on a light device really is dark
     BG="getComputedStyle(document.body).backgroundColor"; TH="document.documentElement.getAttribute('data-theme')"
-    light=pg.evaluate(BG); pg.click('#theme'); check(pg.evaluate(TH)=='light' and pg.evaluate(BG)==light, 'theme: light')
-    pg.click('#theme'); check(pg.evaluate(TH)=='dark' and pg.evaluate(BG)=='rgb(14, 21, 29)', 'theme: forced dark '+pg.evaluate(BG))
+    def theme(q,t): q.click('#aa'); q.click(f'[data-theme-set="{t}"]'); q.click('.sheet [data-close]'); q.wait_for_timeout(100)
+    check(pg.locator('#theme').count()==0, 'separate theme button is gone (v49)')
+    light=pg.evaluate(BG); theme(pg,'light'); check(pg.evaluate(TH)=='light' and pg.evaluate(BG)==light, 'theme: light')
+    theme(pg,'dark'); check(pg.evaluate(TH)=='dark' and pg.evaluate(BG)=='rgb(14, 21, 29)', 'theme: forced dark '+pg.evaluate(BG))
     check(pg.evaluate("getComputedStyle(document.querySelector('.fchip[aria-pressed=true]')).color")=='rgb(14, 21, 29)', 'forced dark copies component rules')
     pg.wait_for_timeout(200); pg.screenshot(path=os.path.join(out,'home-forced-dark.png'))
-    pg.reload(); pg.wait_for_timeout(300); check(pg.evaluate(TH)=='dark', 'theme remembered'); pg.click('#theme'); check(pg.evaluate(TH) is None, 'theme: back to match device')
-    q=page(1180,820,'dark'); q.click('#theme'); check(q.evaluate(BG)==light, 'forced light on a dark device'); q.click('#theme'); q.click('#theme'); q.close()
+    pg.reload(); pg.wait_for_timeout(300); check(pg.evaluate(TH)=='dark', 'theme remembered'); theme(pg,'auto'); check(pg.evaluate(TH) is None, 'theme: back to match device')
+    q=page(1180,820,'dark'); theme(q,'light'); check(q.evaluate(BG)==light, 'forced light on a dark device'); theme(q,'auto'); q.close()
     # text size: every size, no sideways scroll on home or inside a case at three widths; remembered
     pg.click('#aa'); pg.wait_for_selector('[data-size]'); pg.click('[data-size="3"]'); pg.screenshot(path=os.path.join(out,'look-sheet.png')); pg.click('[data-close]')
     check(pg.evaluate("getComputedStyle(document.body).zoom")=='1.25', 'Larger text applied')
@@ -166,7 +187,7 @@ with sync_playwright() as p:
     pg.reload(); pg.wait_for_selector('#lockPin'); check(pg.locator('.cases li, .pt, main').count()==0 and 'Dela Cruz' not in pg.content(), 'no patient detail in the page before unlocking at start-up')
     check(pg.title()=='PsychInterview', 'neutral title while locked')
     pg.fill('#lockPin','2468'); pg.keyboard.press('Enter'); pg.wait_for_selector('[data-open]'); check(pg.locator('.lock').count()==0, 'start-up unlock shows the records')
-    q=cx.new_page(); q.set_viewport_size({'width':1180,'height':820}); q.clock.install(); q.goto('http://127.0.0.1:8826/index.html'); q.wait_for_selector('#lockPin'); q.fill('#lockPin','2468'); q.keyboard.press('Enter'); q.wait_for_selector('[data-open]')
+    q=cx.new_page(); q.set_viewport_size({'width':1180,'height':820}); q.clock.install(); q.goto(RECS); q.wait_for_selector('#lockPin'); q.fill('#lockPin','2468'); q.keyboard.press('Enter'); q.wait_for_selector('[data-open]')
     q.click('[data-open="c1"]'); q.wait_for_selector('#export'); q.clock.fast_forward('04:30'); check(q.locator('.lock').count()==0, 'not locked before the idle time')
     q.clock.fast_forward('01:00'); q.wait_for_selector('#lockPin'); check(q.title()=='PsychInterview', 'idle lock hides the patient name in the title')
     q.fill('#lockPin','2468'); q.keyboard.press('Enter'); q.wait_for_selector('.lock', state='detached'); check(q.locator('#export').count()==1 and 'Dela Cruz' in q.title(), 'idle unlock returns to the open record'); q.close()
@@ -176,7 +197,7 @@ with sync_playwright() as p:
     n1=pg.evaluate(N); pg.click('#lockNow'); pg.fill('#lockPin','2468'); pg.keyboard.press('Enter'); pg.wait_for_timeout(700); check(pg.locator('.lock').count()==1, 'old passcode no longer works')
     pg.click('#lockForgot'); pg.click('#lockBack'); pg.fill('#lockPin','13579'); pg.keyboard.press('Enter'); pg.wait_for_selector('.lock', state='detached'); check(pg.evaluate(N)==n1, 'forgot then back erases nothing')
     pg.click('#lockOff'); pg.wait_for_selector('#lk0'); pg.fill('#lk0','13579'); pg.click('#lkGo'); pg.wait_for_selector('#lockSet'); check(not pg.evaluate(LOCK), 'lock turned off')
-    q=cx.new_page(); q.set_viewport_size({'width':820,'height':1180}); q.goto('http://127.0.0.1:8826/index.html'); q.wait_for_timeout(300)   # forgot -> erase, on a copy of the data put back afterwards
+    q=cx.new_page(); q.set_viewport_size({'width':820,'height':1180}); q.goto(RECS); q.wait_for_timeout(300)   # forgot -> erase, on a copy of the data put back afterwards
     keep=q.evaluate("localStorage.getItem('psyCaseApp.v1')"); q.click('#lockSet'); q.fill('#lk1','4321'); q.fill('#lk2','4321'); q.click('#lkGo'); q.wait_for_selector('#lockNow'); q.click('#lockNow'); q.click('#lockForgot'); q.screenshot(path=os.path.join(out,'lock-forgot.png'))
     q.once('dialog', lambda d: d.accept()); q.click('#lockErase'); q.wait_for_selector('.empty'); check(q.evaluate(N)==0 and not q.evaluate(LOCK), 'forgot: erase removes records and the lock')
     q.evaluate("v=>localStorage.setItem('psyCaseApp.v1',v)", keep); q.close(); pg.reload(); pg.wait_for_timeout(300); check(pg.evaluate(N)==n1, 'records back for the remaining checks')
@@ -185,7 +206,7 @@ with sync_playwright() as p:
     pg.click('#aa'); pg.wait_for_selector('[data-size]'); pg.click('[data-size="2"]'); check(pg.evaluate("getComputedStyle(document.body).zoom")=='1.12', 'Aa works inside a record'); pg.click('[data-size="1"]'); pg.click('[data-close]')
     pg.screenshot(path=os.path.join(out,'case-bar.png'))
     for w in (820,390):
-        q=cx.new_page(); q.set_viewport_size({'width':w,'height':1000}); q.goto('http://127.0.0.1:8826/index.html'); q.wait_for_timeout(300); q.click('[data-open="c1"]'); q.wait_for_selector('#export')
+        q=cx.new_page(); q.set_viewport_size({'width':w,'height':1000}); q.goto(RECS); q.wait_for_timeout(300); q.click('[data-open="c1"]'); q.wait_for_selector('#export')
         clipped=q.evaluate("Array.from(document.querySelectorAll('header.bar button')).filter(e=>{const r=e.getBoundingClientRect(); return r.width>0 && (r.right>window.innerWidth+1 || r.width<43.5)}).map(e=>e.id)")
         check(not clipped, f'record bar at {w}: {clipped}'); q.screenshot(path=os.path.join(out,f'case-bar-{w}.png'), clip={'x':0,'y':0,'width':w,'height':200}); q.close()
     pg.mouse.click(40,30); pg.wait_for_selector('#news')
@@ -197,6 +218,6 @@ with sync_playwright() as p:
     check(vers and vers[0]=='Version '+sw.lstrip('v'), f"newest What's new entry {vers[:1]} does not match sw.js cache {sw}")
     pg.click('#back'); check(pg.locator('#news .badge').count()==0 and pg.locator('#newsStrip').count()==0, 'badge cleared after reading')
     pg.reload(); pg.wait_for_timeout(300); check(pg.locator('#news .badge').count()==0, 'badge stays cleared')
-    q=page(390,844); q.click('#news'); q.wait_for_selector('.news-entry'); q.screenshot(path=os.path.join(out,'news-phone.png')); q.close()
+    q=page(390,844); q.click('#tab-more'); q.click('.msheet [data-act="news"]'); q.wait_for_selector('.news-entry'); q.screenshot(path=os.path.join(out,'news-phone.png')); q.close()
     b.close()
 print('errors', errs)
