@@ -2153,10 +2153,9 @@ if (typeof module !== 'undefined') module.exports = { DC_SECTIONS, dischargeFrom
 
 /* ---------- Letterheads for certificates and abstracts (v51) ----------
    A preset fills the header lines; every line can still be changed. Only MMWGH's logos are built in (PROTOCOL_HEAD);
-   another hospital uses "My own logo", an image the user adds that stays on the device (store.last.ownLogo). */
+   another hospital uses Custom, "My own logo", an image the user adds that stays on the device (store.last.ownLogo). */
 const HEADS = {
-  'Mariveles Mental Wellness and General Hospital': { instTop:'Republic of the Philippines · Department of Health', instName:'Mariveles Mental Wellness and General Hospital', instDept:'Department of Psychiatry', instAddress:'P. Monroe St. Poblacion, Mariveles, Bataan 2105', logo:'Hospital logos (MMWGH)' },
-  'Makati Medical Center': { instTop:'', instName:'Makati Medical Center', instDept:'Department of Neurological Sciences, Section of Psychiatry', instAddress:'2 Amorsolo Street, Legaspi Village, Makati City 1229', logo:'No logo' }
+  'Mariveles Mental Wellness and General Hospital': { instTop:'Republic of the Philippines · Department of Health', instName:'Mariveles Mental Wellness and General Hospital', instDept:'Department of Psychiatry', instAddress:'P. Monroe St. Poblacion, Mariveles, Bataan 2105', logo:'Hospital logos (MMWGH)' }
 };
 const HEAD_KEYS = ['headPreset','instTop','instName','instDept','instAddress','logo'];
 const headFields = () => [
@@ -4312,7 +4311,7 @@ const DocxImport = (() => {
 /* ---------- App ---------- */
 (function(){
   const KEY='psyCaseApp.v1';
-  const VERSION='December 17, 2026';
+  const VERSION='December 18, 2026';
   const $ = (s,el=document)=>el.querySelector(s);
   const h = s => String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const FIELDS = {}; Object.keys(SCHEMAS).forEach(k=>FIELDS[k]={});
@@ -4545,9 +4544,13 @@ const DocxImport = (() => {
   /* ----- What's new. Newest entry FIRST; id goes up by one each release (it is the key for the unseen badge).
      Add an entry on every release, with the cache number from sw.js as v. Types: feature (New), update (Improved), fix (Fixed). ----- */
   const CHANGELOG=[
+    {id:35, v:'v52', date:'2026-12-18', title:'Fewer built-in headers', items:[
+      ['update','Certificates and abstracts now offer one built-in header and Custom. For another hospital, choose Custom, type its lines, and save it under My headers to switch to it in one tap.'],
+      ['update','How to use and the PDF guide are updated to match.'],
+    ]},
     {id:34, v:'v51', date:'2026-12-17', title:'PWD certificate and your own header', items:[
       ['feature','PWD certificate: a certificate of disability for a patient applying for a PWD ID. Start it from a case, note, discharge summary, OPD note or clinical abstract; the patient\'s details, diagnosis and doctors are copied and psychosocial disability is ticked. Add the functional limitations, PRC and PTR numbers, then export to Word.'],
-      ['feature','Choose your header on medical certificates, clinical abstracts and PWD certificates: Mariveles Mental Wellness and General Hospital, Makati Medical Center, or your own. MMWGH\'s logos are built in; add your own logo, or a picture of your whole letterhead.'],
+      ['feature','Choose your header on medical certificates, clinical abstracts and PWD certificates: Mariveles Mental Wellness and General Hospital, or your own. MMWGH\'s logos are built in; add your own logo, or a picture of your whole letterhead.'],
       ['feature','My headers: save a header under a name (for example your clinic) and switch to it in one tap. Saved on this device with its logo or picture.'],
       ['update','PTR numbers are remembered for each doctor, like PRC numbers.'],
       ['fix','The top bar keeps its size at every text size (it no longer runs off the screen at Larger), and its buttons are easier to tap. ‹ Records in a record opened from a link now goes to Records.'],
@@ -5842,7 +5845,7 @@ const DocxImport = (() => {
         im.src=url; }; }
     if(x) x.onclick=()=>{ delete store.last.headImg; persist(); renderSection(); toast('Header image removed from this device.'); };
     const d=R() && R().data, save=$('#myHeadSave'); if(!d||!save) return;
-    save.onclick=()=>sheet(`<h3>Save this header</h3><p>Give it a name you will recognise, for example “My clinic” or “Makati Medical Center”.</p>
+    save.onclick=()=>sheet(`<h3>Save this header</h3><p>Give it a name you will recognise, for example “My clinic” or “My hospital”.</p>
       <input id="myHeadName" type="text" value="${h(str(d.instName)||'My header')}" maxlength="60" style="width:100%">
       <div class="tools"><button class="btn primary" data-ok>Save</button><button class="btn quiet" data-close>Cancel</button></div>`, (sh,close)=>{
         const inp=sh.querySelector('#myHeadName'); inp.focus(); inp.select();
