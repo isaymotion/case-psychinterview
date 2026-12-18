@@ -76,8 +76,9 @@ const APP = [
   ['        <p class="small"><button class="linkbtn" id="lhMM">Use the MMWGH letterhead</button></p>\n', ''],
   ["        s2.querySelector('#lhMM').onclick=()=>{ L.logoLeft=PROTOCOL_HEAD.logoLeft; L.logoRight=PROTOCOL_HEAD.logoRight;\n          s2.querySelector('#lhLines').value=PROTOCOL_HEAD.lines.map(l=>l.b?'*'+l.t:l.t).join('\\n'); show(); };\n", ''],
   ["MMWGH's two (left and right), or the user's own on the left", "two (left and right), or the user's own on the left"],
-  ["'Choose your header on medical certificates, clinical abstracts and PWD certificates: Mariveles Mental Wellness and General Hospital, Makati Medical Center, or your own. MMWGH\\'s logos are built in; add your own logo, or a picture of your whole letterhead.'", "'Choose your header on medical certificates, clinical abstracts and PWD certificates: type your hospital\\'s lines, add its logo, or a picture of your whole letterhead.'"],
-  ['for example “My clinic” or “Makati Medical Center”.', 'for example “My clinic” or “My hospital”.'],
+  ["'Choose your header on medical certificates, clinical abstracts and PWD certificates: Mariveles Mental Wellness and General Hospital, or your own. MMWGH\\'s logos are built in; add your own logo, or a picture of your whole letterhead.'", "'Choose your header on medical certificates, clinical abstracts and PWD certificates: type your hospital\\'s lines, add its logo, or a picture of your whole letterhead.'"],
+  ["title:'Fewer built-in headers'", "title:'Headers on certificates'"],
+  ['Certificates and abstracts now offer one built-in header and Custom. For another hospital, choose Custom, type its lines, and save it under My headers to switch to it in one tap.', 'Certificates and abstracts: type the lines of your hospital under Header, and save them under My headers to switch to them in one tap.'],
 ];
 
 // How to use (guide.js): changes per chapter number, on the decoded HTML. Chapter 2 is replaced whole.
@@ -98,7 +99,7 @@ const GUIDE = {
       ['<h3>Very messy pages: ask Claude</h3>', '<h3>Visits already in a case JSON</h3>'],
       ['<p>Send the chart photos in a Claude chat and ask for the <i>case JSON</i>. Copy the reply, paste it into the Chart text box', '<p>Paste a <i>case JSON</i> (the OPD case summary format) into the Chart text box'],
       [" Photos sent to Claude leave your device, so follow your hospital's rules for patient data.", '']],
-  8: [["Tap your hospital (<b>Mariveles Mental Wellness and General Hospital</b> or <b>Makati Medical Center</b>), or <b>Custom</b> and type your own. Every line can still be changed. Under <b>Logo</b>, MMWGH's two logos are built in; another hospital can tap <b>My own logo</b>", "Type your hospital's lines. Under <b>Logo</b>, tap <b>My own logo</b>"]],
+  8: [["Tap <b>Mariveles Mental Wellness and General Hospital</b>, or <b>Custom</b> and type your own hospital's lines. Every line can still be changed. Under <b>Logo</b>, MMWGH's two logos are built in; another hospital can tap <b>My own logo</b>", "Type your hospital's lines. Under <b>Logo</b>, tap <b>My own logo</b>"]],
   12: [['On a Mac use ⌘ and ⌥ Option; on Windows use Ctrl and Alt.', 'On a Mac use ⌘ and ⌥ Option, or Ctrl and Alt on other keyboards.']],
   13: [['It works offline; the PDF with pictures needs internet.', 'It works offline.'],
        ['Only the first time, and for updates or Google export. Everything else works offline. The <b>Offline copy</b> panel at the bottom of the page shows whether the whole app is saved.', 'No. Everything works offline. Updates come through the App Store.'],
@@ -136,7 +137,12 @@ function guide(src) {
   return 'window.PI_GUIDE = ' + JSON.stringify(G, null, 1) + ';\n';
 }
 function check(out) {
-  const fs = require('fs'), path = require('path'), hits = [];
+  const fs = require('fs'), path = require('path'), vm = require('vm'), hits = [];
+  // a replacement must never break the scripts (an apostrophe in a quoted string did once)
+  for (const f of ['js/app.js', 'guide.js', 'slides.js', 'pdf.js']) {
+    try { new vm.Script(fs.readFileSync(path.join(out, f), 'utf8'), { filename: f }); }
+    catch (e) { console.error(`Store build FAILED: ${f} no longer runs after the wording changes: ${e.message}`); process.exit(1); }
+  }
   (function walk(dir) {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
       const f = path.join(dir, e.name), rel = path.relative(out, f);
