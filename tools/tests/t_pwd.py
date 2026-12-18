@@ -32,14 +32,14 @@ with sync_playwright() as p:
     check('Psychosocial Disability' in (data.get('disType') or []), 'psychosocial not pre-ticked')
     check('chizophrenia' in data.get('diagnosis',''), f"diagnosis not copied: {data.get('diagnosis')!r}")
     check(data.get('setting') == 'Outpatient', 'setting not Outpatient from an OPD note')
-    # header picker: Makati Medical Center
+    # header picker: Custom with typed lines (only MMWGH is built in since v52)
     pg.click('[data-sec="0"]') if pg.locator('[data-sec="0"]').count() else None
     pg.wait_for_timeout(200)
-    pg.locator('button', has_text='Makati Medical Center').first.click(); pg.wait_for_timeout(400)
-    check(pg.locator('[data-f="instName"]').input_value() == 'Makati Medical Center', 'preset did not fill the hospital name')
-    check('Amorsolo' in pg.locator('[data-f="instAddress"]').input_value(), 'preset did not fill the address')
+    check(pg.locator('button', has_text='Makati').count() == 0, 'a removed hospital is still a header choice')
+    pg.locator('button', has_text='Custom').first.click(); pg.wait_for_timeout(300)
+    pg.fill('[data-f="instName"]', 'Sample General Hospital'); pg.fill('[data-f="instAddress"]', '1 Sample Street'); pg.wait_for_timeout(1500)
     last = pg.evaluate("JSON.parse(localStorage.getItem('psyCaseApp.v1')).last")
-    check(last.get('instName') == 'Makati Medical Center' and last.get('headPreset') == 'Makati Medical Center', 'preset not remembered on the device')
+    check(last.get('instName') == 'Sample General Hospital' and last.get('headPreset') == 'Custom', 'custom header not remembered on the device: %r' % {k: last.get(k) for k in ('headPreset','instName')})
     # own logo
     pg.locator('button', has_text='My own logo').first.click(); pg.wait_for_timeout(300)
     check(pg.locator('#logoPick').count() == 1, 'no Choose logo button for My own logo')
@@ -50,7 +50,7 @@ with sync_playwright() as p:
     n = pg.locator('#rail [data-sec]').count()
     pg.click(f'[data-sec="{n-1}"]'); pg.wait_for_timeout(300)
     prev = pg.locator('article.cert').inner_text()
-    check('CERTIFICATE OF DISABILITY' in prev and 'Makati Medical Center' in prev, 'preview lacks title or header')
+    check('CERTIFICATE OF DISABILITY' in prev and 'Sample General Hospital' in prev, 'preview lacks title or header')
     check(pg.locator('article.cert header img.lg').count() == 1, 'preview lacks the own logo')
     pg.screenshot(path=os.path.join(OUT, 'pwd_preview.png'), full_page=True)
     # Word export
@@ -61,7 +61,7 @@ with sync_playwright() as p:
         else: btn.click()
     f = os.path.join(OUT, 'pwd.docx'); dl.value.save_as(f)
     z, x, txt = docx_text(f)
-    check('CERTIFICATE OF DISABILITY' in txt and 'Makati Medical Center' in txt, 'Word file lacks title or header')
+    check('CERTIFICATE OF DISABILITY' in txt and 'Sample General Hospital' in txt, 'Word file lacks title or header')
     check('word/media/logo-left.png' in z.namelist() and 'word/media/logo-right.png' not in z.namelist(), 'Word file: own logo missing or a second logo present')
     check('PTR No.' in txt and '☒' in txt, 'Word file lacks PTR line or ticked box')
     if pg.locator('.sheet [data-close]').count(): pg.click('.sheet [data-close]')
@@ -73,10 +73,10 @@ with sync_playwright() as p:
     after = pg.evaluate("JSON.parse(localStorage.getItem('psyCaseApp.v1'))")
     pws = [c for c in after['cases'].values() if c['kind'] == 'pw']
     check(len(after['cases']) == before + 1 or len(pws) >= 1, 'Word file did not reopen')
-    check(any(c['data'].get('instName') == 'Makati Medical Center' and c['data'].get('limits','') == (data.get('limits') or '') for c in pws), 'reopened PWD certificate lost the header')
-    # medical certificate with MMWGH logos: new record picks up the last header (Makati); switch to MMWGH
+    check(any(c['data'].get('instName') == 'Sample General Hospital' and c['data'].get('limits','') == (data.get('limits') or '') for c in pws), 'reopened PWD certificate lost the header')
+    # medical certificate with MMWGH logos: new record picks up the last header (custom); switch to MMWGH
     pg.goto(U); pg.wait_for_timeout(400); pg.click('#newmc'); pg.wait_for_timeout(300); pg.click('.sheet [data-blank]'); pg.wait_for_timeout(500)
-    check(pg.locator('[data-f="instName"]').input_value() == 'Makati Medical Center', 'medical certificate did not start with the last header')
+    check(pg.locator('[data-f="instName"]').input_value() == 'Sample General Hospital', 'medical certificate did not start with the last header')
     pg.locator('button', has_text='Mariveles Mental Wellness and General Hospital').first.click(); pg.wait_for_timeout(400)
     check(pg.locator('[data-f="instTop"]').input_value().startswith('Republic of the Philippines'), 'MMWGH preset did not fill the top line')
     pg.click('#export'); pg.wait_for_timeout(500)

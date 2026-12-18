@@ -46,7 +46,8 @@ with sync_playwright() as p:
     recs(pg); pg.click('[data-open="r4"]'); pg.wait_for_timeout(400); shot(pg,'17b-medcert')
     def pwd():
         pg.goto(U); pg.wait_for_timeout(400); pg.click('#newpw'); pg.wait_for_timeout(300); pg.locator('.sheet [data-src]').first.click(); pg.wait_for_timeout(500)
-        pg.locator('button', has_text='Makati Medical Center').first.click(); pg.wait_for_timeout(300)
+        pg.locator('button', has_text='Custom').first.click(); pg.wait_for_timeout(300)
+        pg.fill('[data-f="instTop"]',''); pg.fill('[data-f="instName"]','Sample General Hospital'); pg.fill('[data-f="instDept"]','Department of Psychiatry'); pg.fill('[data-f="instAddress"]','1 Sample Street, Sample City'); pg.wait_for_timeout(300)
         pg.click('[data-sec="1"]'); pg.wait_for_timeout(300)
         pg.fill('[data-f="dob"]','May 2, 1981'); pg.fill('[data-f="address"]','Brgy. Poblacion, Makati City')
         n=pg.locator('#rail [data-sec]').count(); pg.click(f'[data-sec="{n-4}"]'); pg.wait_for_timeout(300)
