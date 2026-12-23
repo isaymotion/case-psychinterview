@@ -19,4 +19,5 @@ echo "== OPD notes: sort chart text, Word, course summary, reopen";  timeout 300
 echo "== laptop: device wording, shortcuts, wide screens, drop a file, install hint"; timeout 300 python3 t_laptop.py "$T" "$APP" "$FX" "$OUT" 2>&1 | tail -1
 echo "== sample patient and How to use guide"; timeout 300 python3 t_guide.py "$T" "$APP" "$OUT" 2>&1 | tail -1
 echo "== PWD certificate, header picker (custom, own logo, MMWGH logos)"; timeout 300 python3 t_pwd.py "$T" "$APP" "$OUT" 2>&1 | tail -1
+echo "== prescriptions: checks, S2 copies, PDF, signature, Rx Generator file"; timeout 300 python3 t_rx.py "$T" "$APP" "$OUT" 2>&1 | tail -1
 echo "Passing = every 'errors' line is [] and no Traceback."

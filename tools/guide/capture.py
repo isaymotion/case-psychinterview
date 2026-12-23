@@ -57,6 +57,23 @@ with sync_playwright() as p:
         # leave the next certificates on the MMWGH header
         pg.click('[data-sec="0"]'); pg.wait_for_timeout(300); pg.locator('button', has_text='Mariveles Mental Wellness').first.click(); pg.wait_for_timeout(300)
     step('pwd', pwd)
+    def rx():
+        pg.goto(U); pg.wait_for_timeout(400); pg.click('#newrx'); pg.wait_for_timeout(300); pg.click('.sheet [data-blank]'); pg.wait_for_timeout(500)
+        if pg.locator('button', has_text='Custom').count(): pg.locator('button', has_text='Custom').first.click(); pg.wait_for_timeout(300)
+        pg.fill('[data-f="instTop"]',''); pg.fill('[data-f="instName"]','Sample General Hospital'); pg.fill('[data-f="instAddress"]','1 Sample Street, Sample City'); pg.locator('button', has_text='No logo').first.click(); pg.wait_for_timeout(200)
+        pg.click('[data-sec="1"]'); pg.wait_for_timeout(200)
+        for k,v in (('patientName','Reyes, Ana Liza M.'),('age','34'),('address','Brgy. Poblacion, Sample City'),('allergies','None known')): pg.fill(f'[data-f="{k}"]',v)
+        pg.click('[data-sec="2"]'); pg.wait_for_timeout(200)
+        for i,(g,d,a,fr,q) in enumerate((('Sertraline','50 mg','1','every morning','30'),('Clonazepam','2 mg','½','at bedtime','15'))):
+            if i: pg.click('[data-rxadd]'); pg.wait_for_timeout(200)
+            for k,v in (('gen',g),('dose',d),('amt',a),('dur','30 days'),('qty',q)): pg.fill(f'[data-rxi="{i}"][data-rxk="{k}"]',v)
+            pg.select_option(f'[data-rxi="{i}"][data-rxk="freq"]',fr)
+        pg.click('[data-sec="4"]'); pg.wait_for_timeout(200)
+        for k,v in (('rxName','Juan S. Santos, MD'),('rxPrc','0000000'),('rxPtr','0000000'),('rxContact','0900 000 0000'),('rxS2','S2-0000'),('rxS2Exp','Jul 1, 2027')): pg.fill(f'[data-f="{k}"]',v)
+        pg.click('[data-sec="5"]'); pg.wait_for_timeout(4500); pg.evaluate("window.scrollTo(0, document.querySelector('article.cert').getBoundingClientRect().top+window.scrollY-80)"); pg.wait_for_timeout(300)
+        shot(pg,'17d-rx')
+        pg.click('[data-sec="0"]'); pg.wait_for_timeout(300); pg.locator('button', has_text='Mariveles Mental Wellness').first.click(); pg.wait_for_timeout(300)
+    step('rx', rx)
     # OPD
     pg.goto(U); pg.wait_for_timeout(300); pg.click('#newop'); shot(pg,'18-new-op'); pg.click('[data-blank]'); pg.wait_for_timeout(300)
     pg.fill('[data-f="author"]','Santos, J. MD'); pg.fill('[data-f="patient"]','Reyes, Ana Liza M.'); pg.fill('[data-f="mrn"]','26-01234'); pg.fill('[data-f="agesex"]','34/F')

@@ -95,7 +95,7 @@ th { background: var(--soft); color: var(--navy); }
 <ul>
   <li><b>Case:</b> the full initial interview and mental status examination (MSE), following the hospital's case presentation protocol. It has 29 numbered sections plus the MSE, and a genogram the app draws for you.</li>
   <li><b>Exports:</b> the case presentation protocol as a Word file, a labelled case form, and case presentation slides (PowerPoint, PDF, Keynote or Google Slides).</li>
-  <li><b>Other documents:</b> progress notes, discharge summaries, OPD notes, handover sheets, medical certificates, clinical abstracts, PWD certificates and safety plans. Each one can take data from the patient's earlier records so you do not retype it.</li>
+  <li><b>Other documents:</b> progress notes, discharge summaries, OPD notes, handover sheets, medical certificates, clinical abstracts, PWD certificates, prescriptions and safety plans. Each one can take data from the patient's earlier records so you do not retype it.</li>
 </ul>
 <h3>Where your data lives</h3>
 <p>Records are saved <b>only in the app on your device</b> (your iPad or laptop). Nothing syncs between devices. Nothing is uploaded anywhere, and the app works without internet once it has been opened once. Each change is saved as you type (the top bar says <b>Saved on this device</b>).</p>
@@ -160,6 +160,7 @@ th { background: var(--soft); color: var(--navy); }
 <tr><td><b>Handover sheet</b></td><td>The on-call list of active inpatients on one printed page.</td></tr>
 <tr><td><b>Medical certificate</b></td><td>Diagnosis, dates of care and signatures.</td></tr>
 <tr><td><b>Clinical abstract</b></td><td>For claims, referrals and transfers.</td></tr>
+<tr><td><b>Prescription</b></td><td>A5 PDF from the patient's medicines, with separate sheets for dangerous drugs.</td></tr>
 <tr><td><b>PWD certificate</b></td><td>Certificate of disability for a patient applying for a PWD ID.</td></tr>
 <tr><td><b>Safety plan</b></td><td>Six steps the patient takes home, printed in English or Filipino.</td></tr>
 </table>
@@ -297,7 +298,7 @@ th { background: var(--soft); color: var(--navy); }
 </div>
 <ol class="steps">
   <li><b>Save as:</b> PowerPoint, PDF, Keynote or Google Slides.</li>
-  <li><b>Slide design:</b> Colorful, Purple, Spheres, Unicorn or Pedia.</li>
+  <li><b>Slide design:</b> Colorful, Purple, Spheres, Unicorn, Pedia, Machines, Floral, Magnets, Energy Transformation or Electricity. Tap a picture to choose. The last five are adapted from SlidesCarnival templates (slidescarnival.com, CC BY 4.0) and carry a small credit on the closing slide; keep it.</li>
   <li><b>Text size:</b> Normal, or Large for a big room. Text grows to fill each slide.</li>
   <li><b>Title and presenter:</b> filled in from the case; edit if needed.</li>
   <li><b>Show the patient as:</b> starts on <b>Initials</b>. Full name is there for presentations within the care team only.</li>
@@ -346,6 +347,16 @@ th { background: var(--soft); color: var(--navy); }
 <p>Section A of a medical certificate, clinical abstract or PWD certificate is the <b>Header</b>. Tap <b>Mariveles Mental Wellness and General Hospital</b>, or <b>Custom</b> and type your own hospital's lines. Every line can still be changed. Under <b>Logo</b>, MMWGH's two logos are built in; another hospital can tap <b>My own logo</b> and choose an image of its logo, which stays on that device only. The header you choose is used for your next certificates and abstracts too.</p>
 <p><b>Your own header.</b> If you use your own letterhead (a clinic, for example), tap <b>Header image</b> under Logo and choose a picture of it: a scan, a photo cropped to the header, or a screenshot of your Word letterhead. It prints across the top instead of the lines. To switch between headers, set one up and tap <span class="btn">Save this header…</span> under <b>My headers</b>, give it a name, and next time tap its name to use it again. Saved headers, logos and pictures stay on that device: on a new device, add them again (a backup file carries records, not headers).</p>
 <figure><img src="img/17c-pwd.jpg" alt=""><figcaption><b>Figure 25a.</b> A PWD certificate with a custom header, in the preview.</figcaption></figure>
+<h3>Prescription</h3>
+<ol class="steps">
+  <li>Tap <span class="btn">Prescription</span> on Home and choose the patient's OPD note, discharge summary, progress note or case, or an earlier prescription to repeat it. You can also tap <span class="btn">Write a prescription from this list</span> under the medicines of a note.</li>
+  <li>In <b>Medicines</b>, compare each carried-over medicine with the chart and tap <span class="btn">I have checked this</span>. Nothing can be exported until every one is confirmed. The app adds up the quantity from the directions and writes it in numbers and words. <span class="btn">Save to my medicines</span> keeps one you prescribe often.</li>
+  <li>In <b>Prescriber</b>, fill in the name, PRC and PTR numbers and tap <span class="btn">Save this prescriber</span>. Choose whether to sign by hand or print a signature you drew. If you use Rx Generator, <span class="btn">Open file</span> brings in its backup with your profiles and templates.</li>
+  <li>In <b>Check &amp; preview</b>, fix what is listed, read every line, then tap <span class="btn">Create PDF</span>.</li>
+</ol>
+<p><b>Dangerous drugs (S2)</b> such as clonazepam, diazepam, zolpidem and methylphenidate are recognised by name. Each prints alone in three copies (original, duplicate, triplicate) with “NO REFILL” and a blank signature line, because every copy needs an original signature. The app asks for the S2 number and its validity, the patient's age and address, and warns above 30 days. For drugs that normally need the yellow form, ordinary prescriptions are allowed only until June 30, 2027 unless the Dangerous Drugs Board extends it.</p>
+<p>The checks also compare names with the written allergies, but they do not look for drug interactions or judge doses. The prescriber remains responsible.</p>
+<figure><img src="img/17d-rx.jpg" alt=""><figcaption><b>Figure 25b.</b> A prescription in the preview; the dangerous drug is on its own sheet.</figcaption></figure>
 <h3>Safety plan</h3>
 <p>Choose any record for the patient: their name, your name and the hospital's numbers are filled in, and relevant notes from the chart are shown for reference. Work through the six steps <b>with the patient</b>: warning signs, things I can do on my own, people and places that take my mind off things, people I can ask for help, professionals and crisis lines, and making my surroundings safer, plus what matters most to me. Choose the <b>printout language</b>: English or Filipino.</p>
 <figure><img src="img/16-safety.jpg" alt=""><figcaption><b>Figure 26.</b> Safety plan. The app stays in English; only the printout changes language.</figcaption></figure>
