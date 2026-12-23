@@ -62,6 +62,13 @@ const APP = [
   ['!/iPad|iPhone|Android/.test(navigator.userAgent)', '!/iPad|iPhone/.test(navigator.userAgent)'],
   ["const GUIDE_PDF = 'https://isaymotion.github.io/case-psychinterview/guide/PsychInterview-User-Guide.pdf';", ''],
   ['<p class="g-pdf">The full guide with pictures: <a href="${GUIDE_PDF}" target="_blank" rel="noopener">open the PDF</a> (needs internet).</p>', ''],
+  // Rx Generator (another app of the owner's): prescriptions keep the import, without the name
+  ["from the owner's Rx Generator (isaymotion/RXgenerator)", 'with its own checks'],
+  ["(the first twelve are the Rx Generator's own, so its templates open here)", '(the first twelve labels are used in saved medicine files: keep them)'],
+  ["/* The Rx Generator's backup file <-> prescribers and medicines here */", '/* A saved prescriber file <-> prescribers and medicines here */'],
+  ['Open a file saved from Rx Generator or from PsychInterview on another device, or save one here.', 'Open a file saved from PsychInterview on another device, or save one here.'],
+  ['>Copy from Rx Generator on this device<', '>Copy saved prescribers on this device<'],
+  [' A backup file from Rx Generator opens here with its profiles and templates.', ' They can be moved to another device with one file.'],
   // No hospital's name, logos or letterhead built in (owner's choice 2026-12-17: Apple's rule on third-party logos).
   // Residents add their own: Letterhead (case protocol), My own logo / Header image / My headers (certificates).
   [/const PROTOCOL_HEAD = \{[\s\S]*?\n\};/, "const PROTOCOL_HEAD = { lines: [], logoLeft: null, logoRight: null };   // App Store: no built-in letterhead"],
@@ -99,7 +106,8 @@ const GUIDE = {
       ['<h3>Very messy pages: ask Claude</h3>', '<h3>Visits already in a case JSON</h3>'],
       ['<p>Send the chart photos in a Claude chat and ask for the <i>case JSON</i>. Copy the reply, paste it into the Chart text box', '<p>Paste a <i>case JSON</i> (the OPD case summary format) into the Chart text box'],
       [" Photos sent to Claude leave your device, so follow your hospital's rules for patient data.", '']],
-  8: [["Tap <b>Mariveles Mental Wellness and General Hospital</b>, or <b>Custom</b> and type your own hospital's lines. Every line can still be changed. Under <b>Logo</b>, MMWGH's two logos are built in; another hospital can tap <b>My own logo</b>", "Type your hospital's lines. Under <b>Logo</b>, tap <b>My own logo</b>"]],
+  8: [['If you use Rx Generator, <span class="kbtn">Open file</span> brings in its backup with your profiles and templates.', '<span class="kbtn">Save file</span> and <span class="kbtn">Open file</span> move your prescribers and medicines to another device.'],
+      ["Tap <b>Mariveles Mental Wellness and General Hospital</b>, or <b>Custom</b> and type your own hospital's lines. Every line can still be changed. Under <b>Logo</b>, MMWGH's two logos are built in; another hospital can tap <b>My own logo</b>", "Type your hospital's lines. Under <b>Logo</b>, tap <b>My own logo</b>"]],
   12: [['On a Mac use ⌘ and ⌥ Option; on Windows use Ctrl and Alt.', 'On a Mac use ⌘ and ⌥ Option, or Ctrl and Alt on other keyboards.']],
   13: [['It works offline; the PDF with pictures needs internet.', 'It works offline.'],
        ['Only the first time, and for updates or Google export. Everything else works offline. The <b>Offline copy</b> panel at the bottom of the page shows whether the whole app is saved.', 'No. Everything works offline. Updates come through the App Store.'],
@@ -111,7 +119,7 @@ const GUIDE = {
 
 // Names that must not appear anywhere in www (comments included). "edge" in lower case is ordinary English.
 const BANNED_CS = /\bWindows\b|\bEdge\b|MMWGH/;   // 'mmwgh' in lower case is an internal code value
-const BANNED = /google play|play store|play console|android|chrome|\bclaude\b|genogram app\b|study companion|\bDSM app\b|github\.io(?!\/case-psychinterview\/privacy\.html)|start menu|address bar|microsoft|Mariveles|Makati|Central Luzon|Department of Health/i;
+const BANNED = /rx ?generator|google play|play store|play console|android|chrome|\bclaude\b|genogram app\b|study companion|\bDSM app\b|github\.io(?!\/case-psychinterview\/privacy\.html)|start menu|address bar|microsoft|Mariveles|Makati|Central Luzon|Department of Health/i;
 // "Google" is checked in the visible text: guide.js, What's new, and the app script outside the hidden Google export code
 // (lines that only run when gReady(), i.e. never inside the App Store app).
 const GOOGLE_OK = /wgoogle|gReady|gStart|gSignIn|GOOGLE_CLIENT_ID|googleusercontent|accounts\.google|vnd\.google-apps|googleapis|'google-|psyCaseApp\.google/;
