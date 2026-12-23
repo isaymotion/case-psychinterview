@@ -13,6 +13,9 @@
 const CaseSlides = (() => {
 'use strict';
 
+const CREDIT = 'Adapted from a SlidesCarnival template (slidescarnival.com), CC BY 4.0';
+const CANVA = { title:'Title Slide', content:'Content 1', section:'Section 1', quote:null, end:'Closing' };
+const CANVA_SECTIONS = [1,2,3,4].map(n=>'Section '+n), CANVA_PARTS = [1,2,3,4].map(n=>'Content '+n);
 const TEMPLATES = [
   { id:'colorful', name:'Colorful', note:'Cream background, bold color lines and dots',
     file:'templates/colorful.pptx',
@@ -73,8 +76,46 @@ const TEMPLATES = [
     partColors:['accent1','accent3','accent4','accent6'], slideNumbers:true,
     area:{ x:1.36, y:2.05, w:10.3, h:4.6 },
     titleInfo:{ x:1.36, y:6.5, w:5.6, h:0.55 }, confidential:{ x:1.36, y:7.1, w:6, h:0.3 },
-    pdf:{ backgrounds:'templates/pedia-bg/', titleFont:'body' } }
+    pdf:{ backgrounds:'templates/pedia-bg/', titleFont:'body' } },
+
+  /* Adapted from SlidesCarnival decks made in Canva: built by tools/canva_template.py (dev-tools), which gives all five the same ten layouts */
+  { id:'machines', name:'Machines', note:'Bright gears, pulleys and pipes', credit:CREDIT,
+    file:'templates/machines.pptx', palette:'light', bodyFont:'+mn-lt', headFont:'+mj-lt', titleFont:640,
+    tones:['accent1','accent3','accent4','accent2'], riskTone:'accent6', riskTones:{ Low:'accent3', Moderate:'accent4', High:'accent6' },
+    layouts:CANVA, sectionLayouts:CANVA_SECTIONS, partLayouts:CANVA_PARTS, partColors:['accent1','accent3','accent4','accent2'], slideNumbers:true, area:{ x:0.95, y:1.95, w:11.43, h:4.6 },
+    titleInfo:{ x:2.6, y:0.42, w:8.2, h:0.6, align:'ctr' }, confidential:{ x:2.6, y:6.98, w:8.2, h:0.27, align:'ctr' },
+    pdf:{ backgrounds:'templates/machines-bg/', titleFont:'body' } },
+
+  { id:'floral', name:'Floral', note:'Teal, navy and lilac with bold flowers', credit:CREDIT,
+    file:'templates/floral.pptx', palette:'light', bodyFont:'+mn-lt', headFont:'+mj-lt', titleFont:660,
+    tones:['accent1','accent2','accent3','accent4'], riskTone:'accent6', riskTones:{ Low:'accent4', Moderate:'accent6', High:'accent3' },
+    layouts:CANVA, sectionLayouts:CANVA_SECTIONS, partLayouts:CANVA_PARTS, partColors:['accent1','accent2','accent3','accent4'], slideNumbers:true, area:{ x:0.95, y:1.95, w:11.43, h:4.6 },
+    titleInfo:{ x:2.6, y:2.02, w:8.13, h:0.6, align:'ctr' }, confidential:{ x:2.6, y:2.72, w:8.13, h:0.27, align:'ctr' },
+    pdf:{ backgrounds:'templates/floral-bg/', titleFont:'body' } },
+
+  { id:'magnets', name:'Magnets', note:'Light gray with red and blue magnets', credit:CREDIT,
+    file:'templates/magnets.pptx', palette:'light', bodyFont:'+mn-lt', headFont:'+mj-lt', titleFont:'Arial Black',
+    tones:['accent2','accent1','accent3','accent6'], riskTone:'accent1', riskTones:{ Low:'accent3', Moderate:'accent4', High:'accent1' },
+    layouts:CANVA, sectionLayouts:CANVA_SECTIONS, partLayouts:CANVA_PARTS, partColors:['accent2','accent1','accent3','accent6'], slideNumbers:true, area:{ x:0.95, y:1.95, w:11.43, h:4.6 },
+    titleInfo:{ x:1.8, y:6.62, w:9.2, h:0.6, align:'ctr' }, confidential:{ x:1.8, y:7.2, w:9.2, h:0.27, align:'ctr' },
+    pdf:{ backgrounds:'templates/magnets-bg/', titleFont:'body' } },
+
+  { id:'transformation', name:'Energy Transformation', note:'Blue sky with a sunny power plant', credit:CREDIT,
+    file:'templates/transformation.pptx', palette:'light', bodyFont:'+mn-lt', headFont:'+mj-lt', titleFont:640,
+    tones:['accent1','accent2','accent5','accent3'], riskTone:'accent6', riskTones:{ Low:'accent3', Moderate:'accent4', High:'accent6' },
+    layouts:CANVA, sectionLayouts:CANVA_SECTIONS, partLayouts:CANVA_PARTS, partColors:['accent1','accent2','accent5','accent3'], slideNumbers:true, area:{ x:0.95, y:1.95, w:11.43, h:4.6 },
+    titleInfo:{ x:2.9, y:3.18, w:7.53, h:0.6, align:'ctr' }, confidential:{ x:2.9, y:3.84, w:7.53, h:0.27, align:'ctr' },
+    pdf:{ backgrounds:'templates/transformation-bg/', titleFont:'body' } },
+
+  { id:'electricity', name:'Electricity', note:'Bulbs, wires and batteries in a gold frame', credit:CREDIT,
+    file:'templates/electricity.pptx', palette:'light', bodyFont:'+mn-lt', headFont:'+mj-lt', titleFont:640,
+    tones:['accent2','accent1','accent3','accent5'], riskTone:'accent1', riskTones:{ Low:'accent3', Moderate:'accent4', High:'accent1' },
+    layouts:CANVA, sectionLayouts:CANVA_SECTIONS, partLayouts:CANVA_PARTS, partColors:['accent2','accent1','accent3','accent5'], slideNumbers:true, area:{ x:0.95, y:1.95, w:11.43, h:4.6 },
+    titleInfo:{ x:2.4, y:1.12, w:8.53, h:0.6, align:'ctr' }, confidential:{ x:2.4, y:1.8, w:8.53, h:0.27, align:'ctr' },
+    pdf:{ backgrounds:'templates/electricity-bg/', titleFont:'body' } }
 ];
+// the small picture in the design picker: the title slide's artwork
+TEMPLATES.forEach(t => { t.thumb = t.pdf.backgrounds + (t.id==='pedia' ? 'slideLayout13' : 'slideLayout1') + '.jpg'; });
 
 /* Parts of the presentation, in order. Section ids are the ones in the case template. */
 const CASE_FORMAT = [

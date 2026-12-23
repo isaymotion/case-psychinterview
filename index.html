@@ -96,6 +96,12 @@ ul.sorted li span{display:block;color:var(--ink-2);font-size:14.5px}
 .ln{display:flex;align-items:center;gap:10px}
 .ln span{width:22px;text-align:right;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .cert.splan{font-size:15.5px}
+.cert.rx{max-width:620px;padding:26px 32px;margin-left:auto;margin-right:auto}.cert.rx .rxmark{font:700 30px/1 Georgia,serif;margin:14px 0 8px}.cert.rx .rxm{margin:0 0 14px 14px}.cert.rx .rxtag{font-weight:700;color:#9E3A38;margin:0 0 12px}.cert.rx .rxtag span{display:block;font-weight:400;font-size:13px}.cert.rx .sigs{margin-top:34px}.cert.rx .rxct{text-align:center;font-size:13px;margin:4px 0 0}
+.rxsig{display:block;max-width:220px;max-height:70px;background:#fff;border-radius:6px;padding:4px}.cert .rxsig{margin:0 auto;padding:0}
+.fam{grid-template-columns:minmax(0,1fr)}.rxcard{min-width:0}.rxcard .tbl-actions{display:flex;flex-wrap:wrap;gap:8px}.rxchecks .linkbtn,.rxinfo .linkbtn{border:0;background:none;padding:4px 0;color:var(--blue);font:inherit;text-decoration:underline;cursor:pointer}.rxcard .famrow>label{min-width:0}.cert.rx .sig.empty{visibility:hidden}.pager #done{flex:none;max-width:none}
+.designs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.designs button{display:flex;flex-direction:column;align-items:center;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);padding:5px 5px 7px;font-size:14px;text-align:center;overflow:hidden}.designs button[aria-pressed="true"]{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue);font-weight:700}.designs img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:7px;margin-bottom:5px}
+.rxpad{display:block;width:100%;aspect-ratio:3/1;background:#fff;border:2px dashed var(--line);border-radius:10px;touch-action:none}
+.rxchk{margin:0 0 12px}.rxchk .btn{margin:8px 0 0;display:block}.rxchecks{margin:0 0 20px}.rxchecks ul{margin:6px 0 0;padding-left:20px}.rxchecks li{margin:4px 0}.rxchecks .linkbtn{text-align:left}.rxinfo p{margin:6px 0}.rxinfo .flagged{background:var(--risk-wash);border-left:3px solid var(--risk);padding:10px 12px;border-radius:0 8px 8px 0}
 .splan .sp-inst{text-align:center;color:#6B7785;font-size:13px;margin:0 0 4px}
 .splan h3{color:#365F91;font-size:28px;margin:6px 0 8px;letter-spacing:0}
 .splan .sp-who{text-align:center;margin:0 0 4px}
@@ -381,8 +387,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .btn.ghost:active{background:rgba(255,255,255,.12)}
 .btn.ghost .ic{width:20px;height:20px}
 .badge{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--gold);color:#1B2A3A;font:700 12px/20px var(--sans);text-align:center}
-.k-case{--k:var(--blue)} .k-pn{--k:#2F7A6B} .k-dc{--k:#7A4E7E} .k-mc{--k:#8A5A12} .k-ca{--k:#4E5A96} .k-pw{--k:#6B5B2E} .k-ho{--k:#9E3A38} .k-sp{--k:#1F7A8C} .k-op{--k:#3D7A35}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .k-pn{--k:#7FCBB9} :root:not([data-theme="light"]) .k-dc{--k:#D2A6D6} :root:not([data-theme="light"]) .k-mc{--k:#E0B66C} :root:not([data-theme="light"]) .k-ca{--k:#A9B4EA} :root:not([data-theme="light"]) .k-pw{--k:#D8C48A} :root:not([data-theme="light"]) .k-ho{--k:#E39A97} :root:not([data-theme="light"]) .k-sp{--k:#7CC7D6} :root:not([data-theme="light"]) .k-op{--k:#9BD08F} }
+.k-case{--k:var(--blue)} .k-pn{--k:#2F7A6B} .k-dc{--k:#7A4E7E} .k-mc{--k:#8A5A12} .k-ca{--k:#4E5A96} .k-pw{--k:#6B5B2E} .k-rx{--k:#8E3B6E} .k-ho{--k:#9E3A38} .k-sp{--k:#1F7A8C} .k-op{--k:#3D7A35}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .k-pn{--k:#7FCBB9} :root:not([data-theme="light"]) .k-dc{--k:#D2A6D6} :root:not([data-theme="light"]) .k-mc{--k:#E0B66C} :root:not([data-theme="light"]) .k-ca{--k:#A9B4EA} :root:not([data-theme="light"]) .k-pw{--k:#D8C48A} :root:not([data-theme="light"]) .k-rx{--k:#E6A6CB} :root:not([data-theme="light"]) .k-ho{--k:#E39A97} :root:not([data-theme="light"]) .k-sp{--k:#7CC7D6} :root:not([data-theme="light"]) .k-op{--k:#9BD08F} }
 .kic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none;color:var(--k);background:color-mix(in srgb,var(--k) 14%,transparent)}
 .home{max-width:1180px;padding:26px 20px 60px}
 .hero{margin:0 0 18px}
@@ -1042,6 +1048,7 @@ function isFilled(f, d){
     case 'grid': return !!v && Object.values(v).some(x=>str(x));
     case 'family': return famMembers(d).length>0;
     case 'labs': return labsDone(d).length>0;
+    case 'rxmeds': return rxMeds(d).length>0;
   }
   return false;
 }
@@ -1917,6 +1924,7 @@ function extText(f, d){
     case 'lines': return (Array.isArray(v)?v:[]).map(str).filter(Boolean).join('\n');
     case 'grid': return f.rows.flatMap(r=>f.cols.map(c=>{ const t=str((v||{})[r+'|'+c]); return t ? r+', '+c.toLowerCase()+': '+t : ''; })).filter(Boolean).join('\n');
     case 'family': return [...famMembers(d).map(memberLine), ...famLinksOf(d).map(l=>'Relationship: '+famLinkLine(d,l))].join('\n');
+    case 'rxmeds': return rxMeds(d).map(m=>[rxName(m), rxQty(m), rxSig(m), str(m.ind)].filter(Boolean).join('; ')).join('\n');
     case 'labs': return labsDone(d).map(x=>x.panel.name+': '+(x.text || x.rows.map(labLine).join('; '))).join('\n');
   }
   return '';
@@ -3286,9 +3294,284 @@ const OpdPDF = (() => {
     out += 'xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n'+offs.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+(objs.length+1)+' /Root '+cat+' 0 R /Info '+info+' 0 R >>\nstartxref\n'+x+'\n%%EOF\n';
     const b=new Uint8Array(out.length); for(let i=0;i<out.length;i++) b[i]=out.charCodeAt(i)&255; return b;
   }
-  return { make, wrap, tw };
+  return { make, wrap, tw, esc, norm, code };
 })();
 if (typeof module !== 'undefined') module.exports = Object.assign(module.exports||{}, { OpdPDF });
+
+/* ---------- Prescription (kind 'rx', v53), from the owner's Rx Generator (isaymotion/RXgenerator) ----------
+   Pure functions (no page access), so the preview, the PDF and the tests share them. A medicine is
+   {gen, brand, dose, form, amt, route, freq, freqTxt, max, dur, qty, ind, note, s2, check}; check = carried over, not yet confirmed.
+   Dangerous drugs (S2) go on their own sheet, one drug each, in three marked copies, always signed by hand:
+   DDB Board Regulation 1 s.2014 sec. 4 and 31; 10 s.2025; 5 s.2026 (ordinary prescriptions until 30 June 2027).
+   Lists follow the DDB's Updated Lists of Scheduled Controlled Substances as of 20 July 2026: review them when the DDB issues a new one. */
+const RX_ORDINARY_UNTIL = '2027-06-30';
+const RX_S4 = 'alprazolam bromazepam brotizolam carisoprodol chlordiazepoxide clobazam clonazepam clorazepate cloxazolam diazepam estazolam etizolam flurazepam ketazolam loprazolam lorazepam lormetazepam meprobamate methylphenobarbital midazolam nitrazepam nordazepam oxazepam oxazolam phendimetrazine phenobarbital phenobarbitone phentermine prazepam temazepam triazolam zolpidem'.split(' ');
+const RX_S2_OTHER = 'methylphenidate ketamine esketamine nalbuphine flunitrazepam pentobarbital pentazocine buprenorphine morphine oxycodone fentanyl remifentanil sufentanil alfentanil hydromorphone methadone pethidine meperidine codeine dihydrocodeine amphetamine amfetamine dexamphetamine dexamfetamine secobarbital amobarbital'.split(' ');
+const RX_S2_BRANDS = { rivotril:'clonazepam', xanor:'alprazolam', xanax:'alprazolam', valium:'diazepam', ativan:'lorazepam', stilnox:'zolpidem', dormicum:'midazolam', frisium:'clobazam', lexotan:'bromazepam', ritalin:'methylphenidate', concerta:'methylphenidate', spravato:'esketamine', duromine:'phentermine', nubain:'nalbuphine', durogesic:'fentanyl', oxycontin:'oxycodone' };
+const RX_GENERICS = ['Agomelatine','Alprazolam','Amisulpride','Amitriptyline','Aripiprazole','Asenapine','Atomoxetine','Biperiden','Brexpiprazole','Bupropion','Carbamazepine','Cariprazine','Chlorpromazine','Citalopram','Clomipramine','Clonazepam','Clozapine','Desvenlafaxine','Diazepam','Diphenhydramine','Divalproex Sodium','Donepezil','Duloxetine','Escitalopram','Fluoxetine','Flupentixol Decanoate','Fluphenazine Decanoate','Fluvoxamine','Gabapentin','Galantamine','Haloperidol','Haloperidol Decanoate','Hydroxyzine','Imipramine','Lamotrigine','Levetiracetam','Levomepromazine','Lithium Carbonate','Lorazepam','Lurasidone','Melatonin','Memantine','Methylphenidate','Midazolam','Mirtazapine','Naltrexone','Olanzapine','Oxcarbazepine','Paliperidone','Paliperidone Palmitate','Paroxetine','Phenobarbital','Pregabalin','Propranolol','Quetiapine','Risperidone','Rivastigmine','Sertraline','Sodium Valproate','Topiramate','Trazodone','Valproic Acid','Venlafaxine','Vortioxetine','Zolpidem',
+  'Acetylcysteine','Amlodipine','Amoxicillin','Amoxicillin + Clavulanic Acid','Atorvastatin','Azithromycin','Betahistine','Bisoprolol','Budesonide','Cefalexin','Cefixime','Cefuroxime','Cetirizine','Ciprofloxacin','Clarithromycin','Clindamycin','Co-trimoxazole','Dexamethasone','Diclofenac','Domperidone','Doxycycline','Esomeprazole','Ferrous Sulfate','Fluconazole','Folic Acid','Gliclazide','Hydrocortisone','Hyoscine N-butylbromide','Ibuprofen','Ketorolac','Lactulose','Levocetirizine','Levofloxacin','Levothyroxine','Loperamide','Loratadine','Losartan','Mefenamic Acid','Metformin','Metoprolol','Metronidazole','Montelukast','Naproxen','Omeprazole','Ondansetron','Oral Rehydration Salts','Pantoprazole','Paracetamol','Prednisone','Salbutamol','Simvastatin','Thiamine','Tramadol','Tranexamic Acid','Vitamin B Complex','Vitamin C','Zinc Sulfate'];
+const RX_FORMS = ['tablet','capsule','mL','ampule','vial','prefilled syringe','sachet','tube','bottle','patch','box','piece'];
+const RX_ROUTES = { Oral:['Take','by mouth'], Sublingual:['Dissolve','under the tongue'], IM:['Give','by injection into the muscle (IM)'], IV:['Give','into the vein (IV)'], SC:['Inject','under the skin (SC)'], Topical:['Apply','to the skin'], Ophthalmic:['Put','in the eye'], Otic:['Put','in the ear'], Nasal:['Use','in the nose'], Inhalation:['Inhale',''], Rectal:['Insert','into the rectum'], Vaginal:['Insert','into the vagina'], Other:['Use',''] };
+/* label (the first twelve are the Rx Generator's own, so its templates open here): [words on the prescription, times a day, or one dose every N days] */
+const RX_FREQ = {
+  'once daily':['once a day',1], 'twice daily (BID)':['twice a day',2], 'three times a day (TID)':['three times a day',3], 'four times a day (QID)':['four times a day',4],
+  'every 4 hours':['every 4 hours',6], 'every 6 hours':['every 6 hours',4], 'every 8 hours':['every 8 hours',3], 'every 12 hours':['every 12 hours',2],
+  'at bedtime':['at bedtime',1], 'once a week':['once a week',0,7], 'as needed (PRN)':['as needed',0], 'single dose (STAT)':['now, as a single dose',0],
+  'every morning':['every morning',1], 'every other day':['every other day',0,2], 'every 2 weeks':['every 2 weeks',0,14], 'every 4 weeks':['every 4 weeks',0,28], 'Written out':['',0]
+};
+const rxPlural = (u, n) => n>1 && u!=='mL' ? (/(x|ch)$/.test(u) ? u+'es' : u+'s') : u;
+const rxNum = s => { s=str(s); const m=s.match(/^(\d+)?\s*½$/); if(m) return (+m[1]||0)+0.5; const f=s.match(/^(\d+)\/(\d+)$/); if(f) return +f[2] ? f[1]/f[2] : null; return /^(\d+(\.\d+)?|\.\d+)$/.test(s) ? parseFloat(s) : null; };
+/* "1" -> 1 tablet; "5 mL", "2 drops" as typed. n is set only when the amount is counted in the dispensed form */
+function rxAmount(m){
+  const s=str(m.amt), form=str(m.form)||'tablet', n=rxNum(s);
+  if(n!=null) return { text:s+' '+rxPlural(form,n), n };
+  const p=s.match(/^([\d.½\/]+)\s*([a-z]+)\.?$/i), k=p && rxNum(p[1]);
+  return { text:s, n: p && k!=null && p[2].toLowerCase().slice(0,3)===form.toLowerCase().slice(0,3) ? k : null };
+}
+function rxDays(s){ const m=str(s).toLowerCase().match(/^(\d+)\s*(d|day|days|w|wk|wks|week|weeks|mo|month|months)?$/); if(!m) return null; const u=m[2]||'d'; return +m[1]*(u[0]==='w'?7:u[0]==='m'?30:1); }
+const rxDur = s => /^\d+$/.test(str(s)) ? str(s)+(str(s)==='1'?' day':' days') : str(s);
+/* How many the directions add up to, or null when that cannot be worked out */
+function rxNeed(m){
+  const f=RX_FREQ[m.freq], a=rxAmount(m).n, days=rxDays(m.dur); if(!f || a==null || !days) return null;
+  const doses = f[1] ? f[1]*days : f[2] ? Math.ceil(days/f[2]) : 0; return doses ? Math.ceil(doses*a - 1e-9) : null;
+}
+function rxSig(m){
+  if(m.freq==='Written out') return [endDot(m.freqTxt), endDot(m.note)].filter(Boolean).join(' ');
+  const r=RX_ROUTES[m.route]||RX_ROUTES.Other, f=(RX_FREQ[m.freq]||[str(m.freq)])[0], prn=m.freq==='as needed (PRN)';
+  let s=[r[0], rxAmount(m).text, r[1], f].filter(Boolean).join(' ');
+  if(prn && str(m.ind)) s+=' for '+lc(str(m.ind));
+  if(prn && str(m.max)) s+=', no more than '+str(m.max)+' a day';
+  if(str(m.dur)) s+=(prn?', for up to ':' for ')+rxDur(m.dur);
+  return [endDot(s), endDot(m.note)].filter(Boolean).join(' ');
+}
+const RX_ONES='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '), RX_TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+function rxWords(n){
+  if(n<20) return RX_ONES[n]; if(n<100) return RX_TENS[Math.floor(n/10)]+(n%10?'-'+RX_ONES[n%10]:'');
+  if(n<1000) return RX_ONES[Math.floor(n/100)]+' hundred'+(n%100?' '+rxWords(n%100):'');
+  return rxWords(Math.floor(n/1000))+' thousand'+(n%1000?' '+rxWords(n%1000):'');
+}
+const rxQtyN = m => /^\d{1,4}$/.test(str(m.qty)) && +str(m.qty)>0 ? +str(m.qty) : null;
+const rxQty = m => { const n=rxQtyN(m); return n ? `#${n} (${rxWords(n)}) ${rxPlural(str(m.form)||'tablet', n)}` : ''; };
+const rxName = m => [str(m.gen), str(m.dose), /^(tablet|capsule|patch|ampule|vial|sachet|prefilled syringe)$/.test(m.form) ? m.form : ''].filter(Boolean).join(' ') + (str(m.brand) ? ` (${str(m.brand)})` : '');
+/* null, or { drug, s4 } : s4 = DDB Schedule 4 */
+function rxS2(m){
+  const w=(str(m.gen)+' '+str(m.brand)).toLowerCase().split(/[^a-z]+/).filter(Boolean).map(x=>RX_S2_BRANDS[x]||x);
+  const four=w.find(x=>RX_S4.includes(x)), other=w.find(x=>RX_S2_OTHER.includes(x));
+  return other ? {drug:other, s4:false} : four ? {drug:four, s4:true} : m.s2 ? {drug:str(m.gen).toLowerCase(), s4:false, manual:true} : null;
+}
+const rxMeds = d => (Array.isArray(d.rxMeds)?d.rxMeds:[]).filter(m=>m && ['gen','brand','dose','amt','qty','freqTxt'].some(k=>str(m[k])));
+const rxISO = s => { const t=new Date(str(s)); return str(s) && !isNaN(t) ? t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0') : ''; };
+const RX_ALLERGY = [
+  [/penicil+in/i, /\b(amoxicillin|ampicillin|cloxacillin|oxacillin|piperacillin|sultamicillin|penicillin)\b/i, 'a penicillin'],
+  [/cephalosporin|\bcef/i, /\bcef[a-z]+/i, 'a cephalosporin'],
+  [/sul(f|ph)a/i, /\b(co-?trimoxazole|sulfa[a-z]*|silver sulfadiazine)\b/i, 'a sulfonamide'],
+  [/nsaid|aspirin/i, /\b(ibuprofen|naproxen|mefenamic|diclofenac|ketorolac|celecoxib|etoricoxib|meloxicam|aspirin|ketoprofen|indomethacin)\b/i, 'an NSAID']
+];
+/* stop = cannot be issued like this; look = read before signing. Each item is {t, sec, i?} (sec = section id, i = medicine index) */
+function rxCheck(d, opts){
+  opts=opts||{}; const stop=[], look=[], S=(t,sec,i)=>stop.push({t,sec,i}), L=(t,sec,i)=>look.push({t,sec,i});
+  const all=Array.isArray(d.rxMeds)?d.rxMeds:[], meds=rxMeds(d), date=rxISO(d.rxDate), anyS2=meds.some(rxS2);
+  if(!str(d.patientName)) S('Patient name is missing.','rxPt');
+  if(!date) S('The date is missing or cannot be read. Write it like Dec 23, 2026.','rxPt');
+  if(!meds.length) S('No medicine yet.','rxRx');
+  const allergy=str(d.allergies), none=/^(nkda|nka|none|no known|wala|denies)/i.test(allergy);
+  if(!allergy) L('Allergies are blank. Ask, then write them or “None known”.','rxPt');
+  const seen={};
+  meds.forEach(m=>{
+    const i=all.indexOf(m), n=str(m.gen)||'Medicine '+(i+1), c=rxS2(m), need=rxNeed(m), q=rxQtyN(m), days=rxDays(m.dur);
+    if(m.check) S(`${n}: carried over, not yet confirmed. Compare it with the chart, then tap “I have checked this”.`,'rxRx',i);
+    if(!str(m.gen)) S(`Medicine ${i+1}: the generic name is required by the Generics Act.`,'rxRx',i);
+    if(!q) S(`${n}: the quantity must be a whole number.`,'rxRx',i);
+    if(m.freq==='Written out' ? !str(m.freqTxt) : !str(m.amt) || !m.freq) S(`${n}: the directions are incomplete.`,'rxRx',i);
+    if(!str(m.dose)) (c?S:L)(`${n}: the strength is blank.`,'rxRx',i);
+    if(['gen','brand','dose','amt','freqTxt','max','dur','ind','note'].some(k=>rxUnprintable(m[k]))) S(`${n}: has a character the PDF cannot print. Retype it with ordinary letters and numbers.`,'rxRx',i);
+    if(!c && !days && !str(m.dur) && !['Written out','single dose (STAT)'].includes(m.freq)) L(`${n}: it does not say for how long.`,'rxRx',i);
+    if(need && q && need!==q) L(`${n}: the quantity is ${q}, but the directions add up to ${need}.`,'rxRx',i);
+    const all3=[m.dose,m.amt,m.freqTxt,m.max].map(str).join(' ');
+    if(/\d\.0+(?!\d)/.test(all3) || /(^|[^\d])\.\d/.test(all3)) L(`${n}: write 1 mg, not 1.0 mg, and 0.5 mg, not .5 mg. A missed decimal point gives ten times the dose.`,'rxRx',i);
+    if(m.freq==='as needed (PRN)' && (!str(m.ind) || !str(m.max))) (c?S:L)(`${n}: “as needed” should say what for and the most per day.${c?' For dangerous drugs the DDB does not accept directions such as “as required” alone.':''}`,'rxRx',i);
+    const key=str(m.gen).toLowerCase(); if(key){ if(seen[key]) L(`${n} is listed twice.`,'rxRx',i); seen[key]=1; }
+    if(allergy && !none){
+      const drug=str(m.gen)+' '+str(m.brand), hit=allergy.toLowerCase().split(/[^a-z]+/).find(w=>w.length>4 && !/^(allerg|reaction|known|rash|hives|swelling|penicil)/.test(w) && drug.toLowerCase().includes(w)), cls=RX_ALLERGY.find(([a,b])=>a.test(allergy)&&b.test(drug));
+      if(hit||cls) L(`${n}: the patient's allergies say “${allergy}”${cls?`, and this is ${cls[2]}`:''}.`,'rxRx',i);
+    }
+    if(c){
+      if(!days) L(`${n}: write for how many days. A dangerous drug prescription covers up to 30 days.`,'rxRx',i);
+      else if(days>30 && !(c.s4 && days<=60 && /epilep|seizure|convuls|dystoni/i.test(str(m.ind)))) L(`${n}: ${days} days. The DDB limit is 30 days on one prescription (60 for Schedule 4 drugs in epilepsy or dystonia; write the indication).`,'rxRx',i);
+      if(!(c.s4 && ['Oral','Sublingual'].includes(m.route)) && c.drug!=='esketamine'){
+        if(date>RX_ORDINARY_UNTIL) L(`${n}: the permission to use ordinary prescriptions for this drug ended on June 30, 2027. Use the DOH yellow form unless the DDB has extended it.`,'rxRx',i);
+        else L(`${n}: allowed on an ordinary prescription only until June 30, 2027 (DDB Board Regulation 5, s. 2026). Some pharmacies may still ask for the yellow form.`,'rxRx',i);
+      }
+    }
+  });
+  if(!str(d.rxName)) S('The prescriber\'s name is missing.','rxDoc');
+  if(!str(d.rxPrc)) S('The PRC license number is missing.','rxDoc');
+  if(!str(d.rxPtr)) (anyS2?S:L)('The PTR number is missing.','rxDoc');
+  if(anyS2){
+    if(!str(d.rxS2)) S('A dangerous drug needs a prescriber with an S2 license. Enter the number, or have a licensed physician prescribe it.','rxDoc');
+    if(!str(d.rxS2Exp)) S('Dangerous drug: write until when the S2 license is valid.','rxDoc');
+    else if(rxISO(d.rxS2Exp) && date && rxISO(d.rxS2Exp)<date) S('The S2 license expired before the date of this prescription.','rxDoc');
+    if(!str(d.rxContact)) S('Dangerous drug: the prescriber\'s phone or email is required.','rxDoc');
+    if(!str(d.instAddress) && d.logo!=='Header image') S('Dangerous drug: the prescriber\'s business address is required (Header).','rxHead');
+    if(!str(d.age)) S('Dangerous drug: the patient\'s age is required.','rxPt');
+    if(!str(d.address)) S('Dangerous drug: the patient\'s complete address is required.','rxPt');
+  }
+  if(d.sigUse==='Print my saved signature' && opts.hasSig===false) S('No signature is saved for this prescriber. Draw one, or choose to sign by hand.','rxDoc');
+  return {stop, look};
+}
+const RX_COPIES = [['ORIGINAL','pharmacy'],['DUPLICATE','patient'],['TRIPLICATE','prescriber']];
+/* What goes on which sheet: ordinary medicines together, each dangerous drug alone (printed three times) */
+function rxSheets(d){
+  const meds=rxMeds(d), out=[], std=meds.filter(m=>!rxS2(m));
+  if(std.length || !meds.length) out.push({s2:false, meds:std});
+  meds.filter(rxS2).forEach(m=>out.push({s2:true, meds:[m]}));
+  return out;
+}
+/* A row of a medicines table -> a medicine. Only what is unmistakable is split up; everything else is kept word for word in the directions */
+function rxFromRow(r, kind){
+  const name=str(r[0]), UNIT='(?:mg|mcg|µg|g|mL|IU|units?)', re=new RegExp('\\d[\\d.,]*\\s*'+UNIT+'(?:\\s*\\/\\s*\\d*\\.?\\d*\\s*'+UNIT+')?(?![a-z])','i');
+  const forms=[[/\btab(let)?s?\b/i,'tablet'],[/\bcap(sule)?s?\b/i,'capsule'],[/\bamp(ule|oule)?s?\b/i,'ampule'],[/\bvials?\b/i,'vial'],[/\b(syrup|solution|suspension|drops)\b/i,'mL'],[/\bpatch(es)?\b/i,'patch']];
+  const str1=name.match(re), form=forms.find(([x])=>x.test(name)||x.test(str(r[1])+' '+str(r[2])));
+  const br=name.match(/\(([^)\d]+)\)/);
+  let gen=name.replace(/\([^)]*\)/g,' '); if(str1) gen=gen.replace(str1[0],' '); forms.forEach(([x])=>{ gen=gen.replace(x,' '); });
+  const m={ gen:gen.replace(/\[check\]/gi,' ').replace(/[,;]+\s*$/,'').replace(/\s+/g,' ').trim(), brand:br&&!/check/i.test(br[1])?br[1].trim():'', dose:str1?str1[0]:'', form:form?form[1]:'tablet', amt:'', route:/decanoate|palmitate|\bIM\b/.test(name+' '+str(r[1])+' '+str(r[2]))?'IM':'Oral', freq:'Written out', freqTxt:'', dur:'', qty:'', ind:'', note:'', check:true };
+  let sig=str(kind==='op' ? r[2] : r[1]); if(kind==='op' && !m.dose) m.dose=str(r[1]);
+  if(kind==='op'){ const q=str(r[3]).match(/#\s*(\d+)/); if(q) m.qty=q[1]; }
+  sig=sig.replace(/\[check\]/gi,'').trim();
+  const p=sig.match(/^([\d.½\/]+)\s*(tab(?:let)?s?|cap(?:sule)?s?)\.?\s*(?:by mouth|po|orally)?\s*,?\s*(.*)$/i);
+  const F=[[/^(once (a day|daily)|daily|every day)$/i,'once daily'],[/^(twice (a day|daily)|2x a day|bid)$/i,'twice daily (BID)'],[/^((three times|3x) a day|three times daily|tid)$/i,'three times a day (TID)'],[/^(at bedtime( \(once a day\))?|every bedtime|at night|hs|qhs)$/i,'at bedtime'],[/^(every morning|in the morning)$/i,'every morning'],[/^every (4|6|8|12) hours$/i,null]];
+  const f=p && rxNum(p[1])!=null && F.find(([x])=>x.test(p[3].replace(/\.$/,'')));
+  if(f){ m.amt=p[1]; m.freq=f[1]||p[3].toLowerCase().replace(/\.$/,''); } else m.freqTxt=sig;
+  return m;
+}
+const RX_STOPPED = /\b(stop(ped)?|discontinue[d]?|d\/c|held|hold|withdrawn)\b/i;
+function rxFromSource(src, kind, now, last){
+  last=last||{}; const d={ rxDate:shortDate(now), ...headDefaults(last), rxMeds:[], sigUse:last.rxSigUse||'Sign by hand after printing' }; let left=0;
+  if(src){
+    if(kind==='rx'||kind==='ca'||kind==='mc'||kind==='pw'){ ['patientName','mrn','age','sex','address','weight','allergies'].forEach(k=>{ if(str(src[k])) d[k]=src[k]; }); }
+    else { const pt=splitPatient(src.patient); d.patientName=pt.name; d.mrn=str(src.mrn)||pt.mrn; Object.assign(d, splitAgeSex(src.agesex)); ['address','allergies'].forEach(k=>{ if(str(src[k])) d[k]=src[k]; }); }
+    if(kind==='rx'){ d.rxMeds=rxMeds(src).map(m=>({...m, check:true})); d.followup=''; }
+    else { const rows=(kind==='dc'?src.dcMeds:kind==='ca'?src.dischargeMeds:src.meds)||[];
+      rows.filter(r=>Array.isArray(r)&&str(r[0])).forEach(r=>{ if((kind==='pn'||kind==='dc'||kind==='op') && RX_STOPPED.test(kind==='op'?str(r[2])+' '+str(r[3]):str(r[2]))) left++; else d.rxMeds.push(rxFromRow(r,kind)); }); }
+    if(kind==='op' && str(src.nextFu)) d.followup='Follow-up: '+str(src.nextFu);
+  }
+  const docs=last.rxDocs||[], want=[src&&src.rxName, last.rxActive, src&&src.attending, src&&src.author, src&&src.interviewer].map(str).filter(Boolean);
+  let p=null; for(const n of want){ p=docs.find(x=>normName(x.name)===normName(n)); if(p) break; }
+  if(p) rxUseDoc(d,p); else { const n=str(src&&src.attending)||str(src&&(src.author||src.interviewer)); if(n) d.rxName=n; }
+  const k=normName(d.rxName); if(k){ if(!str(d.rxPrc) && (last.lic||{})[k]) d.rxPrc=last.lic[k]; if(!str(d.rxPtr) && (last.ptr||{})[k]) d.rxPtr=last.ptr[k]; }
+  return { data:d, left };
+}
+const RX_DOC_KEYS = [['rxName','name'],['rxPrc','prc'],['rxPtr','ptr'],['rxS2','s2'],['rxS2Exp','s2exp'],['rxContact','contact'],['rxHours','hours']];
+const rxUseDoc = (d,p) => RX_DOC_KEYS.forEach(([f,k])=>{ d[f]=str(p[k]); });
+/* The Rx Generator's backup file <-> prescribers and medicines here */
+function rxGenRead(j){
+  if(!j || j.app!=='rx-generator' || !j.profiles || !Array.isArray(j.profiles.list)) return null;
+  const cut=(v,n)=>String(v==null?'':v).trim().slice(0,n), png=v=>/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(v||'') && v.length<600000 ? v : '';
+  const docs=j.profiles.list.filter(p=>p&&cut(p.name,90)).map(p=>({ name:cut(p.name,90), prc:cut(p.prc,40), ptr:cut(p.ptr,40), s2:cut(p.s2,40), s2exp:cut(p.s2exp,40), contact:cut(p.contact,90), hours:cut(p.hours,90), sig:png(p.sig), clinic:cut(p.clinic,120), addr:cut(p.addr,200) }));
+  const tpl=(Array.isArray(j.templates)?j.templates:[]).filter(t=>t&&t.med&&cut(t.med.gen,120)).slice(0,200).map(t=>{ const m={}; ['gen','brand','dose','qty','route','freq','dur','ind','note','amt','max','freqTxt'].forEach(k=>m[k]=cut(t.med[k],300));
+    m.form=cut(t.med.unit||t.med.form,30).replace(/\((s|es)\)$/,''); if(!RX_FORMS.includes(m.form)) m.form='tablet'; if(!RX_ROUTES[m.route]) m.route='Oral'; if(!RX_FREQ[m.freq]) m.freq='once daily'; return { label:cut(t.label,80)||m.gen, m }; });
+  return { docs, tpl };
+}
+function rxGenWrite(last, now){
+  const list=(last.rxDocs||[]).map((p,i)=>({ id:'p'+i, name:p.name, prc:p.prc, ptr:p.ptr, s2:p.s2, s2exp:p.s2exp, contact:p.contact, hours:p.hours, clinic:p.clinic||'', addr:p.addr||'', sig:p.sig||'' }));
+  return { app:'rx-generator', version:1, exported:now.toISOString(), profiles:{ list, active:list.length?'p0':'' },
+    templates:(last.rxTpl||[]).map((t,i)=>({ id:'t'+i, label:t.label, med:{ ...t.m, unit:t.m.form==='mL'?'mL':t.m.form==='box'?'box(es)':t.m.form+'(s)' } })) };
+}
+const RX_SECTIONS = [
+  { id:'rxHead', num:'A', title:'Header', head:true, note:'Shared with certificates and abstracts, and remembered on this device.', fields:headFields() },
+  { id:'rxPt', num:'1', title:'Patient', fields:[
+    {t:'text', id:'patientName', label:'Patient name'},
+    {t:'text', id:'mrn', label:'Hospital no. / MRN', hint:'Not printed. It keeps this prescription with the patient\'s other records.'},
+    {t:'text', id:'rxDate', label:'Date', hint:'For example: Dec 23, 2026.'},
+    {t:'text', id:'age', label:'Age', hint:'Required for dangerous drugs.'},
+    {t:'radio', id:'sex', label:'Sex', o:['Male','Female']},
+    {t:'text', id:'weight', label:'Weight (kg)', opt:true},
+    {t:'text', id:'address', label:'Address', hint:'Complete address. Required for dangerous drugs.'},
+    {t:'text', id:'allergies', label:'Allergies', hint:'Printed on the prescription. Write “None known” if you asked and there are none.'}
+  ]},
+  { id:'rxRx', num:'2', title:'Medicines', fields:[ {t:'rxmeds', id:'rxMeds', label:'Medicines'} ]},
+  { id:'rxFu', num:'3', title:'Follow-up & advice', fields:[ {t:'area', id:'followup', label:'Follow-up or advice (optional)', opt:true, hint:'Printed below the medicines.'} ]},
+  { id:'rxDoc', num:'4', title:'Prescriber', note:'The physician who signs. Save each prescriber once, then switch in one tap.', fields:[
+    {t:'text', id:'rxName', label:'Prescriber', hint:'Full name as signed, e.g., Juan S. Santos, MD.'},
+    {t:'text', id:'rxPrc', label:'PRC Lic. No.'},
+    {t:'text', id:'rxPtr', label:'PTR No.'},
+    {t:'text', id:'rxContact', label:'Phone or email', hint:'Required for dangerous drugs.'},
+    {t:'text', id:'rxHours', label:'Clinic hours (optional)', opt:true},
+    {t:'text', id:'rxS2', label:'S2 Lic. No.', opt:true, hint:'Printed on dangerous drug sheets only.'},
+    {t:'text', id:'rxS2Exp', label:'S2 license valid until', opt:true, hint:'For example: Jul 7, 2027.'},
+    {t:'radio', id:'sigUse', label:'Signature', o:['Sign by hand after printing','Print my saved signature'], hint:'Dangerous drug sheets always leave the line blank: each copy needs an original signature.'}
+  ]},
+  { id:'rxPreview', num:'5', title:'Check & preview', preview:true, note:'Read every line as the pharmacist will. These checks are an aid: they do not look for drug interactions or judge doses.', fields:[] }
+];
+SCHEMAS.rx = { sections:RX_SECTIONS, title:'Prescription', name:'Prescription', file:'Prescription' };
+const rxUnprintable = s => [...str(s)].some(c=>c!=='?' && OpdPDF.norm(c)===c && OpdPDF.code(c)===63);
+
+/* The prescription as an A5 PDF. img = {left, right, head, sig}, each {jpg (binary string), w, h} */
+const RxPDF = (() => {
+  const PW=419.53, PH=595.28, M=32, W=PW-2*M, BODY_END=PH-128, INK='0.08 0.12 0.2', GREY='0.35 0.35 0.35';
+  function make(d, img){
+    img=img||{}; const pages=[]; let ops, y;
+    const txt=(s,x,yy,fs,o={})=>{ s=OpdPDF.norm(s); const w=OpdPDF.tw(s,!!o.b,fs), X=o.c?x-w/2:o.r?x-w:x; ops.push(`BT ${o.grey?GREY:INK} rg /${o.b?'F2':o.i?'F3':'F1'} ${fs} Tf ${X.toFixed(2)} ${(PH-yy).toFixed(2)} Td (${OpdPDF.esc(s)}) Tj ET`); return w; };
+    const rule=(yy,wd=0.8,x1=M,x2=PW-M)=>ops.push(`${INK} RG ${wd} w ${x1.toFixed(2)} ${(PH-yy).toFixed(2)} m ${x2.toFixed(2)} ${(PH-yy).toFixed(2)} l S`);
+    const pic=(k,x,yy,w,h)=>ops.push(`q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${x.toFixed(2)} ${(PH-yy-h).toFixed(2)} cm /I${k} Do Q`);
+    const wrap=(s,width,fs,b)=>OpdPDF.wrap([{text:str(s)}], width, {fs, b}).map(L=>L.map(p=>p.text).join('').trim());
+    const flow=(s,x,width,fs,lh,o)=>wrap(s,width,fs,o&&o.b).forEach(l=>{ txt(l,x,y,fs,o); y+=lh; });
+    function start(sh, copy){
+      ops=[]; pages.push(ops); y=30;
+      if(copy){ txt(`${copy[0]} (${copy[1]} copy)`, PW-M, 20, 8.5, {b:true, r:true}); txt('DANGEROUS DRUG · NO REFILL', M, 20, 8.5, {b:true}); y=36; }
+      if(img.head){ const k=Math.min(W/img.head.w, 74/img.head.h), w=img.head.w*k, h=img.head.h*k; pic('head',(PW-w)/2,y-6,w,h); y+=h+4; }
+      else {
+        const lines=[[str(d.instTop),8],[str(d.instName)||str(d.rxName),12.5,true],[str(d.instName)?str(d.instDept):'',9],[str(d.instAddress),8.5]].filter(l=>l[0]), y0=y, side=img.left||img.right?92:0;
+        y+=4; lines.forEach(([s,fs,b])=>wrap(s,W-side,fs,b).forEach(l=>{ txt(l,PW/2,y,fs,{b,c:true}); y+=fs*1.28; }));
+        [['left',M],['right',PW-M-40]].forEach(([k,x])=>{ const I=img[k]; if(!I) return; const z=40/Math.max(I.w,I.h); pic(k, x+(40-I.w*z)/2, y0-8, I.w*z, I.h*z); });
+        if(side) y=Math.max(y,y0+38);
+      }
+      const ct=[str(d.rxContact), str(d.rxHours)].filter(Boolean).join('  ·  '); if(ct){ y+=2; wrap(ct,W,8.5).forEach(l=>{ txt(l,PW/2,y,8.5,{c:true}); y+=11; }); }
+      rule(y,1.3); y+=16;
+      const kv=(k,v,x,width)=>{ const w=txt(k,x,y,9.5,{b:true})+4, L=wrap(v,width-w,9.5); L.forEach((l,i)=>txt(l,x+w,y+i*12,9.5)); return Math.max(1,L.length)*12; };
+      const right=PW-M-112;
+      let h=Math.max(kv('Patient:',d.patientName,M,right-M-8), kv('Date:',d.rxDate,right,112)); y+=h+2;
+      h=kv('Age / sex:',[str(d.age),str(d.sex)].filter(Boolean).join(' / '),M,right-M-8); if(str(d.weight)) kv('Weight:',/^[\d.]+$/.test(str(d.weight))?str(d.weight)+' kg':d.weight,right,112); y+=h+2;
+      if(str(d.address)) y+=kv('Address:',d.address,M,W)+2;
+      if(str(d.allergies)) y+=kv('Allergies:',d.allergies,M,W)+2;
+      rule(y-4,0.5); y+=22; txt('Rx',M,y,24,{b:true}); y+=20;
+    }
+    function sign(sh){
+      const x=PW-M-168, yy=PH-74, s2=sh.s2;
+      if(!s2 && d.sigUse==='Print my saved signature' && img.sig){ const k=Math.min(150/img.sig.w, 44/img.sig.h), w=img.sig.w*k, h=img.sig.h*k; pic('sig',x+(168-w)/2,yy-h-1,w,h); }
+      rule(yy,0.8,x,PW-M); let q=yy+11; wrap(d.rxName,168,9.5,true).slice(0,2).forEach(l=>{ txt(l,x,q,9.5,{b:true}); q+=11; });
+      [['PRC Lic. No. ',d.rxPrc],['PTR No. ',d.rxPtr],...(s2?[['S2 Lic. No. ',str(d.rxS2)+(str(d.rxS2Exp)?' (valid until '+str(d.rxS2Exp)+')':'')]]:[])].forEach(([k,v])=>{ if(str(v)){ txt(k+str(v),x,q,8.3); q+=10; } });
+    }
+    const sheets=rxSheets(d);
+    sheets.forEach((sh,si)=>(sh.s2?RX_COPIES:[null]).forEach(copy=>{
+      start(sh,copy); const first=pages.length-1;
+      const next=()=>{ txt('Continued on the next page', M, BODY_END+8, 8, {i:true, grey:true}); sign(sh); start(sh,copy); };
+      sh.meds.forEach((m,i)=>{
+        const L=[...wrap(`${sh.meds.length>1?(i+1)+'. ':''}${rxName(m)}`,W,11.5,true).map(t=>[t,M,11.5,14.5,{b:true}]), ...wrap(rxQty(m),W-14,10.5,true).map(t=>[t,M+14,10.5,13.5,{b:true}]),
+          ...wrap('Sig: '+rxSig(m),W-14,10.5).map(t=>[t,M+14,10.5,13.5,{}]), ...(str(m.ind)&&m.freq!=='as needed (PRN)'?wrap('For: '+str(m.ind),W-14,9.3).map(t=>[t,M+14,9.3,12,{i:true}]):[])];
+        const H=L.reduce((a,l)=>a+l[3],0); if(i && y+H>BODY_END) next();
+        L.forEach(l=>{ if(y>BODY_END) next(); txt(l[0],l[1],y,l[2],l[4]); y+=l[3]; }); y+=8;
+      });
+      if(y+10>BODY_END) next();
+      txt('*** nothing follows ***',PW/2,y,8,{c:true,grey:true}); y+=16;
+      if(str(d.followup) && si===0) str(d.followup).split(/\n+/).forEach(t=>wrap(t,W,9.5).forEach(l=>{ if(y>BODY_END) next(); txt(l,M,y,9.5); y+=12; }));
+      sign(sh);
+      const n=pages.length-first; if(n>1) for(let k=0;k<n;k++){ ops=pages[first+k]; txt(`Page ${k+1} of ${n}`,M,PH-22,8,{grey:true}); }
+    }));
+    // write the file
+    const objs=[], add=s=>{ objs.push(s); return objs.length; }; add(''); add('');
+    const f=['Helvetica','Helvetica-Bold','Helvetica-Oblique'].map(n=>add(`<< /Type /Font /Subtype /Type1 /BaseFont /${n} /Encoding /WinAnsiEncoding >>`));
+    const xo=Object.entries(img).filter(([,I])=>I).map(([k,I])=>`/I${k} ${add(`<< /Type /XObject /Subtype /Image /Width ${I.w} /Height ${I.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${I.jpg.length} >>\nstream\n${I.jpg}\nendstream`)} 0 R`).join(' ');
+    const kids=pages.map(o=>{ const s=o.join('\n'), c=add(`<< /Length ${s.length} >>\nstream\n${s}\nendstream`); return add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 ${f[0]} 0 R /F2 ${f[1]} 0 R /F3 ${f[2]} 0 R >>${xo?` /XObject << ${xo} >>`:''} >> /Contents ${c} 0 R >>`); });
+    objs[0]='<< /Type /Catalog /Pages 2 0 R >>'; objs[1]=`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`;
+    const info=add('<< /Title (Prescription) /Producer (PsychInterview) >>');
+    let out='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n'; const offs=[]; objs.forEach((o,i)=>{ offs.push(out.length); out+=`${i+1} 0 obj\n${o}\nendobj\n`; });
+    const x=out.length; out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n${offs.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<< /Size ${objs.length+1} /Root 1 0 R /Info ${info} 0 R >>\nstartxref\n${x}\n%%EOF\n`;
+    const b=new Uint8Array(out.length); for(let i=0;i<out.length;i++) b[i]=out.charCodeAt(i)&255; return b;
+  }
+  return { make };
+})();
+if (typeof module !== 'undefined') module.exports = Object.assign(module.exports||{}, { rxCheck, rxSig, rxNeed, rxFromRow, rxS2, rxQty, RxPDF });
 
 /* ---------- Google Docs and Slides export: the app's Google sign-in key (an OAuth client ID, which is not a secret).
    Leave it empty to hide the Google buttons. ---------- */
@@ -4311,7 +4594,7 @@ const DocxImport = (() => {
 /* ---------- App ---------- */
 (function(){
   const KEY='psyCaseApp.v1';
-  const VERSION='December 18, 2026';
+  const VERSION='December 23, 2026';
   const $ = (s,el=document)=>el.querySelector(s);
   const h = s => String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const FIELDS = {}; Object.keys(SCHEMAS).forEach(k=>FIELDS[k]={});
@@ -4530,7 +4813,7 @@ const DocxImport = (() => {
   const when = t => new Date(t).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'});
   const progress = rec => SECS(rec).filter(s=>sectionStarted(s,rec.data)).length;
   const recTitle = rec => rec.kind==='ho' ? ((str(rec.data.unit)||'On-call handover')+', '+(rec.data.rows||[]).length+' patient'+((rec.data.rows||[]).length===1?'':'s')) : str(rec.data.patient) || str(rec.data.patientName) || ('Untitled '+SCHEMAS[rec.kind].name.toLowerCase().replace(/^pwd\b/,'PWD'));
-  const recKind = rec => rec.kind==='pn' ? ('Progress note'+(str(rec.data.hday)?', hospital day '+str(rec.data.hday):'')) : rec.kind==='dc' ? ('Discharge summary'+(str(rec.data.dischargeDate)?', '+str(rec.data.dischargeDate):'')) : rec.kind==='mc' ? ('Medical certificate'+(str(rec.data.certDate)?', '+str(rec.data.certDate):'')) : rec.kind==='ca' ? ('Clinical abstract'+(str(rec.data.dateIssued)?', '+str(rec.data.dateIssued):'')) : rec.kind==='pw' ? ('PWD certificate'+(str(rec.data.certDate)?', '+str(rec.data.certDate):'')) : rec.kind==='ho' ? ('Handover sheet'+(str(rec.data.hoDate)?', '+str(rec.data.hoDate):'')) : rec.kind==='sp' ? ('Safety plan'+(str(rec.data.spDate)?', '+str(rec.data.spDate):'')) : rec.kind==='op' ? (opdVisitName(rec.data)+(str(rec.data.datetime)?', '+str(rec.data.datetime):'')) : 'Case';
+  const recKind = rec => rec.kind==='pn' ? ('Progress note'+(str(rec.data.hday)?', hospital day '+str(rec.data.hday):'')) : rec.kind==='dc' ? ('Discharge summary'+(str(rec.data.dischargeDate)?', '+str(rec.data.dischargeDate):'')) : rec.kind==='mc' ? ('Medical certificate'+(str(rec.data.certDate)?', '+str(rec.data.certDate):'')) : rec.kind==='ca' ? ('Clinical abstract'+(str(rec.data.dateIssued)?', '+str(rec.data.dateIssued):'')) : rec.kind==='rx' ? ('Prescription'+(str(rec.data.rxDate)?', '+str(rec.data.rxDate):'')) : rec.kind==='pw' ? ('PWD certificate'+(str(rec.data.certDate)?', '+str(rec.data.certDate):'')) : rec.kind==='ho' ? ('Handover sheet'+(str(rec.data.hoDate)?', '+str(rec.data.hoDate):'')) : rec.kind==='sp' ? ('Safety plan'+(str(rec.data.spDate)?', '+str(rec.data.spDate):'')) : rec.kind==='op' ? (opdVisitName(rec.data)+(str(rec.data.datetime)?', '+str(rec.data.datetime):'')) : 'Case';
 
   function sheet(html, onReady, cls){
     const s=document.createElement('div'); s.className='scrim';
@@ -4544,6 +4827,14 @@ const DocxImport = (() => {
   /* ----- What's new. Newest entry FIRST; id goes up by one each release (it is the key for the unseen badge).
      Add an entry on every release, with the cache number from sw.js as v. Types: feature (New), update (Improved), fix (Fixed). ----- */
   const CHANGELOG=[
+    {id:36, v:'v53', date:'2026-12-23', title:'Prescriptions and new slide designs', items:[
+      ['feature','Prescription: an A5 PDF built from a patient\'s OPD note, discharge summary, progress note, case or earlier prescription. You confirm each carried-over medicine before it can be exported.'],
+      ['feature','Dangerous drugs (S2) such as clonazepam, zolpidem and methylphenidate go on their own sheet, in three copies marked original, duplicate and triplicate, with “NO REFILL” and a blank line for an original signature. The app asks for what the Dangerous Drugs Board requires.'],
+      ['feature','Checks before you sign: missing details, quantity against the directions, unsafe decimals such as 1.0 mg or .5 mg, the same medicine twice, and names that match the patient\'s allergies. They do not check interactions or doses.'],
+      ['feature','Save prescribers, a drawn signature and the medicines you use often. A backup file from Rx Generator opens here with its profiles and templates.'],
+      ['feature','Five new slide designs for case presentations: Machines, Floral, Magnets, Energy Transformation and Electricity, adapted from SlidesCarnival templates (slidescarnival.com, CC BY 4.0). Designs are now chosen from small pictures.'],
+      ['update','How to use and the PDF guide have a new Prescription part.']
+    ]},
     {id:35, v:'v52', date:'2026-12-18', title:'Fewer built-in headers', items:[
       ['update','Certificates and abstracts now offer one built-in header and Custom. For another hospital, choose Custom, type its lines, and save it under My headers to switch to it in one tap.'],
       ['update','How to use and the PDF guide are updated to match.'],
@@ -4700,6 +4991,7 @@ const DocxImport = (() => {
     ho:'<path d="M5 9h13l-3-3M19 15H6l3 3"/>',
     mc:'<circle cx="12" cy="9.5" r="4.5"/><path d="M9.3 13.3 8 20l4-2 4 2-1.3-6.7"/>',
     pw:'<circle cx="12" cy="5" r="2"/><path d="M12 7.5v6h4.5l2 5M12 10.5h4"/><path d="M9 11.2a5 5 0 1 0 6.4 6.8"/>',
+    rx:'<path d="M6 17V4h4.5a3.7 3.7 0 0 1 0 7.4H6M10 11.4l8 9M18 13l-7 7.4"/>',
     ca:'<path d="M7.5 3.5h6l4 4v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M13.5 3.5v4h4M8.5 12h7M8.5 15.5h7"/>',
     sp:'<path d="M12 3.5l7 2.6v5.2c0 4.3-2.8 7.6-7 9.2-4.2-1.6-7-4.9-7-9.2V6.1z"/><path d="M9.2 12l2 2 3.6-4"/>',
     bin:'<path d="M5 7h14M10 7V4.8h4V7M7 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h5.4a1.5 1.5 0 0 0 1.5-1.4L17 7M10.3 10.5v6M13.7 10.5v6"/>',
@@ -4723,12 +5015,13 @@ const DocxImport = (() => {
     {g:'On call'},
     {id:'newho', k:'ho', t:'Handover sheet', s:'Active inpatients on one page'},
     {g:'Documents for the patient'},
+    {id:'newrx', k:'rx', t:'Prescription', s:'A5 PDF from the patient\'s medicines, with S2 sheets'},
     {id:'newmc', k:'mc', t:'Medical certificate', s:'Diagnosis, dates of care, signatures'},
     {id:'newca', k:'ca', t:'Clinical abstract', s:'For claims, referrals and transfers'},
     {id:'newpw', k:'pw', t:'PWD certificate', s:'Certificate of disability for a PWD ID'},
     {id:'newsp', k:'sp', t:'Safety plan', s:'Six steps the patient takes home'}
   ];
-  const KIND_PLURAL={case:'Cases', pn:'Progress notes', dc:'Discharge summaries', ho:'Handovers', mc:'Certificates', ca:'Abstracts', pw:'PWD certificates', sp:'Safety plans', op:'OPD notes'};
+  const KIND_PLURAL={case:'Cases', pn:'Progress notes', dc:'Discharge summaries', ho:'Handovers', mc:'Certificates', ca:'Abstracts', pw:'PWD certificates', rx:'Prescriptions', sp:'Safety plans', op:'OPD notes'};
   let homeQ='', homeK='all';
 
   /* ----- look: theme and text size, remembered in store.last (theme: undefined/'auto' = match the device; textSize: index into SIZES) ----- */
@@ -4851,7 +5144,7 @@ const DocxImport = (() => {
     backup:'<path d="M12 4v10M8 10.5l4 4 4-4M5 15.5v3A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-3"/>'
   };
   const nic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${NAV_ICONS[n]}</svg>`;
-  const START_FN = { new:()=>newCase(), newpn:()=>chooseProgressSource(), newdc:()=>chooseDischargeSource(), newop:()=>chooseOPDSource(), newho:()=>newHandover(), newmc:()=>chooseCertSource(), newca:()=>chooseAbstractSource(), newpw:()=>choosePWSource(), newsp:()=>chooseSafetySource() };
+  const START_FN = { new:()=>newCase(), newpn:()=>chooseProgressSource(), newdc:()=>chooseDischargeSource(), newop:()=>chooseOPDSource(), newho:()=>newHandover(), newmc:()=>chooseCertSource(), newca:()=>chooseAbstractSource(), newpw:()=>choosePWSource(), newrx:()=>chooseRxSource(), newsp:()=>chooseSafetySource() };
   /* what Search and the Records filter match: patient name, document type and MRN */
   const recSearchKey = c => (recTitle(c)+' '+recKind(c)+' '+str(c.data.mrn)).toLowerCase();
   const kindShort = c => recKind(c).split(',')[0];
@@ -5055,15 +5348,17 @@ const DocxImport = (() => {
   }
   /* ----- export every document of one patient: one share with all the Word files, or one zip where the device cannot share several ----- */
   async function exportPatient(recs){
-    let close, box; sheet(`<h3>Export all documents</h3><p id="xstat">Creating ${recs.length} Word files…</p>`, (s2,c)=>{ box=s2; close=c; });
+    let close, box; const skip=recs.filter(r=>r.kind==='rx' && rxState(r.data).stop.length); recs=recs.filter(r=>!skip.includes(r));
+    if(!recs.length){ toast('The prescription is not finished yet. Open it to see what is missing.'); return; }
+    sheet(`<h3>Export all documents</h3><p id="xstat">Creating ${recs.length} files…</p>`, (s2,c)=>{ box=s2; close=c; });
     await new Promise(r=>setTimeout(r,30));
     const lay = store.last.caseLayout==='form' ? 'form' : 'protocol', files=[], used={};
     try{
-      for(const rec of recs){ const f=await docxFor(rec, lay); let name=f.name; if(used[name]){ used[name]++; name=name.replace(/\.docx$/, '_'+used[name]+'.docx'); } else used[name]=1; files.push({name, bytes:f.bytes, id:rec.id}); }
+      for(const rec of recs){ const f=rec.kind==='rx' ? await rxFile(rec) : await docxFor(rec, lay); let name=f.name; if(used[name]){ used[name]++; name=name.replace(/\.(docx|pdf)$/, '_'+used[name]+'.$1'); } else used[name]=1; files.push({name, bytes:f.bytes, id:rec.id, type:f.type||DOCX_TYPE}); }
     }catch(e){ close(); toast('The files could not be created. Export the documents one at a time.'); return; }
     const lead=recs.find(c=>c.kind==='case')||recs[0], zipName=`${fileBase(lead.data, lead.kind)}_All_documents_${today()}.zip`;
-    const many = files.map(f=>new File([f.bytes], f.name, {type:DOCX_TYPE})), canMany = !!(navigator.canShare && navigator.canShare({files:many}));
-    box.querySelector('.sheet').innerHTML = `<h3>${files.length} Word files ready</h3>
+    const many = files.map(f=>new File([f.bytes], f.name, {type:f.type})), canMany = !!(navigator.canShare && navigator.canShare({files:many}));
+    box.querySelector('.sheet').innerHTML = `<h3>${files.length} ${files.some(f=>f.type!==DOCX_TYPE)?'files':'Word files'} ready</h3>${skip.length?`<p class="warn-box">${skip.length} unfinished prescription${skip.length===1?' was':'s were'} left out.</p>`:''}
       <ul class="small">${files.map(f=>`<li>${h(f.name)}</li>`).join('')}</ul>
       <p class="small">${canMany?'Share sends them together; choose Save to Files to keep them in one folder.':'They are saved together as one zip file: '+h(zipName)+'.'}${recs.some(c=>c.kind==='case')?' The case uses the '+(lay==='form'?'case form':'hospital protocol')+' layout, the one last used.':''}</p>
       <div class="tools"><button class="btn primary" id="xshare">${canMany?'Share':'Save zip file'}</button><button class="btn quiet" data-close>Done</button></div>`;
@@ -5121,7 +5416,7 @@ const DocxImport = (() => {
         <button class="btn primary" id="lockBack">Back, I will try again</button><button class="btn plain" id="lockErase">Erase all records and remove the lock</button></div>`;
       el.querySelector('#lockBack').onclick=ask;
       el.querySelector('#lockErase').onclick=()=>{ if(!confirm('Erase ALL records in PsychInterview on this device? This cannot be undone.')) return;
-        store.cases={}; delete store.last.lock; cur=null; persist(); afterUnlock=[]; unlock(); renderHome(); toast('All records erased. The passcode lock is off.'); };
+        store.cases={}; delete store.last.lock; delete store.last.rxDocs; cur=null; persist(); afterUnlock=[]; unlock(); renderHome(); toast('All records erased. The passcode lock is off.'); };
     };
     ask();
   }
@@ -5652,6 +5947,175 @@ const DocxImport = (() => {
     persist(); openRec(id);
     if(label) toast('Built from '+label+'. Check every detail before printing.');
   }
+  /* ----- prescriptions (v53) ----- */
+  const RX_SRC = {op:0, dc:1, pn:2, rx:3, ca:4, case:5};
+  function chooseRxSource(){
+    const list = Object.values(store.cases).filter(c=>c.kind in RX_SRC).sort((a,b)=>b.updated-a.updated).slice(0,40);
+    sheet(`<h3>New prescription</h3>
+      <p>Choose the record to build it from: the patient's details and current medicines are copied, and you confirm each medicine. Choose an earlier prescription to repeat it.</p>
+      ${list.length?`<ul class="pick">${list.map(c=>`<li><button data-src="${c.id}"><strong>${h(recTitle(c))}</strong><span>${h(recKind(c))}</span></button></li>`).join('')}</ul>`:''}
+      <div class="tools"><button class="btn primary" data-blank>Start blank</button><button class="btn quiet" data-close>Cancel</button></div>`,
+    (s,close)=>{
+      s.querySelectorAll('[data-src]').forEach(b=>b.onclick=()=>{ close(); createRx(store.cases[b.dataset.src]); });
+      s.querySelector('[data-blank]').onclick=()=>{ close(); createRx(null); };
+      s.querySelector('[data-close]').onclick=close;
+    });
+  }
+  function createRx(src){
+    const {data:d, left} = rxFromSource(src&&src.data, src&&src.kind, new Date(), store.last);
+    if(src){ // address, allergies and weight are often only in the patient's case or an earlier prescription
+      Object.values(store.cases).filter(c=>c!==src && samePt({patient:c.data.patient||c.data.patientName, mrn:c.data.mrn}, {patient:d.patientName, mrn:d.mrn})).sort((a,b)=>b.updated-a.updated)
+        .forEach(c=>['address','allergies','age','sex'].forEach(k=>{ if(!str(d[k]) && str(c.data[k])) d[k]=c.data[k]; }));
+    }
+    const id=newId(), label = src ? recTitle(src)+' ('+lc(recKind(src))+')' : null;
+    store.cases[id] = {id, kind:'rx', created:Date.now(), updated:Date.now(), source:label, data:d};
+    if(!store.last.rxDocs || !d.instName) store.cases[id].at='rxHead'; else store.cases[id].at = src ? 'rxRx' : 'rxPt';
+    persist(); openRec(id);
+    if(label) toast((d.rxMeds.length?`${d.rxMeds.length} medicine${d.rxMeds.length===1?'':'s'} copied. Confirm each one.`:'Patient details copied.')+(left?` ${left} marked stopped or held ${left===1?'was':'were'} left out.`:''));
+  }
+  const rxOpts = (list, v) => list.map(o=>`<option${o===v?' selected':''}>${h(o)}</option>`).join('');
+  function rxInfoHTML(m, i){
+    const c=rxS2(m), need=rxNeed(m), q=rxQtyN(m), blank=!str(m.gen)&&!str(m.amt)&&!str(m.freqTxt);
+    return (c?`<p class="flagged"><strong>Dangerous drug (S2).</strong> It prints on its own sheet, in three copies marked original, duplicate and triplicate, with “NO REFILL” and a blank line for an original signature.</p>`:'')
+      + (blank?'':`<p class="hint">Will print as: <strong>${h(rxName(m)||'(no name)')}</strong>${rxQty(m)?', '+h(rxQty(m)):''}. ${h(rxSig(m))}</p>`)
+      + (need && need!==q ? `<p class="hint">The directions add up to ${need} ${h(rxPlural(str(m.form)||'tablet',need))}. <button class="linkbtn" data-rxuse="${i}">Use ${need}</button></p>` : '');
+  }
+  function rxMedsHTML(f, d){
+    const list = Array.isArray(d.rxMeds)&&d.rxMeds.length ? d.rxMeds : (d.rxMeds=[{gen:'',form:'tablet',route:'Oral',freq:'once daily'}]), tpl=store.last.rxTpl||[];
+    const inp=(i,k,lab,ph,cls,extra)=>`<label class="${cls||'w2'}">${lab}<input type="text" data-rxi="${i}" data-rxk="${k}" value="${h(list[i][k])}" placeholder="${h(ph||'')}" autocomplete="off" maxlength="${k==='freqTxt'||k==='note'?400:120}"${extra||''}></label>`;
+    return `<div class="field" id="l-rxMeds">
+      ${tpl.length?`<div class="carry my-heads"><div><strong>My medicines</strong> Tap one to add it.</div><div class="row">${tpl.map((t,i)=>`<span class="chipx"><button class="btn" data-rxtpl="${i}">${h(t.label)}</button><button class="btn quiet" data-rxtpldel="${i}" aria-label="Delete ${h(t.label)} from my medicines">×</button></span>`).join('')}</div></div>`:''}
+      <div class="fam">${list.map((m,i)=>{ const auto=rxS2({...m,s2:false}); return `<section class="famcard rxcard" aria-label="Medicine ${i+1}">
+        ${m.check?`<div class="warn-box rxchk"><strong>Carried over.</strong> Compare the name, strength, directions and quantity with the chart. <button class="btn primary" data-rxok="${i}">I have checked this</button></div>`:''}
+        <div class="famrow">${inp(i,'gen','Generic name','For example: Risperidone','w2',' list="rxgl" autocapitalize="words"')}${inp(i,'brand','Brand (optional)','','w2')}</div>
+        <div class="famrow">${inp(i,'dose','Strength','For example: 2 mg','w2')}<label class="w2">Form<select data-rxi="${i}" data-rxk="form">${rxOpts(RX_FORMS, m.form||'tablet')}</select></label>
+          <label class="w2">Route<select data-rxi="${i}" data-rxk="route">${rxOpts(Object.keys(RX_ROUTES), m.route||'Oral')}</select></label></div>
+        <div class="famrow">${m.freq==='Written out'?'':inp(i,'amt','Amount per dose','1, or 5 mL','w1')}<label class="w2">How often<select data-rxi="${i}" data-rxk="freq">${rxOpts(Object.keys(RX_FREQ), m.freq||'once daily')}</select></label>
+          ${m.freq==='Written out'?'':inp(i,'dur','For how long','30 days','w1')}${inp(i,'qty','Quantity','30','w1',' inputmode="numeric"')}</div>
+        ${m.freq==='Written out'?`<label class="full">Full directions<input type="text" data-rxi="${i}" data-rxk="freqTxt" value="${h(m.freqTxt)}" maxlength="400" placeholder="For example: Take 1 tablet in the morning and 2 tablets at bedtime for 30 days" autocomplete="off"></label><div class="famrow">${inp(i,'dur','Number of days (not printed)','30 days','w2')}</div>`:''}
+        <div class="famrow">${inp(i,'ind',m.freq==='as needed (PRN)'?'As needed for':'Indication (optional, printed)',m.freq==='as needed (PRN)'?'For example: severe anxiety':'','w2')}${m.freq==='as needed (PRN)'?inp(i,'max','Most per day','2 tablets','w1'):''}${inp(i,'note','Extra directions (optional)','For example: Take after meals','w2')}</div>
+        <div class="rxinfo" id="rxi-${i}" aria-live="polite">${rxInfoHTML(m,i)}</div>
+        <div class="tbl-actions"><button class="btn quiet" data-rxsave="${i}">Save to my medicines</button>${auto?'':`<button class="chip" data-rxs2="${i}" aria-pressed="${!!m.s2}">Dangerous drug (S2)</button>`}<button class="btn quiet danger" data-rxdel="${i}">Remove</button></div>
+      </section>`; }).join('')}</div>
+      <datalist id="rxgl">${RX_GENERICS.map(g=>`<option value="${h(g)}">`).join('')}</datalist>
+      <div class="tools"><button class="btn" data-rxadd="1">Add medicine</button></div></div>`;
+  }
+  const rxDocFor = d => (store.last.rxDocs||[]).find(p=>normName(p.name)===normName(d.rxName) && normName(d.rxName));
+  function rxDocHTML(d){
+    const docs=store.last.rxDocs||[], me=rxDocFor(d); let near=false; try{ near=!docs.length && !!localStorage.getItem('rxProfiles.v2'); }catch(e){}
+    return `<div class="carry my-heads"><div><strong>My prescribers</strong> ${docs.length?'Tap a name to fill in the details above.':'Fill in the details above, then save them for next time.'} Kept on this device only.</div>
+        ${docs.length?`<div class="row">${docs.map((p,i)=>`<span class="chipx"><button class="btn" data-rxdoc="${i}" aria-pressed="${p===me}">${h(p.name)}</button><button class="btn quiet" data-rxdocdel="${i}" aria-label="Delete prescriber ${h(p.name)}">×</button></span>`).join('')}</div>`:''}
+        <div class="tools"><button class="btn" id="rxDocSave">${me?'Update '+h(me.name):'Save this prescriber'}</button></div></div>
+      <div class="carry my-heads"><div><strong>Signature</strong> ${me&&me.sig?'':'None saved for this prescriber. '}Draw only your own. Anyone who can open this app on this device could print it, so turn on the passcode lock (Records page). It is never put in backups of your records.</div>
+        ${me&&me.sig?`<img class="rxsig" src="${me.sig}" alt="Saved signature">`:''}
+        <div class="tools"><button class="btn" id="rxSigDraw">${me&&me.sig?'Draw again':'Draw signature'}</button>${me&&me.sig?'<button class="btn quiet" id="rxSigDel">Remove signature</button>':''}</div></div>
+      <div class="carry my-heads"><div><strong>Move prescribers and medicines</strong> Open a file saved from Rx Generator or from PsychInterview on another device, or save one here. The file is not encrypted and includes signatures, so keep it private.</div>
+        <div class="tools">${near?'<button class="btn primary" id="rxNear">Copy from Rx Generator on this device</button>':''}<button class="btn" id="rxGenOpen">Open file</button>${docs.length||(store.last.rxTpl||[]).length?'<button class="btn quiet" id="rxGenSave">Save file</button>':''}</div>
+        <input type="file" id="rxGenFile" accept=".json,application/json" hidden></div>`;
+  }
+  function rxDocSave(d){
+    if(!str(d.rxName)){ toast('Type the prescriber\'s name first.'); return null; }
+    const docs=store.last.rxDocs=store.last.rxDocs||[]; let p=rxDocFor(d); if(!p){ p={sig:''}; docs.push(p); }
+    RX_DOC_KEYS.forEach(([f,k])=>{ p[k]=str(d[f]); }); store.last.rxActive=p.name;
+    store.last.lic=store.last.lic||{}; store.last.ptr=store.last.ptr||{}; const n=normName(p.name); if(p.prc) store.last.lic[n]=p.prc; if(p.ptr) store.last.ptr[n]=p.ptr;
+    persist(); return p;
+  }
+  function rxGenAdd(j, d){
+    const g=rxGenRead(j); if(!g || !(g.docs.length||g.tpl.length)){ toast('No prescribers or medicines were found in that file.'); return; }
+    const docs=store.last.rxDocs=store.last.rxDocs||[], tpl=store.last.rxTpl=store.last.rxTpl||[], heads=store.last.myHeads=store.last.myHeads||[]; let nd=0, nt=0;
+    g.docs.forEach(p=>{ if(docs.some(x=>normName(x.name)===normName(p.name))) return; docs.push(p); nd++;
+      if(p.clinic && !heads.some(x=>x.name===p.clinic)) heads.push({ name:p.clinic, f:{instTop:'', instName:p.clinic, instDept:'', instAddress:p.addr, logo:'No logo'} }); });
+    g.tpl.forEach(t=>{ if(!tpl.some(x=>x.label===t.label)){ tpl.push(t); nt++; } });
+    if(g.docs.length && !str(d.rxName)){ const p=docs.find(x=>normName(x.name)===normName(g.docs[0].name)); rxUseDoc(d,p); store.last.rxActive=p.name; }
+    touch(); persist(); renderSection(); toast(`Added ${nd} prescriber${nd===1?'':'s'} and ${nt} medicine${nt===1?'':'s'}. A clinic header, if any, is under Header, My headers.`);
+  }
+  function rxSigSheet(d){
+    const p=rxDocSave(d); if(!p) return;
+    sheet(`<h3>Signature of ${h(p.name)}</h3><p>Sign inside the box with your finger, Apple Pencil or mouse.</p><canvas class="rxpad" id="rxPad" width="900" height="300" aria-label="Signature box"></canvas>
+      <div class="tools"><button class="btn primary" id="rxPadOk">Save signature</button><button class="btn" id="rxPadClr">Clear</button><button class="btn quiet" data-close>Cancel</button></div>`, (s,close)=>{
+      const cv=s.querySelector('#rxPad'), g=cv.getContext('2d'); let on=false, box=null;
+      g.lineWidth=6; g.lineCap=g.lineJoin='round'; g.strokeStyle='#0B1A33';
+      const at=e=>{ const r=cv.getBoundingClientRect(), x=(e.clientX-r.left)*900/r.width, y=(e.clientY-r.top)*300/r.height; box = box ? [Math.min(box[0],x),Math.min(box[1],y),Math.max(box[2],x),Math.max(box[3],y)] : [x,y,x,y]; return [x,y]; };
+      cv.onpointerdown=e=>{ e.preventDefault(); on=true; try{ cv.setPointerCapture(e.pointerId); }catch(x){} const [x,y]=at(e); g.beginPath(); g.moveTo(x,y); g.lineTo(x+.1,y); g.stroke(); };
+      cv.onpointermove=e=>{ if(!on) return; const [x,y]=at(e); g.lineTo(x,y); g.stroke(); }; cv.onpointerup=cv.onpointercancel=()=>{ on=false; };
+      s.querySelector('#rxPadClr').onclick=()=>{ g.clearRect(0,0,900,300); box=null; };
+      s.querySelector('[data-close]').onclick=close;
+      s.querySelector('#rxPadOk').onclick=()=>{ if(!box || box[2]-box[0]<40){ toast('Sign in the box first.'); return; }
+        const x=Math.max(0,box[0]-8), y=Math.max(0,box[1]-8), w=Math.min(900,box[2]+8)-x, ht=Math.min(300,box[3]+8)-y, c=document.createElement('canvas'); c.width=Math.ceil(w); c.height=Math.ceil(ht);
+        c.getContext('2d').drawImage(cv,x,y,w,ht,0,0,c.width,c.height); p.sig=c.toDataURL('image/png'); d.sigUse=store.last.rxSigUse='Print my saved signature'; touch(); persist(); close(); renderSection(); toast('Signature saved on this device.'); };
+    });
+  }
+  function wireRx(d){
+    const on=(q,fn)=>{ const b=$(q); if(b) b.onclick=fn; };
+    on('#rxDocSave', ()=>{ const p=rxDocSave(d); if(p){ renderSection(); toast(p.name+' saved on this device.'); } });
+    on('#rxSigDraw', ()=>rxSigSheet(d));
+    on('#rxSigDel', ()=>{ const p=rxDocFor(d); if(p && confirm('Remove the saved signature of '+p.name+'?')){ p.sig=''; persist(); renderSection(); } });
+    document.querySelectorAll('[data-rxdoc]').forEach(b=>b.onclick=()=>{ const p=store.last.rxDocs[+b.dataset.rxdoc]; rxUseDoc(d,p); store.last.rxActive=p.name; touch(); renderSection(); });
+    document.querySelectorAll('[data-rxdocdel]').forEach(b=>b.onclick=()=>{ const l=store.last.rxDocs, p=l[+b.dataset.rxdocdel]; if(confirm('Delete '+p.name+' and the saved signature from this device?')){ l.splice(+b.dataset.rxdocdel,1); persist(); renderSection(); } });
+    on('#rxNear', ()=>{ try{ rxGenAdd({ app:'rx-generator', profiles:JSON.parse(localStorage.getItem('rxProfiles.v2')), templates:JSON.parse(localStorage.getItem('rxTemplates.v1')||'[]') }, d); }catch(e){ toast('Those details could not be read.'); } });
+    on('#rxGenOpen', ()=>$('#rxGenFile').click());
+    { const f=$('#rxGenFile'); if(f) f.onchange=async ()=>{ const x=f.files[0]; f.value=''; if(!x) return; let j=null; try{ j=JSON.parse(await x.text()); }catch(e){} rxGenAdd(j, d); }; }
+    on('#rxGenSave', ()=>saveFile(JSON.stringify(rxGenWrite(store.last, new Date())), 'rx-backup-'+rxISO(new Date().toString())+'.json', 'application/json', 'Prescribers and medicines saved.'));
+  }
+  const rxState = d => { const p=rxDocFor(d); return rxCheck(d, { hasSig:!!(p&&p.sig) }); };
+  function rxChecksHTML(c){
+    const li=(x,k)=>`<li><button class="linkbtn" data-rxgo="${x.sec}"${x.i!=null?` data-rxat="${x.i}"`:''}>${h(x.t)}</button></li>`;
+    return `<section class="rxchecks">${c.stop.length?`<div class="warn-box"><strong>Fix before creating the PDF</strong><ul>${c.stop.map(li).join('')}</ul></div>`:''}
+      ${c.look.length?`<div class="carry"><div><strong>Check before signing</strong><ul>${c.look.map(li).join('')}</ul></div></div>`:''}
+      ${!c.stop.length&&!c.look.length?'<p class="note">Nothing missing. Read it through once more before signing.</p>':''}</section>`;
+  }
+  function wireRxGo(root, close){ root.querySelectorAll('[data-rxgo]').forEach(b=>b.onclick=()=>{ if(close) close(); goSec(SECS().findIndex(s=>s.id===b.dataset.rxgo)); const c=b.dataset.rxat!=null && document.querySelectorAll('.rxcard')[+b.dataset.rxat]; if(c) c.scrollIntoView({block:'start'}); }); }
+  function rxPreviewHTML(d){
+    const p=rxDocFor(d), P={ header:headerOf(d), top:str(d.instTop), logo:logoOf(d) }; if(!str(d.instName) && P.logo!=='image') P.header=[str(d.rxName),'',str(d.instAddress)];
+    return rxChecksHTML(rxState(d)) + rxSheets(d).map((sh,k)=>`<article class="cert rx" aria-label="Prescription preview${sh.s2?', dangerous drug':''}">
+      ${sh.s2?'<p class="rxtag">DANGEROUS DRUG · NO REFILL<span>Prints 3 times: ORIGINAL (pharmacy), DUPLICATE (patient), TRIPLICATE (prescriber)</span></p>':''}
+      ${headHTML(P)}${str(d.rxContact)||str(d.rxHours)?`<p class="rxct">${h([str(d.rxContact),str(d.rxHours)].filter(Boolean).join(' · '))}</p>`:''}<p class="date">Date: ${str(d.rxDate)?h(d.rxDate):'<em>missing</em>'}</p>
+      <p><strong>Patient:</strong> ${str(d.patientName)?h(d.patientName):'<em>missing</em>'}<br><strong>Age / sex:</strong> ${h([str(d.age),str(d.sex)].filter(Boolean).join(' / '))||'—'}${str(d.address)?'<br><strong>Address:</strong> '+h(d.address):''}${str(d.allergies)?'<br><strong>Allergies:</strong> '+h(d.allergies):''}</p>
+      <p class="rxmark">Rx</p>
+      ${sh.meds.map((m,i)=>`<div class="rxm"><strong>${sh.meds.length>1?(i+1)+'. ':''}${h(rxName(m))}</strong><br>${rxQty(m)?h(rxQty(m)):'<em>quantity missing</em>'}<br>Sig: ${h(rxSig(m))}${str(m.ind)&&m.freq!=='as needed (PRN)'?'<br><i>For: '+h(m.ind)+'</i>':''}</div>`).join('')||'<p><em>No medicine yet</em></p>'}
+      ${k===0&&str(d.followup)?`<p>${h(d.followup).replace(/\n/g,'<br>')}</p>`:''}
+      <div class="sigs"><div class="sig empty"></div><div class="sig">${!sh.s2&&d.sigUse==='Print my saved signature'&&p&&p.sig?`<img class="rxsig" src="${p.sig}" alt="Signature">`:''}<div class="line"></div><strong>${str(d.rxName)?h(d.rxName):'<em>prescriber missing</em>'}</strong><span>PRC Lic. No. ${str(d.rxPrc)?h(d.rxPrc):'<em>missing</em>'}</span><span>PTR No. ${str(d.rxPtr)?h(d.rxPtr):'<em>missing</em>'}</span>${sh.s2?`<span>S2 Lic. No. ${str(d.rxS2)?h(d.rxS2)+(str(d.rxS2Exp)?' (valid until '+h(d.rxS2Exp)+')':''):'<em>missing</em>'}</span>`:''}</div></div>
+    </article>`).join('');
+  }
+  /* any image -> JPEG on white, for the PDF */
+  const rxJpg = src => new Promise(ok=>{ if(!src) return ok(null); const im=new Image(); im.onerror=()=>ok(null);
+    im.onload=()=>{ const c=document.createElement('canvas'); c.width=im.width; c.height=im.height; const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0); ok({ jpg:atob(c.toDataURL('image/jpeg',0.92).split(',')[1]), w:c.width, h:c.height }); }; im.src=src; });
+  async function rxFile(rec){
+    const d=rec.data, lg=logoOf(d), p=rxDocFor(d), png=b=>b?'data:image/png;base64,'+b:'', img={};
+    if(lg==='mmwgh'){ img.left=await rxJpg(png(PROTOCOL_HEAD.logoLeft)); img.right=await rxJpg(png(PROTOCOL_HEAD.logoRight)); }
+    else if(lg==='own') img.left=await rxJpg(png(store.last.ownLogo));
+    else if(lg==='image' && store.last.headImg) img.head=await rxJpg('data:image/jpeg;base64,'+store.last.headImg.b64);
+    if(d.sigUse==='Print my saved signature' && p && p.sig) img.sig=await rxJpg(p.sig);
+    return { bytes:RxPDF.make(d,img), name:`${fileBase(d,'rx')}_Prescription_${rxISO(d.rxDate)||today()}.pdf`, type:'application/pdf' };
+  }
+  async function rxExportSheet(){
+    persist(); const rec=R(), d=D(), c=rxState(d);
+    if(c.stop.length){ sheet(`<h3>Not ready yet</h3>${rxChecksHTML({stop:c.stop,look:[]})}<div class="tools"><button class="btn primary" data-close>Close</button></div>`, (s,close)=>{ s.querySelector('[data-close]').onclick=close; wireRxGo(s, close); }); return; }
+    const f=await rxFile(rec), sh=rxSheets(d), n2=sh.filter(x=>x.s2).length, hand=n2 || d.sigUse!=='Print my saved signature';
+    if(rxDocFor(d)) store.last.rxActive=str(d.rxName);
+    sheet(`<h3>Prescription ready</h3>${rxChecksHTML(c)}
+      <p>${h(f.name)}</p>${n2?`<p><strong>Dangerous drug:</strong> print and sign all three copies by hand. The pharmacy keeps the original, the patient the duplicate, and you keep the triplicate.</p>`:''}
+      <p class="small">A5 paper. ${hand?'Sign after printing.':'Your saved signature is printed. Some pharmacies accept only an original signature.'} The prescriber is responsible for what it says.</p>
+      <div class="tools"><button class="btn primary" id="wshare">Share or print PDF</button><button class="btn quiet" data-close>Done</button></div>`,
+    (s,close)=>{ s.querySelector('[data-close]').onclick=close; wireRxGo(s, close);
+      s.querySelector('#wshare').onclick=async ()=>{ if(await saveFile(f.bytes, f.name, f.type, 'PDF created: '+f.name)) markExported(rec.id); }; });
+  }
+  /* taps and typing inside the medicine cards */
+  function rxTap(b, d){
+    const L=d.rxMeds, draw=()=>{ touch(); const y=window.scrollY; renderSection(); window.scrollTo(0,y); }, D=b.dataset;
+    if(D.rxok!=null){ delete L[+D.rxok].check; draw(); }
+    else if(D.rxuse!=null){ L[+D.rxuse].qty=String(rxNeed(L[+D.rxuse])); draw(); }
+    else if(D.rxs2!=null){ const m=L[+D.rxs2]; m.s2=!m.s2; draw(); }
+    else if(D.rxadd){ L.push({gen:'',form:'tablet',route:'Oral',freq:'once daily'}); draw(); const c=[...document.querySelectorAll('.rxcard')].pop(); if(c) c.querySelector('input').focus(); }
+    else if(D.rxdel!=null){ const i=+D.rxdel, m=L[i]; L.splice(i,1); draw(); if(str(m.gen)) toast(m.gen+' removed.', 'Undo', ()=>{ L.splice(i,0,m); if(cur && D0()===d) draw(); else persist(); }); }
+    else if(D.rxtpl!=null){ const m={...store.last.rxTpl[+D.rxtpl].m}; if(L.length===1 && !rxMeds(d).length) L[0]=m; else L.push(m); draw(); toast(m.gen+' added.'); }
+    else if(D.rxtpldel!=null){ const t=store.last.rxTpl[+D.rxtpldel]; if(confirm('Delete “'+t.label+'” from my medicines?')){ store.last.rxTpl.splice(+D.rxtpldel,1); draw(); } }
+    else if(D.rxsave!=null){ const m={...L[+D.rxsave]}; if(!str(m.gen)){ toast('Type the generic name first.'); return true; } delete m.check;
+      const label=[str(m.gen),str(m.dose),(RX_FREQ[m.freq]||[''])[0]].filter(Boolean).join(' '), l=store.last.rxTpl=store.last.rxTpl||[], k=l.findIndex(t=>t.label===label); if(k>=0) l[k]={label,m}; else l.push({label,m}); draw(); toast('Saved to my medicines on this device.'); }
+    else return false;
+    return true;
+  }
+  const D0 = () => cur && store.cases[cur] ? store.cases[cur].data : null;
   function abstractPreviewHTML(d){
     const P=abstractParts(d), e=t=>h(t).replace(/\n/g,'<br>');
     const sig = s => s ? `<div class="sig"><div class="line"></div><strong>${h(s.name)}</strong><span>${h(s.title)}</span><span>PRC Lic. No. ${s.lic?h(s.lic):'<em>missing</em>'}</span></div>` : '<div class="sig empty"></div>';
@@ -5984,9 +6448,10 @@ const DocxImport = (() => {
     sheet(`<h3>${h(recTitle(rec))}</h3>
       <p>${recs.length>1 ? recs.length+' documents are saved for this patient on this device. Tap one to open it.' : 'This is the only document saved for this patient on this device.'}</p>
       <ul class="pick">${recs.map(c=>`<li><button data-go="${c.id}"${c===rec?' aria-current="true"':''}><strong>${h(recKind(c))}</strong><span>${c===rec?'Open now. ':''}Edited ${h(when(c.updated))}</span></button></li>`).join('')}</ul>
-      <div class="tools">${src?'<button class="btn" id="dsPn">+ Progress note</button>':''}<button class="btn quiet" data-close>Close</button></div>`,
+      <div class="tools">${src?'<button class="btn" id="dsPn">+ Progress note</button>':''}${rec.kind in RX_SRC?'<button class="btn" id="dsRx">+ Prescription</button>':''}<button class="btn quiet" data-close>Close</button></div>`,
     (s2, close)=>{ s2.querySelector('[data-close]').onclick=close;
       s2.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ close(); if(b.dataset.go!==cur){ persist(); openRec(b.dataset.go); } });
+      const rxb=s2.querySelector('#dsRx'); if(rxb) rxb.onclick=()=>{ close(); persist(); createRx(rec); };
       const pn=s2.querySelector('#dsPn'); if(pn) pn.onclick=()=>{ close(); persist(); createProgress(src.data, src.kind, recTitle(src)+' ('+lc(recKind(src))+')'); }; });
   }
   function renderEditor(){
@@ -5997,10 +6462,10 @@ const DocxImport = (() => {
         <button class="btn only-narrow" id="menu" aria-expanded="false" aria-controls="rail">Sections</button>
         <h1 id="title"${rec.kind==='ho'?'':' class="tap" role="button" tabindex="0" aria-haspopup="dialog" title="This patient\'s documents"'}>${h(recTitle(rec))}<small>${h(recKind(rec))}${rec.kind==='ho'?'':'<span class="chev" aria-hidden="true">▾</span>'}</small></h1>
         <span class="status" id="status">Saved on this device</span>
-        ${['mc','ca','pw','ho','sp','op'].includes(rec.kind)?'':'<button class="btn hide-sm" id="rem">Reminders</button>'}
+        ${['mc','ca','pw','rx','ho','sp','op'].includes(rec.kind)?'':'<button class="btn hide-sm" id="rem">Reminders</button>'}
         <button class="btn quiet danger hide-sm" id="del">Delete</button>
         ${rec.kind==='case'?'<button class="btn" id="pres" aria-label="Create presentation slides">Slides</button>':''}
-        <button class="btn primary" id="export" aria-label="${rec.kind==='op'?'Export PDF, Word or text':'Export Word file'}">Export<span class="x-long">${rec.kind==='op'?'':' Word file'}</span></button>
+        <button class="btn primary" id="export" aria-label="${rec.kind==='op'?'Export PDF, Word or text':rec.kind==='rx'?'Create the PDF':'Export Word file'}">Export<span class="x-long">${rec.kind==='op'?'':rec.kind==='rx'?' PDF':' Word file'}</span></button>
         <button class="btn ico hide-xs" id="aa" aria-label="Text size and theme">Aa</button>
       </header>
       <div class="layout"><nav class="rail" id="rail" aria-label="Sections"></nav><main class="main" id="main"></main><aside class="side" id="side" aria-label="This record at a glance"></aside></div>`;
@@ -6235,6 +6700,7 @@ const DocxImport = (() => {
       case 'parts': { const o=v||{}; return `<div class="field">${lab}<div class="grid ${f.long?'long':''} ${f.inline?'inline':''}">${f.p.map(k=>`<label>${h(k)}${f.long?`<textarea data-f="${f.id}" data-k="${h(k)}">${h(o[k])}</textarea>`:`<input type="text" data-f="${f.id}" data-k="${h(k)}" value="${h(o[k])}" autocomplete="off">`}</label>`).join('')}</div></div>`; }
       case 'patients': return patientsHTML(d);
       case 'family': return familyHTML(f, d);
+      case 'rxmeds': return rxMedsHTML(f, d);
       case 'labs': return labsHTML(f, d);
       case 'grid': return gridHTML(f, d);
       case 'lines': {
@@ -6265,17 +6731,19 @@ const DocxImport = (() => {
       </div>
       ${hasLast?`<div class="carry"><div><strong>Start from the last MSE?</strong> Copies the previous selections for 3A–3C so you only change what's different. SI, HI, and self-harm stay blank to be asked today.</div><button class="btn" id="copymse">Start from last MSE</button></div>`:''}
       ${(s.id==='pnInfo'||s.id==='dcInfo'||s.id==='opInfo') && rec.source?`<p class="source">Started from ${h(rec.source)}.</p>`:''}
-      ${(s.id==='mcInst'||s.id==='caInst'||s.id==='pwHead'||s.id==='spInfo') && rec.source?`<p class="source">Started from ${h(rec.source)}.</p>`:''}
+      ${(s.id==='mcInst'||s.id==='caInst'||s.id==='pwHead'||s.id==='rxHead'||s.id==='spInfo') && rec.source?`<p class="source">Started from ${h(rec.source)}.</p>`:''}
       ${rec.kind==='sp'?refsHTML(s,rec):''}
-      ${s.preview?(rec.kind==='ca'?abstractPreviewHTML(d):rec.kind==='pw'?pwPreviewHTML(d):rec.kind==='ho'?handoverPreviewHTML(d):rec.kind==='sp'?safetyPreviewHTML(d):previewHTML(d)):''}
+      ${s.preview?(rec.kind==='ca'?abstractPreviewHTML(d):rec.kind==='pw'?pwPreviewHTML(d):rec.kind==='rx'?rxPreviewHTML(d):rec.kind==='ho'?handoverPreviewHTML(d):rec.kind==='sp'?safetyPreviewHTML(d):previewHTML(d)):''}
       ${s.morning?morningHTML(rec):''}
       ${s.id==='pph' && d.admChart && Array.isArray(d.admChart.adm) && d.admChart.adm.length ? `<div class="carry"><div><strong>Hospitalization timeline slide.</strong> ${d.admChart.adm.length} admissions sent from the DSM-5-TR Study Companion; drawn as its own slide after Past Psychiatric History. ${h(d.admChart.stats||'')} Send again from the DSM app to update it.</div><button class="btn" id="rmChart">Remove</button></div>` : ''}
       <div class="fields${s.risk?' risky':''}">${s.fields.map(f=>fieldHTML(f,d,rec)).join('')}</div>
       ${s.head ? headExtrasHTML(d) : ''}
+      ${s.id==='rxDoc' ? rxDocHTML(d) : ''}
+      ${['op','pn','dc'].includes(rec.kind) && s.fields.some(f=>f.id==='meds'||f.id==='dcMeds') ? '<div class="tools"><button class="btn" id="medsRx">Write a prescription from this list</button></div>' : ''}
       ${s.id==='opScan'?scanToolsHTML(d):''}
       <div class="pager">
         ${prev?`<button class="btn" id="prev">‹ ${h(prev.num)} ${h(prev.title)}</button>`:'<span></span>'}
-        ${next?`<button class="btn primary" id="next">${h(next.num)} ${h(next.title)} ›</button>`:`<span class="tools" style="margin:0">${rec.kind==='case'?'<button class="btn" id="donePres">Create slides</button>':''}<button class="btn primary" id="done">${rec.kind==='op'?'Export':'Export Word file'}</button></span>`}
+        ${next?`<button class="btn primary" id="next">${h(next.num)} ${h(next.title)} ›</button>`:`<span class="tools" style="margin:0">${rec.kind==='case'?'<button class="btn" id="donePres">Create slides</button>':''}<button class="btn primary" id="done">${rec.kind==='op'?'Export':rec.kind==='rx'?'Create PDF':'Export Word file'}</button></span>`}
       </div>`;
     const go = i => goSec(i);
     if(prev) $('#prev').onclick=()=>go(secIdx-1);
@@ -6283,6 +6751,8 @@ const DocxImport = (() => {
     renderSide();
     const rc=$('#rmChart'); if(rc) rc.onclick=()=>{ if(confirm('Remove the hospitalization timeline slide? You can send it again from the DSM app.')){ delete d.admChart; touch(); renderSection(); } };
     wireOwnLogo(); wireHeadExtras();
+    if(rec.kind==='rx'){ wireRx(d); wireRxGo($('#main')); }
+    { const b=$('#medsRx'); if(b) b.onclick=()=>{ persist(); createRx(rec); }; }
     const cm=$('#copymse'); if(cm) cm.onclick=()=>{
       const L=rec.lastMSE, touched=Object.keys(L).some(k=>{ const x=d[k]; return Array.isArray(x)?x.length:!!x; });
       if(touched && !confirm('Replace your current 3A–3C selections with the last MSE?')) return;
@@ -6347,6 +6817,8 @@ const DocxImport = (() => {
     if(id==='unit') store.last.unit=val;
     if(id==='supervisedBy') store.last.supervisedBy=val;
     if(id==='fromRes') store.last.interviewer=val;
+    if(R().kind==='rx'){ if(HEAD_KEYS.includes(id)) store.last[id]=val;
+      if(id==='rxName'){ const p=rxDocFor(d); if(p){ RX_DOC_KEYS.slice(1).forEach(([f,k])=>{ if(!str(d[f]) && str(p[k])){ d[f]=p[k]; const el=$(`[data-f="${f}"]`); if(el) el.value=d[f]; } }); } } }
     if(['mc','ca','pw','sp'].includes(R().kind)){
       if([...HEAD_KEYS,'resTitle','attTitle'].includes(id)) store.last[id]=val;
       store.last.lic = store.last.lic || {}; store.last.ptr = store.last.ptr || {};
@@ -6380,6 +6852,13 @@ const DocxImport = (() => {
       if(k==='name'){ const c=el.closest('.famcard'); if(c) c.setAttribute('aria-label', el.value||'Family member'); }
       refreshGeno(); touch(); return;
     }
+    if(cur && el.dataset && el.dataset.rxi!=null){
+      const i=+el.dataset.rxi, k=el.dataset.rxk, m=(D().rxMeds||[])[i]; if(!m) return; const was2=!!rxS2({...m,s2:false}), wasF=m.freq; m[k]=el.value;
+      if(k==='freq' && [wasF,m.freq].some(x=>x==='Written out'||x==='as needed (PRN)')){ if(m.freq==='Written out' && !str(m.freqTxt)) m.freqTxt=rxSig({...m, freq:RX_FREQ[wasF]?wasF:'once daily', note:'', amt:str(m.amt)||'___'}); touch(); const y=window.scrollY; renderSection(); window.scrollTo(0,y); return; }
+      const box=$('#rxi-'+i); if(box) box.innerHTML=rxInfoHTML(m,i);
+      const chip=document.querySelector(`[data-rxs2="${i}"]`); if(chip && !was2 !== !rxS2({...m,s2:false})) chip.hidden=!!rxS2({...m,s2:false});
+      touch(); return;
+    }
     if(cur && el.dataset && el.dataset.lab){
       const d=D(), p=LAB_PANELS.find(x=>x.id===el.dataset.lab); d.labPanels=d.labPanels||{};
       if(!Array.isArray(d.labPanels[p.id])) d.labPanels[p.id]=labRows(d,p).map(r=>r.slice());
@@ -6401,17 +6880,18 @@ const DocxImport = (() => {
   document.addEventListener('click', e=>{
     const b=e.target.closest('button'); if(!b || !cur) return;
     const d=D(), F=FIELDS[R().kind];
+    if(R().kind==='rx' && rxTap(b, d)) return;
     if(b.dataset.chk){ const id=b.dataset.chk, o=b.dataset.o; const a=d[id]=d[id]||[];
       const i=a.indexOf(o); if(i>=0) a.splice(i,1); else a.push(o);
       const f=F[id]; d[id]=f.o.filter(x=>a.includes(x));
       b.setAttribute('aria-pressed', i<0); const sc=$('#sc-'+id); if(sc) sc.textContent=`${d[id].length}/${f.o.length} positive`; touch(); }
     else if(b.dataset.rad){ const id=b.dataset.rad, o=b.dataset.o; const was=d[id]; d[id] = d[id]===o ? null : o;
-      if(['mc','ca','pw'].includes(R().kind) && (id==='headPreset'||id==='logo')){   // header picker: fill the lines from the chosen hospital, remember it, redraw
+      if(['mc','ca','pw','rx'].includes(R().kind) && (id==='headPreset'||id==='logo')){   // header picker: fill the lines from the chosen hospital, remember it, redraw
         if(id==='headPreset' && !d[id]) d[id]=o;   // tapping the chosen hospital again fills its lines again
         store.last[id]=d[id]; if(id==='headPreset' && HEADS[d[id]]) Object.entries(HEADS[d[id]]).forEach(([k,v])=>{ d[k]=v; store.last[k]=v; });
         touch(); const y=window.scrollY; renderSection(); window.scrollTo(0,y); return; }
       if(R().kind==='sp' && id==='lang'){ if(!d.lang) d.lang='English'; if(d.lang!==(was||'English')){ spSwapDefaults(d, d.lang); store.last.spLang=d.lang; } b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.o===d.lang)); touch(); return; }
-      b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.o===d[id])); if(id==='parentsRel'||id==='ptRel') refreshGeno(); touch(); if(R().kind==='op' && id==='visit'){ const t=$('#title small'); if(t) t.firstChild.textContent=recKind(R()); renderRail(); } }
+      b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.o===d[id])); if(id==='parentsRel'||id==='ptRel') refreshGeno(); if(id==='sigUse'){ if(!d[id]) d[id]=o; store.last.rxSigUse=d[id]; b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.o===d[id])); } touch(); if(R().kind==='op' && id==='visit'){ const t=$('#title small'); if(t) t.firstChild.textContent=recKind(R()); renderRail(); } }
     else if(b.dataset.rads){ const id=b.dataset.rads, k=b.dataset.k, o=b.dataset.o; d[id]=d[id]||{};
       if(d[id][k]===o) delete d[id][k]; else d[id][k]=o;
       b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', d[id][k]===x.dataset.o));
@@ -6621,6 +7101,7 @@ const DocxImport = (() => {
   function exportDocx(){
     const rec=R();
     if(rec.kind==='op') return opdExportSheet();
+    if(rec.kind==='rx') return rxExportSheet();
     if(rec.kind!=='case') return exportFile();
     persist();
     const last = store.last.caseLayout==='form' ? 'form' : 'protocol';
@@ -6691,6 +7172,7 @@ const DocxImport = (() => {
     const r = await fetch(t.file); if(!r.ok) throw new Error('no-template');
     return (tplCache[t.id] = await r.arrayBuffer());
   }
+  const designNote = (T, id) => { const t=T.find(x=>x.id===id)||{}; return [t.note, t.credit].filter(Boolean).join('. '); };
   function presentationSheet(){
     persist();
     const rec=R(), d=D(), avail=CaseSlides.availableSections(d, SECTIONS);
@@ -6710,7 +7192,7 @@ const DocxImport = (() => {
     sheet(`<h3>Case presentation</h3>
       <p class="small">Makes slides from this case, in the order of the case file. Slides show the entries in short blocks; the full text you typed goes into the speaker notes.</p>
       <div class="field"><span class="lab" id="l-pf">Save as</span><span class="hint" id="pfhint">${h(FMT[st.fmt].hint)}</span><div class="seg" role="group" aria-labelledby="l-pf">${Object.entries(FMT).map(([k,f])=>`<button data-pf="${k}" aria-pressed="${k===st.fmt}">${h(f.label)}</button>`).join('')}</div></div>
-      <div class="field"><span class="lab" id="l-pt">Slide design</span><span class="hint" id="pthint">${h((T.find(t=>t.id===st.tpl)||{}).note||'')}</span><div class="seg" role="group" aria-labelledby="l-pt">${T.map(t=>`<button data-pt="${h(t.id)}" aria-pressed="${t.id===st.tpl}">${h(t.name)}</button>`).join('')}</div></div>
+      <div class="field"><span class="lab" id="l-pt">Slide design</span><span class="hint" id="pthint">${h(designNote(T, st.tpl))}</span><div class="designs" role="group" aria-labelledby="l-pt">${T.map(t=>`<button data-pt="${h(t.id)}" aria-pressed="${t.id===st.tpl}">${t.thumb?`<img src="${h(t.thumb)}" alt="" loading="lazy" width="160" height="90">`:''}<span>${h(t.name)}</span></button>`).join('')}</div></div>
       <div class="field"><span class="lab" id="l-pz">Text size</span><span class="hint">Text grows to fill each slide: slides with little on them get the biggest text (up to 32 pt). Normal starts at 18 pt; Large starts at 22 pt, for a big room. Long sections continue on extra slides.</span><div class="seg" role="group" aria-labelledby="l-pz"><button data-pz="normal" aria-pressed="${st.size==='normal'}">Normal</button><button data-pz="large" aria-pressed="${st.size==='large'}">Large</button></div></div>
       <div class="field"><label class="lab" for="ptitle">Title</label><input type="text" id="ptitle" value="${h(title)}" autocomplete="off"></div>
       <div class="field"><label class="lab" for="ppres">Presenter</label><input type="text" id="ppres" value="${h(presenter)}" autocomplete="off"></div>
@@ -6726,7 +7208,7 @@ const DocxImport = (() => {
       s.querySelector('[data-close]').onclick=close;
       s.addEventListener('click', e=>{
         const b=e.target.closest('button'); if(!b) return;
-        if(b.dataset.pt){ st.tpl=b.dataset.pt; s.querySelectorAll('[data-pt]').forEach(x=>x.setAttribute('aria-pressed', x===b)); s.querySelector('#pthint').textContent=(T.find(t=>t.id===st.tpl)||{}).note||''; }
+        if(b.dataset.pt){ st.tpl=b.dataset.pt; s.querySelectorAll('[data-pt]').forEach(x=>x.setAttribute('aria-pressed', x===b)); s.querySelector('#pthint').textContent=designNote(T, st.tpl); }
         else if(b.dataset.pz){ st.size=b.dataset.pz; s.querySelectorAll('[data-pz]').forEach(x=>x.setAttribute('aria-pressed', x===b)); }
         else if(b.dataset.pm){ st.mode=b.dataset.pm; s.querySelectorAll('[data-pm]').forEach(x=>x.setAttribute('aria-pressed', x===b)); s.querySelector('#pmwarn').hidden = st.mode!=='full'; }
         else if(b.dataset.ps){ const id=b.dataset.ps, on=!st.include.has(id); on?st.include.add(id):st.include.delete(id); b.setAttribute('aria-pressed', on); }
