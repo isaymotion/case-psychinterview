@@ -106,9 +106,9 @@ ul.sorted li span{display:block;color:var(--ink-2);font-size:14.5px}
 .splan h3{color:#365F91;font-size:28px;margin:6px 0 8px;letter-spacing:0}
 .splan .sp-who{text-align:center;margin:0 0 4px}
 .splan .sp-review{text-align:center;color:#6B7785;font-size:14px;margin:0}
-.splan h4.bar{background:#D9EAF7;color:#1B2A3A;padding:6px 10px;margin:22px 0 4px;font-size:16.5px}
-.splan h4.bar span{color:#365F91;margin-right:8px}
-.splan .sub{font-style:italic;color:#6B7785;font-size:14px;margin:0 0 4px}
+.splan h4.stepbar{background:#D9EAF7;color:#1B2A3A;padding:6px 10px;margin:22px 0 6px;font-size:16.5px;break-after:avoid}
+.splan h4.stepbar span{color:#365F91;margin-right:8px}
+.cert.splan .sub{font-style:italic;color:#6B7785;font-size:14px;margin:0 0 4px;text-align:left}
 .splan ol.ruled{margin:0;padding-left:26px}
 .splan ol.ruled li{border-bottom:1px solid #B7C9DB;padding:8px 0 3px;color:#1B2A3A}
 .splan ol.ruled li::marker{color:#365F91;font-weight:700}
@@ -3522,7 +3522,8 @@ const RxPDF = (() => {
       if(img.head){ const k=Math.min(W/img.head.w, 74/img.head.h), w=img.head.w*k, h=img.head.h*k; pic('head',(PW-w)/2,y-6,w,h); y+=h+4; }
       else {
         const lines=[[str(d.instTop),8],[str(d.instName)||str(d.rxName),12.5,true],[str(d.instName)?str(d.instDept):'',9],[str(d.instAddress),8.5]].filter(l=>l[0]), y0=y, side=img.left||img.right?92:0;
-        y+=4; lines.forEach(([s,fs,b])=>wrap(s,W-side,fs,b).forEach(l=>{ txt(l,PW/2,y,fs,{b,c:true}); y+=fs*1.28; }));
+        let first=true; lines.forEach(([s,fs,b])=>{ while(b && fs>10.5 && OpdPDF.tw(OpdPDF.norm(s),true,fs)>W-side) fs-=0.25;   // a long hospital name stays on one line when it can
+          wrap(s,W-side,fs,b).forEach(l=>{ y+=first?4:fs+2.6; first=false; txt(l,PW/2,y,fs,{b,c:true}); }); }); y+=9;
         [['left',M],['right',PW-M-40]].forEach(([k,x])=>{ const I=img[k]; if(!I) return; const z=40/Math.max(I.w,I.h); pic(k, x+(40-I.w*z)/2, y0-8, I.w*z, I.h*z); });
         if(side) y=Math.max(y,y0+38);
       }
@@ -3540,7 +3541,7 @@ const RxPDF = (() => {
       const x=PW-M-168, yy=PH-74, s2=sh.s2;
       if(!s2 && d.sigUse==='Print my saved signature' && img.sig){ const k=Math.min(150/img.sig.w, 44/img.sig.h), w=img.sig.w*k, h=img.sig.h*k; pic('sig',x+(168-w)/2,yy-h-1,w,h); }
       rule(yy,0.8,x,PW-M); let q=yy+11; wrap(d.rxName,168,9.5,true).slice(0,2).forEach(l=>{ txt(l,x,q,9.5,{b:true}); q+=11; });
-      [['PRC Lic. No. ',d.rxPrc],['PTR No. ',d.rxPtr],...(s2?[['S2 Lic. No. ',str(d.rxS2)+(str(d.rxS2Exp)?' (valid until '+str(d.rxS2Exp)+')':'')]]:[])].forEach(([k,v])=>{ if(str(v)){ txt(k+str(v),x,q,8.3); q+=10; } });
+      [['PRC Lic. No. ',d.rxPrc],['PTR No. ',d.rxPtr],...(s2?[['S2 Lic. No. ',str(d.rxS2)+(str(d.rxS2Exp)?' (valid until '+str(d.rxS2Exp)+')':'')]]:[])].forEach(([k,v])=>{ if(str(v)){ const t=k+str(v), w=OpdPDF.tw(OpdPDF.norm(t),false,8.3); txt(t,x,q,w>168?8.3*168/w:8.3); q+=10; } });
     }
     const sheets=rxSheets(d);
     sheets.forEach((sh,si)=>(sh.s2?RX_COPIES:[null]).forEach(copy=>{
@@ -4812,7 +4813,7 @@ const DocxImport = (() => {
   const newId = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   const when = t => new Date(t).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'});
   const progress = rec => SECS(rec).filter(s=>sectionStarted(s,rec.data)).length;
-  const recTitle = rec => rec.kind==='ho' ? ((str(rec.data.unit)||'On-call handover')+', '+(rec.data.rows||[]).length+' patient'+((rec.data.rows||[]).length===1?'':'s')) : str(rec.data.patient) || str(rec.data.patientName) || ('Untitled '+SCHEMAS[rec.kind].name.toLowerCase().replace(/^pwd\b/,'PWD'));
+  const recTitle = rec => rec.kind==='ho' ? ((str(rec.data.unit)||'On-call handover')+', '+(rec.data.rows||[]).length+' patient'+((rec.data.rows||[]).length===1?'':'s')) : str(rec.data.patient) || str(rec.data.patientName) || ('Untitled '+SCHEMAS[rec.kind].name.toLowerCase().replace(/^(pwd|opd)\b/,m=>m.toUpperCase()));
   const recKind = rec => rec.kind==='pn' ? ('Progress note'+(str(rec.data.hday)?', hospital day '+str(rec.data.hday):'')) : rec.kind==='dc' ? ('Discharge summary'+(str(rec.data.dischargeDate)?', '+str(rec.data.dischargeDate):'')) : rec.kind==='mc' ? ('Medical certificate'+(str(rec.data.certDate)?', '+str(rec.data.certDate):'')) : rec.kind==='ca' ? ('Clinical abstract'+(str(rec.data.dateIssued)?', '+str(rec.data.dateIssued):'')) : rec.kind==='rx' ? ('Prescription'+(str(rec.data.rxDate)?', '+str(rec.data.rxDate):'')) : rec.kind==='pw' ? ('PWD certificate'+(str(rec.data.certDate)?', '+str(rec.data.certDate):'')) : rec.kind==='ho' ? ('Handover sheet'+(str(rec.data.hoDate)?', '+str(rec.data.hoDate):'')) : rec.kind==='sp' ? ('Safety plan'+(str(rec.data.spDate)?', '+str(rec.data.spDate):'')) : rec.kind==='op' ? (opdVisitName(rec.data)+(str(rec.data.datetime)?', '+str(rec.data.datetime):'')) : 'Case';
 
   function sheet(html, onReady, cls){
@@ -4827,6 +4828,11 @@ const DocxImport = (() => {
   /* ----- What's new. Newest entry FIRST; id goes up by one each release (it is the key for the unseen badge).
      Add an entry on every release, with the cache number from sw.js as v. Types: feature (New), update (Improved), fix (Fixed). ----- */
   const CHANGELOG=[
+    {id:37, v:'v54', date:'2026-12-23', title:'Preview fixes and a new guide', items:[
+      ['fix','Safety plan preview: the blue step headings no longer cover the hint under them. The Word file was not affected.'],
+      ['fix','Prescription PDF: a long hospital name stays on one line and no longer touches the line above it, and the S2 license line stays inside the margin.'],
+      ['update','The PDF user guide is rewritten for this version, with new pictures.']
+    ]},
     {id:36, v:'v53', date:'2026-12-23', title:'Prescriptions and new slide designs', items:[
       ['feature','Prescription: an A5 PDF built from a patient\'s OPD note, discharge summary, progress note, case or earlier prescription. You confirm each carried-over medicine before it can be exported.'],
       ['feature','Dangerous drugs (S2) such as clonazepam, zolpidem and methylphenidate go on their own sheet, in three copies marked original, duplicate and triplicate, with “NO REFILL” and a blank line for an original signature. The app asks for what the Dangerous Drugs Board requires.'],
@@ -5759,7 +5765,7 @@ const DocxImport = (() => {
         <li><button data-fmt="docx"><strong>Word file</strong><span>Same layout, to edit first. Opens in this app again.</span></button></li>
         <li><button data-fmt="text"><strong>Copy as text</strong><span>Plain text for the chart or a message.</span></button></li>
       </ul>
-      <p class="small">A privacy check runs first. Use de-identified or practice cases only until the hospital's Data Protection Officer has reviewed this app.</p>
+      <p class="small">A privacy check runs first.</p>
       <div class="tools"><button class="btn quiet" data-close>Cancel</button></div>`,
     (s2, close)=>{
       s2.querySelector('[data-close]').onclick=close;
@@ -6170,8 +6176,8 @@ const DocxImport = (() => {
       <h3>${h(P.title)}</h3>
       <p class="sp-who"><strong>${h(P.W.name)}:</strong> ${P.name?h(P.name):'<em>missing</em>'} &nbsp;&nbsp; <strong>${h(P.W.date)}:</strong> ${P.date?h(P.date):'<em>missing</em>'}</p>
       ${P.review?`<p class="sp-review">${h(P.W.review)}: <strong>${h(P.review)}</strong></p>`:''}
-      ${P.steps.map(st=>`<h4 class="bar"><span>${h(P.W.step)} ${st.n}</span> ${h(st.title)}</h4>${st.sub?`<p class="sub">${h(st.sub)}</p>`:''}${st.lines?lines(st.lines,st.min):''}${st.table?tbl(st.table):''}${st.table2?tbl(st.table2):''}`).join('')}
-      <h4 class="bar">${h(P.reasonsT)}</h4>
+      ${P.steps.map(st=>`<h4 class="stepbar"><span>${h(P.W.step)} ${st.n}</span> ${h(st.title)}</h4>${st.sub?`<p class="sub">${h(st.sub)}</p>`:''}${st.lines?lines(st.lines,st.min):''}${st.table?tbl(st.table):''}${st.table2?tbl(st.table2):''}`).join('')}
+      <h4 class="stepbar">${h(P.reasonsT)}</h4>
       ${P.reasons?`<p class="txt">${e(P.reasons)}</p>`:'<ol class="ruled plain"><li>&nbsp;</li><li>&nbsp;</li></ol>'}
       <p class="urgent">${h(P.urgent)}</p>
       <p class="sp-foot">${h(P.footer)}</p>
