@@ -79,6 +79,12 @@ const APP = [
   ["'Choose your header on medical certificates, clinical abstracts and PWD certificates: Mariveles Mental Wellness and General Hospital, or your own. MMWGH\\'s logos are built in; add your own logo, or a picture of your whole letterhead.'", "'Choose your header on medical certificates, clinical abstracts and PWD certificates: type your hospital\\'s lines, add its logo, or a picture of your whole letterhead.'"],
   ["title:'Fewer built-in headers'", "title:'Headers on certificates'"],
   ['Certificates and abstracts now offer one built-in header and Custom. For another hospital, choose Custom, type its lines, and save it under My headers to switch to it in one tap.', 'Certificates and abstracts: type the lines of your hospital under Header, and save them under My headers to switch to them in one tap.'],
+  // First-release clean-up (2026-12-24, her request): What's new says nothing about other apps, a browser, installing from the web or a PDF guide
+  ["The app now says \"this device\" instead of \"this device\". The Backup card explains how to move records between an iPad and a laptop, and a laptop browser shows how to install PsychInterview as its own app.", 'The Backup card explains how to move records between an iPad and a Mac.'],
+  ["      ['update','How to use and the PDF guide are updated to match.'],\n", ''],
+  ['How to use and the PDF user guide now cover', 'How to use now covers'],
+  [' The PDF with pictures is linked at the top.', ''],
+  ['<p>Web app developed in 2026 by', '<p>App developed in 2026 by'],
 ];
 
 // How to use (guide.js): changes per chapter number, on the decoded HTML. Chapter 2 is replaced whole.
@@ -159,6 +165,13 @@ function check(out) {
       });
     }
   })(out);
+  // What's new is read by App Review: no web, browser or PDF guide wording either
+  const js = fs.readFileSync(path.join(out, 'js', 'app.js'), 'utf8'), n0 = js.indexOf('const CHANGELOG=['), n1 = js.indexOf('const NEWS_TYPE');
+  if (n0 < 0 || n1 < n0) throw new Error("store-wording: What's new not found");
+  js.slice(n0, n1).split('\n').forEach(l => {
+    const m = l.match(/\b(web ?apps?|web ?site|browser|PDF (user )?guide|PDF with pictures|other apps?|either app|google|DSM|companion app|usap tayo|MSE trainer|kaplan|shea|stahl|rx generator|canva|slidescarnival|play store|laptop browser)\b/i);
+    if (m) hits.push(`What's new: "${m[0]}" in ${l.trim().slice(0, 90)}`);
+  });
   if (hits.length) { console.error('Store wording check FAILED (names of other apps, stores or platforms):\n  ' + hits.join('\n  ')); process.exit(1); }
   console.log('store wording check passed');
 }
