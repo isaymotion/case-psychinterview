@@ -735,10 +735,16 @@ body.search-open{overflow:hidden}
 .recs-page h2{margin:4px 0 14px}
 .recs-page .home-grid{grid-template-columns:minmax(0,1fr)}
 body.dropping::after{content:'Drop a Word file to open it, or a backup file to restore it';position:fixed;inset:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;border:3px dashed var(--blue);border-radius:18px;background:color-mix(in srgb, var(--paper) 88%, transparent);color:var(--blue-deep);font:600 22px/1.3 var(--sans);z-index:90;pointer-events:none}
+/* How to Use tour: the shared module's colour names, mapped to this app's */
+.hw-layer,.hw-offer,.hw-page{--accent:var(--blue);--accent-ink:#fff;--surface:var(--paper);--rule:var(--line);--tint:var(--wash)}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) :is(.hw-layer,.hw-offer,.hw-page){--accent-ink:#0E151D} }
+.g-tour{margin:0 0 26px}.g-tour .hw-start{margin:12px 0 16px}
 </style>
 </head>
 <body>
 <noscript>This app needs JavaScript turned on in Safari.</noscript>
+<script src="data/howto.js"></script>
+<script src="js/tour.js"></script>
 <script src="slides.js"></script>
 <script src="pdf.js"></script>
 <script>
@@ -4595,7 +4601,7 @@ const DocxImport = (() => {
 /* ---------- App ---------- */
 (function(){
   const KEY='psyCaseApp.v1';
-  const VERSION='December 23, 2026';
+  const VERSION='December 24, 2026';
   const $ = (s,el=document)=>el.querySelector(s);
   const h = s => String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const FIELDS = {}; Object.keys(SCHEMAS).forEach(k=>FIELDS[k]={});
@@ -4828,6 +4834,9 @@ const DocxImport = (() => {
   /* ----- What's new. Newest entry FIRST; id goes up by one each release (it is the key for the unseen badge).
      Add an entry on every release, with the cache number from sw.js as v. Types: feature (New), update (Improved), fix (Fixed). ----- */
   const CHANGELOG=[
+    {id:38, v:'v55', date:'2026-12-24', title:'A guided tour in How to use', items:[
+      ['feature','How to use now has a short guided tour. Tap Start the quick tour, or Show me on a topic, and the app points to the real buttons one step at a time. It uses a made-up patient and never opens your own records.']
+    ]},
     {id:37, v:'v54', date:'2026-12-23', title:'Preview fixes and a new guide', items:[
       ['fix','Safety plan preview: the blue step headings no longer cover the hint under them. The Word file was not affected.'],
       ['fix','Prescription PDF: a long hospital name stays on one line and no longer touches the line above it, and the S2 license line stays inside the margin.'],
@@ -5126,6 +5135,15 @@ const DocxImport = (() => {
   const navBack = () => { if(hist.cur>0) history.back(); };
   const navFwd = () => { if(hist.cur<hist.max) history.forward(); };
   function goBack(){ if(history.state && history.state.inApp && location.hash) history.back(); else if(cur){ persist(); renderRecords(); } else renderHome(); }   // from a record opened by its address: its list
+  /* How to Use tour (js/tour.js + data/howto.js). The screens redraw the whole page, so the tour's own layer is carried over. */
+  const tourNodes = () => window.HowTo && HowTo.running() ? [...document.querySelectorAll('.hw-layer')] : [];
+  const dropTourRec = () => { if(cur==='tour') cur=null; if(store.last.lastOpen==='tour') delete store.last.lastOpen; if(store.cases.tour){ delete store.cases.tour; return true; } return false; };
+  /* a made-up case that exists only while a tour runs; removed at the end, and at the next start if the app was closed mid-tour */
+  let tourHeld;   // the record Home's Continue card pointed at before the tour
+  window.PI_TOUR = {
+    begin(){ if(cur && store.cases[cur]) persist(); store.cases.tour={id:'tour', kind:'case', sample:true, created:1, updated:1, data:sampleData(Date.now())}; tourHeld=store.last.lastOpen; return null; },
+    end(){ clearTimeout(saveTimer); const had=dropTourRec(); if(tourHeld==null) delete store.last.lastOpen; else store.last.lastOpen=tourHeld; if(had) persist(); if(location.hash==='#/records' || location.hash==='#/' || !location.hash) whenUnlocked(renderHome); }
+  };
   function route(){
     closeSearch();
     document.querySelectorAll('.scrim').forEach(x=>x.remove());
@@ -5133,7 +5151,7 @@ const DocxImport = (() => {
     const m = location.hash.match(/^#\/r\/([\w-]+)(?:\/([\w-]+))?$/), rec = m && store.cases[m[1]];
     if(rec){ if(m[2] && SECS(rec).some(x=>x.id===m[2])) rec.at=m[2]; cur=rec.id; secIdx=secAt(rec); railQ=''; renderEditor(); }
     else if(location.hash==='#/news') renderNews();
-    else if(location.hash==='#/guide') renderGuide();
+    else if(location.hash==='#/guide' || /^#\/how-to-use(\/|$)/.test(location.hash)) renderGuide();
     else if(location.hash==='#/records') renderRecords();
     else renderHub();
   }
@@ -5164,8 +5182,9 @@ const DocxImport = (() => {
   function navShell(active, mainHTML){
     closeSearch();
     const fresh=unseenNews().length, here = v => active===v ? ' aria-current="page"' : '';
+    const tour=tourNodes();
     document.body.innerHTML = `
-      <header class="bar top nav">
+      <header class="bar top nav topbar">
         <button class="nb" id="menu-btn" aria-label="Open menu" aria-haspopup="dialog" title="Menu">${nic('menu')}</button>
         <button class="nb hist" id="nav-back" aria-label="Back" title="Back (${KEY_ALT} + ←)" disabled>${nic('back')}</button>
         <button class="nb hist" id="nav-fwd" aria-label="Forward" title="Forward (${KEY_ALT} + →)" disabled>${nic('fwd')}</button>
@@ -5183,6 +5202,7 @@ const DocxImport = (() => {
         <a href="#/records" data-go="records" class="${active==='records'?'is-active':''}"${here('records')}><span class="tb-ico">${nic('list')}</span>Records</a>
         <button type="button" id="tab-more" aria-haspopup="dialog" aria-label="More${fresh?', '+fresh+' unread':''}"><span class="tb-ico">${nic('menu')}${fresh?`<span class="badge">${fresh}</span>`:''}</span>More</button>
       </nav>`;
+    tour.forEach(x=>document.body.appendChild(x));
     const on=(q,fn)=>{ const b=$(q); if(b) b.onclick=fn; };
     document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{ e.preventDefault(); goScreen(a.dataset.go); });
     on('#menu-btn', moreSheet); on('#tab-more', moreSheet);
@@ -5238,7 +5258,7 @@ const DocxImport = (() => {
   /* Home (#/): a hub. Saved records, backup and the passcode lock are on #/records. */
   function renderHub(){
     cur=null; document.title='PsychInterview'; syncURL('#/', !!location.hash && !/^#\/r\//.test(location.hash));
-    const list=Object.values(store.cases), n=list.length, fresh=unseenNews();
+    const list=Object.values(store.cases).filter(c=>c.id!=='tour'), n=list.length, fresh=unseenNews();
     const lastRec = store.cases[store.last.lastOpen] || list.slice().sort((a,b)=>b.updated-a.updated)[0];
     const tiles = STARTS.filter(x=>!x.g);
     navShell('home', `
@@ -5265,7 +5285,7 @@ const DocxImport = (() => {
   function renderRecords(){
     cur=null; document.title='Records | PsychInterview'; syncURL('#/records', !/^#\/r\//.test(location.hash));
     const sortBy = HOME_SORTS[store.last.homeSort] ? store.last.homeSort : 'edited', byPt = store.last.homeView!=='docs';
-    const list = Object.values(store.cases).sort((a,b)=> sortBy==='name' ? (recTitle(a).localeCompare(recTitle(b)) || b.updated-a.updated) : sortBy==='created' ? b.created-a.created : b.updated-a.updated);
+    const list = Object.values(store.cases).filter(c=>c.id!=='tour').sort((a,b)=> sortBy==='name' ? (recTitle(a).localeCompare(recTitle(b)) || b.updated-a.updated) : sortBy==='created' ? b.created-a.created : b.updated-a.updated);
     const due = backupDue(list);
     const kinds = Object.keys(KIND_PLURAL).filter(k=>list.some(c=>c.kind===k)), stale = list.filter(isStale).length;
     if(homeK!=='all' && !kinds.includes(homeK) && !(homeK==='old' && stale)) homeK='all';
@@ -5394,7 +5414,7 @@ const DocxImport = (() => {
   }
   const pinMatches = async pin => pinOK(pin) && (await pinHash(pin, store.last.lock.salt))===store.last.lock.hash;
   function showLock(){
-    if(locked || !lockOn()) return; locked=true; if(cur) persist();
+    if(locked || !lockOn()) return; if(window.HowTo && HowTo.running()) HowTo.stop(); locked=true; if(cur) persist();
     const title=document.title; document.title='PsychInterview';
     if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
     Array.from(document.body.children).forEach(el=>{ el.inert=true; });
@@ -5565,13 +5585,15 @@ const DocxImport = (() => {
     if(at==='slides') setTimeout(()=>{ const b=$('#pres'); if(b) b.click(); }, 60);
   }
   async function renderGuide(){
-    cur=null; document.title='How to use | PsychInterview'; syncURL('#/guide', !/^#\/r\//.test(location.hash));
+    cur=null; document.title='How to use | PsychInterview'; const hwTopic=(/^#\/how-to-use\/([\w-]+)$/.exec(location.hash)||[])[1]||''; if(!/^#\/how-to-use/.test(location.hash)) syncURL('#/guide', !/^#\/r\//.test(location.hash));
+    let tourHTML=''; if(window.HowTo){ const box=document.createElement('div'); box.innerHTML=HowTo.page(hwTopic); tourHTML=`<section class="hw-page g-tour" aria-label="Guided tour"><h3 class="g-samples-h">See it on the real screen</h3><p class="g-samples-p">Take the short tour, or open a topic and tap Show me. The tour uses a made-up patient and never opens your own records.</p>${box.querySelector('.hw-start').outerHTML}<div class="g-topics">${[...box.querySelectorAll('.hw-topic')].map(x=>x.outerHTML).join('')}</div></section>`; }
     const G = await loadGuide(), sm = sampleRec(), so = sampleRec('opd'), nv = Object.values(store.cases).filter(c=>c.sample && c.kind==='op').length;
     navShell('guide', `
       <main class="news guide">
         <button class="crumb" id="back" aria-label="Back">‹ Back</button>
         <h2>How to use PsychInterview</h2>
         <p class="lead">A step-by-step guide for psychiatry residents: writing a case, notes and patient documents, and exporting them as Word files, slides and PDFs.</p>
+        ${tourHTML}
         <h3 class="g-samples-h">Practise on the sample patients</h3>
         <p class="g-samples-p">Two made-up patients, so you can try every screen and export without real patient data. Delete them when you are done; you can add them again here.</p>
         <div class="g-sample"><div><h3>Maria Clara Santos: a case</h3>
@@ -5591,7 +5613,7 @@ const DocxImport = (() => {
     document.querySelectorAll('[data-g]').forEach(a=>a.onclick=e=>{ e.preventDefault(); const t=document.getElementById('g-'+a.dataset.g); if(t){ t.scrollIntoView({behavior:'smooth'}); t.querySelector('h3').focus({preventScroll:true}); } });
     document.querySelectorAll('[data-gtop]').forEach(a=>a.onclick=e=>{ e.preventDefault(); $('.g-toc').scrollIntoView({behavior:'smooth'}); });
     document.querySelectorAll('.g-sec h3').forEach(x=>x.tabIndex=-1);
-    window.scrollTo(0,0);
+    { const d=hwTopic && document.getElementById('hw-'+hwTopic); if(d) window.scrollTo(0, Math.max(0, d.getBoundingClientRect().top+window.scrollY-80)); else window.scrollTo(0,0); }
   }
   function renderNews(){
     cur=null; document.title="What's new | PsychInterview"; syncURL('#/news', !/^#\/r\//.test(location.hash));
@@ -6461,9 +6483,9 @@ const DocxImport = (() => {
       const pn=s2.querySelector('#dsPn'); if(pn) pn.onclick=()=>{ close(); persist(); createProgress(src.data, src.kind, recTitle(src)+' ('+lc(recKind(src))+')'); }; });
   }
   function renderEditor(){
-    const rec=R(); document.title=recTitle(rec)+' | PsychInterview';
+    const rec=R(), tour=tourNodes(); document.title=recTitle(rec)+' | PsychInterview';
     document.body.innerHTML = `
-      <header class="bar top ed">
+      <header class="bar top ed topbar">
         <button class="btn quiet" id="back" aria-label="All records">‹<span class="x-long"> Records</span></button>
         <button class="btn only-narrow" id="menu" aria-expanded="false" aria-controls="rail">Sections</button>
         <h1 id="title"${rec.kind==='ho'?'':' class="tap" role="button" tabindex="0" aria-haspopup="dialog" title="This patient\'s documents"'}>${h(recTitle(rec))}<small>${h(recKind(rec))}${rec.kind==='ho'?'':'<span class="chev" aria-hidden="true">▾</span>'}</small></h1>
@@ -6475,6 +6497,7 @@ const DocxImport = (() => {
         <button class="btn ico hide-xs" id="aa" aria-label="Text size and theme">Aa</button>
       </header>
       <div class="layout"><nav class="rail" id="rail" aria-label="Sections"></nav><main class="main" id="main"></main><aside class="side" id="side" aria-label="This record at a glance"></aside></div>`;
+    tour.forEach(x=>document.body.appendChild(x));
     $('#back').onclick = goBack;
     { const t=$('#title'); if(t.classList.contains('tap')){ t.onclick=docsSheet; t.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); docsSheet(); } }; } }
     $('#menu').onclick = ()=>{ const r=$('#rail'); const o=r.classList.toggle('open'); $('#menu').setAttribute('aria-expanded',o); };
@@ -6726,7 +6749,7 @@ const DocxImport = (() => {
   function renderSection(){
     const rec=R(), secs=SECS(), s=secs[secIdx], d=D();
     const prev=secs[secIdx-1], next=secs[secIdx+1];
-    rec.at=s.id; store.last.lastOpen=rec.id; syncURL('#/r/'+rec.id+'/'+s.id, false);
+    rec.at=s.id; if(rec.id!=='tour') store.last.lastOpen=rec.id; syncURL('#/r/'+rec.id+'/'+s.id, false);
     const hasLast = s.copyMSE && rec.lastMSE && Object.keys(rec.lastMSE).length;
     $('#main').innerHTML = `
       <div class="sec-head ${s.risk?'risk':''}">
@@ -7419,10 +7442,11 @@ const DocxImport = (() => {
   setTimeout(()=>{ if(gReady()) whenUnlocked(gResume); }, 0);
   document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden' && cur) persist(); });
   if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if(dropTourRec()) persist();
   addSample();
   applyLook();
   if(lockOn()){ document.body.innerHTML=''; showLock(); }   // nothing about a patient is drawn until the passcode is in
-  whenUnlocked(()=>{ if(/^#\/(r\/|news$|guide$|records$)/.test(location.hash)) route(); else renderHub(); checkInbox(); });
+  whenUnlocked(()=>{ if(/^#\/(r\/|news$|guide$|how-to-use|records$)/.test(location.hash)) route(); else renderHub(); checkInbox(); });
 })();
 
 </script>
