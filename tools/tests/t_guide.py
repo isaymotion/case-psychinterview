@@ -8,7 +8,7 @@ def check(ok, msg):
     if not ok: errs.append(msg)
 U='http://127.0.0.1:8834/index.html'
 VALID = """()=>{ const s=JSON.parse(localStorage.getItem('psyCaseApp.v1')), rec=Object.values(s.cases).find(c=>c.sample && c.kind==='case'), d=rec.data, bad=[];
-  const fields=SCHEMAS.case.sections.flatMap(x=>x.fields), ids=new Set(fields.map(f=>f.id).concat(['genoPtName','genoPtCond']));
+  const fields=secsFor(`case`,{}).flatMap(x=>x.fields), ids=new Set(fields.map(f=>f.id).concat(['genoPtName','genoPtCond']));
   Object.keys(d).forEach(k=>{ if(!ids.has(k)) bad.push('unknown field '+k); });
   fields.forEach(f=>{ const v=d[f.id]; if(v==null) return;
     if(f.t==='checks') v.forEach(x=>{ if(!f.o.includes(x)) bad.push(f.id+': '+x); });
@@ -40,7 +40,7 @@ with sync_playwright() as p:
     check('Santos, Jose Protacio' in pg.inner_text('main'), 'Jose is on the home screen')
     # genogram section
     pg.click('[data-open^="sample"]'); pg.wait_for_timeout(300)
-    i=pg.evaluate("SCHEMAS.case.sections.findIndex(x=>x.fields.some(f=>f.t==='family'))"); pg.click('#railList [data-sec="%d"]'%i); pg.wait_for_timeout(400)
+    i=pg.evaluate("secsFor(`case`,{}).findIndex(x=>x.fields.some(f=>f.t==='family'))"); pg.click('#railList [data-sec="%d"]'%i); pg.wait_for_timeout(400)
     svg=pg.locator('#geno svg'); check(svg.count()==1, 'her genogram is drawn')
     t=pg.inner_text('#geno') if svg.count() else ''
     check(all(n in pg.inner_html('#geno') for n in ['Maria Clara','Liza','Gabriel','Rodel']), 'genogram shows the family')

@@ -154,9 +154,11 @@ th { background: var(--soft); color: var(--navy); }
 <table>
 <tr><th style="width:30%">Tile</th><th>Use it for</th></tr>
 <tr><td><b>New case</b></td><td>The initial interview and MSE of an admitted patient.</td></tr>
+<tr><td><b>ACIU admission</b></td><td>The case form with the ACIU details, draft admitting orders and referral messages added (section 8).</td></tr>
 <tr><td><b>Progress note</b></td><td>A follow-up visit (SOAP format, with MSE and risk assessment).</td></tr>
 <tr><td><b>Discharge summary</b></td><td>End of admission. Built from the case and the progress notes.</td></tr>
 <tr><td><b>OPD note</b></td><td>An outpatient initial consult or follow-up; can read a scanned chart page.</td></tr>
+<tr><td><b>Referral message</b></td><td>A message to copy into Viber, written from a saved record (section 8).</td></tr>
 <tr><td><b>Handover sheet</b></td><td>The on-call list of active inpatients on one printed page.</td></tr>
 <tr><td><b>Medical certificate</b></td><td>Diagnosis, dates of care and signatures.</td></tr>
 <tr><td><b>Clinical abstract</b></td><td>For claims, referrals and transfers.</td></tr>
@@ -192,7 +194,7 @@ th { background: var(--soft); color: var(--navy); }
 <figure><img src="img/03-case-A.jpg" alt=""><figcaption><b>Figure 4.</b> Inside a case. Left: the section list. Right: the fields of the current section. Top bar: record actions.</figcaption></figure>
 <h3>Find your way around</h3>
 <ul>
-  <li><b>Section list (left):</b> tap any section to go there. Sections follow the hospital protocol: A and B (encounter and presentation details), 1 to 17 (history and examination), 18A to 18G (MSE), 19 to 29 (impression to discussion).</li>
+  <li><b>Section list (left):</b> tap any section to go there. Sections follow the hospital protocol: A and B (encounter and presentation details; an ACIU admission also has C and 28B), 1 to 17 (history and examination), 18A to 18G (MSE), 19 to 29 (impression to discussion).</li>
   <li class="dots"><b>Dots beside each section:</b> <span></span> empty, <span class="h"></span> partly filled, <span class="f"></span> every field filled. Risk sections, such as Safety &amp; lethality history, have a red dot so they are easy to find.</li>
   <li><b>Next and back buttons</b> at the bottom of every section move to the next or previous section.</li>
   <li><span class="btn">‹ Records</span> (or the iPad's back swipe) returns to Home or Records, wherever you came from. The record reopens at the section you left.</li>
@@ -274,7 +276,7 @@ th { background: var(--soft); color: var(--navy); }
   <li><b>Case form (app format):</b> every field in labelled tables. Best for checking entries, or for editing in Word before opening the file in the app again.</li>
 </ul>
 <h3>3. Share or save the file</h3>
-<p>When the file is ready, tap <span class="btn">Share</span> to save it to Files, send it with AirDrop, or open it in Word. <span class="btn">Save to Google Docs</span> puts it in your Google Drive (sign in when asked).</p>
+<p>When the file is ready, tap <span class="btn">Share</span> to save it to Files, send it with AirDrop, or open it in Word. <span class="btn">Save to Google Docs</span> puts it in your Google Drive (sign in when asked). To change account or sign out, open the ☰ menu and tap Google account.</p>
 <figure class="half"><img src="img/11b-word-ready.jpg" alt=""><figcaption><b>Figure 16.</b> The file is ready to share.</figcaption></figure>
 </section>
 
@@ -316,6 +318,16 @@ th { background: var(--soft); color: var(--navy); }
 <section>
 <h2><span class="n">8</span>Progress notes, discharge summaries, certificates and patient documents</h2>
 <p class="lead">These documents start from the patient's earlier records, so identifiers, diagnosis, medicines and plan carry over.</p>
+<h3>ACIU admission</h3>
+<ol class="steps">
+  <li>Tap <span class="btn">ACIU admission</span> on Home. Choose <b>Start typing</b>, or <b>Paste a write-up from Claude</b> to sort a finished write-up into the sections. Text the app cannot place is kept at the end of section C. For a case you already started, use <span class="btn">Add the ACIU admission sections</span> at the bottom of section A.</li>
+  <li>Fill in section <b>C</b>: unit, who brought the patient, contact number, risks, and whether the ACIU senior has been told.</li>
+  <li>Section <b>28B</b> has the usual admitting orders ticked. Untick what does not apply. <b>Check before signing</b> lists reminders from the First Year Guide that fit this patient. Medicines come from section 28; the app never suggests a dose.</li>
+  <li><span class="btn">Copy orders</span> copies the draft for you to check, write and sign.</li>
+</ol>
+<h3>Referral messages</h3>
+<p>Tap <span class="btn">Refer</span> in a case, progress note or OPD note (on a phone, tap the patient's name first), or <span class="btn">Referral message</span> on Home. Choose who it is for: the ACIU senior, the consultant, the morning endorsement, or a unit such as GMS, HACT or MSW. The app writes the message from the record and lists what is still missing; tap an item to go to it. Edit the message, then tap <span class="btn">Copy</span> and paste it into Viber.</p>
+<div class="box warn"><span class="t">Full names</span><p>Referral messages use the patient's full name. Check the recipient before you send. The app does not send anything itself.</p></div>
 <h3>Progress note</h3>
 <ol class="steps">
   <li>Tap <span class="btn">Progress note</span> on Home, or <span class="btn">+ Progress note</span> on the patient card in Records (fastest).</li>

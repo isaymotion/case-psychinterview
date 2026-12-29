@@ -27,7 +27,7 @@ with sync_playwright() as p:
     pg.click('[data-open="c1"]'); pg.wait_for_timeout(150)
     check(pg.evaluate(cur_sec)=='0' and '#/r/c1/' in pg.url, 'a record opens at its first section, address names it: '+pg.url)
     pg.click('#railList [data-sec="8"]'); pg.wait_for_timeout(150); sec8=pg.locator('.sec-head h2').inner_text()
-    check(pg.url.endswith('#/r/c1/'+pg.evaluate("SCHEMAS.case.sections[8].id")), 'address follows the section')
+    check(pg.url.endswith('#/r/c1/'+pg.evaluate("secsFor(`case`,{})[8].id")), 'address follows the section')
     check('Dela Cruz' not in pg.url and '004512' not in pg.url, 'no patient detail in the address')
     pg.click('#back'); pg.wait_for_timeout(200)
     check(pg.locator(RECL).count()==1 and pg.url.endswith('#/records'), 'Records button returns to Records with a clean address: '+pg.url)
@@ -74,7 +74,7 @@ with sync_playwright() as p:
     pg.fill('#find','mental status'); pg.wait_for_timeout(150); check('Section' in pg.locator('#railList').inner_text(), 'find matches a section name')
     pg.fill('#find','zzqq'); pg.wait_for_timeout(150); check(pg.locator('#railList .nohit').count()==1, 'no match message')
     pg.fill('#find','<b>'); pg.wait_for_timeout(100); check(pg.locator('#railList b').count()==0, 'typed markup is not drawn')
-    pg.fill('#find',''); pg.wait_for_timeout(150); check(pg.locator('#railList [data-sec]').count()==pg.evaluate("SCHEMAS.case.sections.length"), 'clearing the box brings the sections back')
+    pg.fill('#find',''); pg.wait_for_timeout(150); check(pg.locator('#railList [data-sec]').count()==pg.evaluate("secsFor(`case`,{}).length"), 'clearing the box brings the sections back')
     # the patient's documents
     pg.click('#title'); pg.wait_for_timeout(150)
     check(pg.locator('.sheet [data-go]').count()==6 and pg.locator('.sheet [data-go][aria-current]').count()==1 and pg.locator('#dsPn').count()==1, 'documents sheet lists the six documents of this patient')

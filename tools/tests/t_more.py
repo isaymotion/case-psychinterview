@@ -68,7 +68,7 @@ with sync_playwright() as p:
     # ---- rating scales (v42) ----
     pg.evaluate("document.querySelectorAll('.scrim').forEach(x=>x.remove())")
     pg.goto(U+'#/records'); pg.reload(); pg.wait_for_timeout(300)   # v49: saved records and the backup reminder are on Records
-    ROS=pg.evaluate("SCHEMAS.case.sections.findIndex(s=>s.id==='ros')")
+    ROS=pg.evaluate("secsFor(`case`,{}).findIndex(s=>s.id==='ros')")
     pg.click('[data-open="c2"]'); pg.wait_for_timeout(150); pg.click(f'#railList [data-sec="{ROS}"]'); pg.wait_for_timeout(150)
     check(pg.locator('#sc-phq9').inner_text().strip()=='Not scored.' and pg.locator('#sc-gad7').count()==1, 'both scales are in the psychiatric review of systems, not scored')
     pg.click('[data-chk="rosChecks"] >> nth=0'); pg.fill('[data-f="rosDetails"]','Two weeks of low mood.'); pg.wait_for_timeout(150)
