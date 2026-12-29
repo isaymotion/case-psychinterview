@@ -4874,6 +4874,10 @@ const DocxImport = (() => {
   /* ----- What's new. Newest entry FIRST; id goes up by one each release (it is the key for the unseen badge).
      Add an entry on every release, with the cache number from sw.js as v. Types: feature (New), update (Improved), fix (Fixed). ----- */
   const CHANGELOG=[
+    {id:41, v:'v58', date:'2026-12-29', title:'Patients from Ward Kit', items:[
+      ['feature','Ward Kit can send a referral, endorsement or admitting orders draft here, so you can finish the full case without typing it again. Choose a new case or an existing one. Nothing you have typed is overwritten.'],
+      ['update','The app warns you if the details sent are for a patient with a different name from the case you chose.']
+    ]},
     {id:40, v:'v57', date:'2026-12-29', title:'ACIU admissions and referral messages', items:[
       ['feature','ACIU admission, on Home: the case form with the ACIU details, draft admitting orders and reminders to check before signing. You can type it, or paste a write-up from Claude.'],
       ['feature','Refer: writes a message for the ACIU senior, the consultant, the morning endorsement, or a unit such as GMS, HACT or MSW, and lists what is still missing. Copy it into Viber. The app sends nothing itself.'],
@@ -7538,13 +7542,15 @@ const DocxImport = (() => {
   }
 
 
-  /* ----- inbox: case material sent from the DSM-5-TR Study Companion (same origin, isaymotion.github.io).
+  /* ----- inbox: case material sent from the DSM-5-TR Study Companion or from Ward Kit (same origin, isaymotion.github.io).
+     Ward Kit items also carry ref and at (Ward Kit removes its own after 24 hours) and left: text with no field here, kept in "Text not yet placed".
      The other app writes an array of { from, title, fields:{fieldId:value}, notes } to localStorage "psyCaseApp.inbox".
      Merging never overwrites: empty fields are filled, text is appended, table rows and list items are added. ----- */
   const INBOX='psyCaseApp.inbox';
   let inboxOpen=false;
   function readInbox(){ try{ const v=JSON.parse(localStorage.getItem(INBOX)||'[]'); return Array.isArray(v) ? v.filter(x=>x && x.fields && typeof x.fields==='object') : []; }catch(e){ return []; } }
-  function clearInbox(){ try{ localStorage.removeItem(INBOX); }catch(e){} }
+  const inboxKey = x => JSON.stringify([x.from, x.ref, x.at, x.title, x.fields]);
+  function clearInbox(item){ try{ const left=readInbox().filter(x=>inboxKey(x)!==inboxKey(item)); if(left.length) localStorage.setItem(INBOX, JSON.stringify(left)); else localStorage.removeItem(INBOX); }catch(e){} }
   const blankS = v => !str(v);
   function mergeField(d, f, v){
     const id=f.id;
@@ -7607,6 +7613,11 @@ const DocxImport = (() => {
       const r=mergeField(d, f, fields[id]);
       if(r===1) filled.push(f.label); else if(r===2) added.push(f.label);
     });
+    if(item.from==='Ward Kit'){   // an ACIU admission or a referral draft
+      ['acEscape__d','acAssault__d','acSeniorTold__d'].forEach(k=>{ const v=item.fields[k], main=k.slice(0,-3); if(typeof v==='string' && v.trim() && !str(d[k]) && d[main]===item.fields[main]) d[k]=v; });
+      if(d.acUnit) Object.assign(d, { aciu:true });
+      if(typeof item.left==='string' && item.left.trim() && !str(d.acLeft).includes(item.left.trim())){ d.acLeft=[str(d.acLeft), item.left.trim()].filter(Boolean).join('\n'); added.push('Text not yet placed (section C)'); }
+    }
     rec.updated=Date.now();
     return {filled, added, skipped};
   }
@@ -7617,8 +7628,9 @@ const DocxImport = (() => {
     const n=Object.keys(item.fields).length;
     const list=Object.values(store.cases).filter(c=>c.kind==='case').sort((a,b)=>b.updated-a.updated);
     inboxOpen=true;
-    sheet(`<h3>Case material from the DSM-5-TR Study Companion</h3>
-      <p>${h(item.title||'')}${item.title?'. ':''}${n} protocol field${n===1?'':'s'} are ready: hospitalization history, substance history, diagnosis, differentials, formulation, risk, prognosis, goals, plans, discussion and references, depending on what was sent.</p>
+    const wk=item.from==='Ward Kit', from=wk?'Ward Kit':'the DSM-5-TR Study Companion', same=a=>str(a).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    sheet(`<h3>${wk?'Patient details from Ward Kit':'Case material from the DSM-5-TR Study Companion'}</h3>
+      ${wk?`<p><strong>${h(item.title||'No name yet')}</strong><br>The details typed for the referral, endorsement or admitting orders are ready.</p>`:`<p>${h(item.title||'')}${item.title?'. ':''}${n} protocol field${n===1?'':'s'} are ready: hospitalization history, substance history, diagnosis, differentials, formulation, risk, prognosis, goals, plans, discussion and references, depending on what was sent.</p>`}
       <p><strong>Choose the case to add it to.</strong> Nothing you have typed is overwritten: empty fields are filled, text is added below yours, and table rows are added.</p>
       ${list.length?`<ul class="pick">${list.map(c=>`<li><button data-into="${c.id}"><strong>${h(recTitle(c))}</strong><span>${h(recKind(c))}. Edited ${h(when(c.updated))}</span></button></li>`).join('')}</ul>`:''}
       <div class="tools"><button class="btn primary" data-newcase>Add to a new case</button><button class="btn" data-later>Not now</button><button class="btn quiet danger" data-discard>Discard</button></div>`,
@@ -7626,19 +7638,21 @@ const DocxImport = (() => {
       const done=()=>{ inboxOpen=false; close(); };
       const apply=id=>{
         const rec=store.cases[id]; if(!rec) return;
+        const a=same(rec.data.patient), b=same(item.fields.patient);
+        if(a && b && a!==b && !confirm(`This case is for ${str(rec.data.patient)}, but the details are for ${str(item.fields.patient)}. Add them anyway?`)) return;
         const res=mergeInbox(rec, item);
-        persist(); clearInbox(); done(); openRec(id);
+        persist(); clearInbox(item); done(); openRec(id);
         sheet(`<h3>Added to this case</h3>
           ${res.filled.length?`<p><strong>Filled:</strong> ${h(res.filled.join(', '))}.</p>`:''}
           ${res.added.length?`<p><strong>Added below what you had typed:</strong> ${h(res.added.join(', '))}.</p>`:''}
           ${!res.filled.length && !res.added.length?'<p>Everything sent was already in this case.</p>':''}
-          <p>Review each section, trim what you will not present, then build the slides with <strong>Presentation</strong>. Anticipated questions are in the Discussion section and go to the speaker notes.</p>
+          ${wk?'<p>Check each section against the chart. Text that has no field here is at the end of section C: move each line to its section.</p>':'<p>Review each section, trim what you will not present, then build the slides with <strong>Presentation</strong>. Anticipated questions are in the Discussion section and go to the speaker notes.</p>'}
           <div class="tools"><button class="btn primary" data-ok>OK</button></div>`, (s2,c2)=>{ s2.querySelector('[data-ok]').onclick=c2; });
       };
       s.querySelectorAll('[data-into]').forEach(b=>b.onclick=()=>apply(b.dataset.into));
       s.querySelector('[data-newcase]').onclick=()=>{ newCase(); apply(cur); };
       s.querySelector('[data-later]').onclick=done;
-      s.querySelector('[data-discard]').onclick=()=>{ if(confirm('Discard the material sent from the DSM-5-TR Study Companion?')){ clearInbox(); done(); } };
+      s.querySelector('[data-discard]').onclick=()=>{ if(confirm(`Discard the material sent from ${from}?`)){ clearInbox(item); done(); } };
       s.onclick=e=>{ if(e.target===s) done(); };
     });
   }
