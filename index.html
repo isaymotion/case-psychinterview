@@ -85,6 +85,16 @@ textarea.big{min-height:180px}
 .scandone{margin:6px 0 20px;border:1px dashed var(--line);border-radius:10px;padding:10px 14px;background:var(--wash)}
 .scandone summary{cursor:pointer;font-weight:600;color:var(--ink-2);min-height:32px}
 .copytext{width:100%;min-height:260px;font-size:14px}
+.rf-msg{width:100%;min-height:230px;font-size:15.5px;line-height:1.45;margin:4px 0 0}
+.sheet textarea[data-rx]{min-height:48px}
+.rf-note{margin:8px 0 12px;font-size:14.5px;color:var(--ink-2)}
+.rf-miss{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:var(--wash);border:1px solid var(--line);font-size:14.5px}
+.rf-miss .linkbtn{background:none;border:0;padding:4px 2px;min-height:32px;color:var(--blue);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.rf-hints{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.rf-hints li{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.rf-hints li>span{flex:1 1 240px}
+.rf-hints li.warn{border-left:3px solid var(--risk);background:var(--risk-wash)}
+.rf-side{margin:12px 0 0;padding:10px 12px;border-radius:10px;border:1px dashed var(--line);font-size:14.5px}
 .scandone pre{white-space:pre-wrap;font:inherit;font-size:14.5px;color:var(--ink-2);margin:8px 0}
 ul.sorted{list-style:none;padding:0;margin:0 0 14px}
 ul.sorted li{padding:8px 0;border-bottom:1px solid var(--line)}
@@ -387,7 +397,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .btn.ghost:active{background:rgba(255,255,255,.12)}
 .btn.ghost .ic{width:20px;height:20px}
 .badge{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--gold);color:#1B2A3A;font:700 12px/20px var(--sans);text-align:center}
-.k-case{--k:var(--blue)} .k-pn{--k:#2F7A6B} .k-dc{--k:#7A4E7E} .k-mc{--k:#8A5A12} .k-ca{--k:#4E5A96} .k-pw{--k:#6B5B2E} .k-rx{--k:#8E3B6E} .k-ho{--k:#9E3A38} .k-sp{--k:#1F7A8C} .k-op{--k:#3D7A35}
+.k-case{--k:var(--blue)} .k-pn{--k:#2F7A6B} .k-dc{--k:#7A4E7E} .k-mc{--k:#8A5A12} .k-ca{--k:#4E5A96} .k-pw{--k:#6B5B2E} .k-rx{--k:#8E3B6E} .k-ho{--k:#9E3A38} .k-sp{--k:#1F7A8C} .k-op{--k:#3D7A35} .k-ac{--k:#A34A1F} .k-rf{--k:#5B4B9A}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .k-ac{--k:#F0A27C} :root:not([data-theme="light"]) .k-rf{--k:#BDB0F0} }
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .k-pn{--k:#7FCBB9} :root:not([data-theme="light"]) .k-dc{--k:#D2A6D6} :root:not([data-theme="light"]) .k-mc{--k:#E0B66C} :root:not([data-theme="light"]) .k-ca{--k:#A9B4EA} :root:not([data-theme="light"]) .k-pw{--k:#D8C48A} :root:not([data-theme="light"]) .k-rx{--k:#E6A6CB} :root:not([data-theme="light"]) .k-ho{--k:#E39A97} :root:not([data-theme="light"]) .k-sp{--k:#7CC7D6} :root:not([data-theme="light"]) .k-op{--k:#9BD08F} }
 .kic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none;color:var(--k);background:color-mix(in srgb,var(--k) 14%,transparent)}
 .home{max-width:1180px;padding:26px 20px 60px}
@@ -535,6 +546,7 @@ body{zoom:var(--tz,1)}
 @container bar (max-width:860px){ .bar .x-long{display:none} }
 @container bar (max-width:480px){ .bar .hide-xs{display:none} }
 .bar #back{min-width:44px}
+@container bar (max-width:720px){ .bar .hide-md{display:none} }
 @container bar (max-width:600px){ .bar .hide-sm{display:none} .bar{gap:6px;padding:0 10px} .bar .btn{padding:9px 10px} }
 .btn.ghost.ico{justify-content:center;min-width:44px;padding:9px 10px;font-weight:700}
 .look-row{margin:0 0 18px}
@@ -744,6 +756,7 @@ body.dropping::after{content:'Drop a Word file to open it, or a backup file to r
 <body>
 <noscript>This app needs JavaScript turned on in Safari.</noscript>
 <script src="data/howto.js"></script>
+<script src="data/referrals.js"></script>
 <script src="js/tour.js"></script>
 <script src="slides.js"></script>
 <script src="pdf.js"></script>
@@ -774,6 +787,12 @@ function scaleLine(f, d){
   return (s.done ? `${f.scale}: ${s.total}/${s.max} (${s.band})` : `${f.scale}: incomplete, ${s.n} of ${s.of} items scored (subtotal ${s.total})`) + (s.flag ? `; item ${parseInt(f.flag,10)} above 0` : '');
 }
 
+/* ACIU admission sections (v56): shown when the case was started as an ACIU admission, or when one of their fields is filled (a file opened from Word) */
+const ACIU_KEYS = ['acUnit','acBrought','acContact','acAddress','acEdu','acBrief','acEscape','acAssault','acSenior','acSeniorTold','acLeft','ordRel','ordDiet','ordDx','ordPrec','ordOther'];
+function aciuOn(d){ return !!d && (d.aciu===true || ACIU_KEYS.some(k=>Array.isArray(d[k]) ? d[k].length>0 : !!d[k])); }
+/* the sections of a form that apply to this record */
+const secsFor = (kind, d) => SCHEMAS[kind].sections.filter(s=>!s.when || s.when(d||{}));
+
 const SECTIONS = [
   { id:'enc', num:'A', title:'Patient & encounter information', fields:[
     {t:'text', id:'patient', label:'Patient name', hint:'Surname, First name Middle initial. For example: Santos, Maria Clara R.'},
@@ -789,6 +808,19 @@ const SECTIONS = [
     {t:'text', id:'preparedBy', label:'Prepared by', hint:'Resident presenting the case.'},
     {t:'text', id:'supervisedBy', label:'Supervised by', hint:'Consultant or attending supervising the case.'},
     {t:'lines', id:'objectives', label:'Objectives', n:2, hint:'For example: To discuss the diagnosis and management of …'}
+  ]},
+  { id:'aciu', num:'C', title:'ACIU admission', when:d=>aciuOn(d), aciu:true, note:'Shown only for ACIU admissions. These details go into the referral messages, the endorsement and the admitting orders; they show in the Word case form, not in the case presentation protocol or on the slides. A copy without the name leaves out the address, contact number, companion and senior.', fields:[
+    {t:'radio', id:'acUnit', label:'Admit to', o:REFERRALS.ORDERS.unit},
+    {t:'text', id:'acBrought', label:'Brought by', hint:'Relatives, barangay or social worker. For example: her sister, Ana Santos.'},
+    {t:'text', id:'acContact', label:'Contact number of relative / companion'},
+    {t:'text', id:'acAddress', label:'Address'},
+    {t:'text', id:'acEdu', label:'Educational attainment'},
+    {t:'area', id:'acBrief', label:'HPI in brief', hint:'Two to four lines for the messages. If blank, the full HPI is used.'},
+    {t:'radio', id:'acEscape', label:'Escape risk', o:['None noted','Present'], detail:'Details'},
+    {t:'radio', id:'acAssault', label:'Assault risk', o:['None noted','Present'], detail:'Details'},
+    {t:'text', id:'acSenior', label:'ACIU senior'},
+    {t:'radio', id:'acSeniorTold', label:'Already referred to the ACIU senior', o:['Yes','No'], detail:"Senior's advice"},
+    {t:'area', id:'acLeft', label:'Text not yet placed', legacy:true, hint:'From the pasted write-up. Move each line to its section, then clear this box.'}
   ]},
   { id:'idd', num:'1', title:'Identifying data', fields:[
     {t:'text', id:'marital', label:'Marital status'},
@@ -1029,6 +1061,13 @@ const SECTIONS = [
     {t:'table', id:'planTable', label:'Plan by domain', c:['Domain','Plan / intervention','Dose / frequency / timing','Monitoring / follow-up'], rows:5},
     {t:'area', id:'safetyPlan', label:'Safety plan / emergency instructions'},
     {t:'area', id:'followup', label:'Follow-up', hint:'Timing, service, responsible clinician, emergency contact.'}
+  ]},
+  { id:'aciuOrd', num:'28B', title:'Admitting orders (draft)', when:d=>aciuOn(d), aciu:true, note:'The usual list from the First Year Guide. Untick what does not apply. Medicines come from section 28; the app never suggests a dose.', fields:[
+    {t:'radio', id:'ordRel', label:'Watcher', o:REFERRALS.ORDERS.relatives, hint:'Confirm the current rule for ACIU 1.'},
+    {t:'checks', id:'ordDiet', label:'Diet', o:REFERRALS.ORDERS.diet},
+    {t:'checks', id:'ordDx', label:'Diagnostics', o:REFERRALS.ORDERS.dx},
+    {t:'checks', id:'ordPrec', label:'Strict precautions', o:REFERRALS.ORDERS.prec},
+    {t:'area', id:'ordOther', label:'Other orders', hint:'One per line.'}
   ]},
   { id:'disc', num:'29', title:'Discussion & references', fields:[
     {t:'area', id:'discussion', label:'Discussion', hint:'Literature on the case: diagnosis, differentials, management, and how this case compares.', big:true},
@@ -3714,7 +3753,7 @@ const DocxGen = (() => {
       : [str(d.patient), str(d.mrn)&&'MRN '+str(d.mrn), str(d.datetime), (kind==='pn' && str(d.hday)) ? 'Hospital day '+str(d.hday) : '']).filter(Boolean).join('  |  ');
     if(sub) body.push(para({align:'center', after:200, runs:[{text:sub, color:C.grey, sz:20}]}));
     let lastGroup = null;
-    sch.sections.forEach(s=>{
+    sch.sections.filter(s=>!s.when || s.when(d)).forEach(s=>{
       if(s.group && s.group!==lastGroup){
         body.push(para({style:'Heading1', runs:[{text:s.num.replace(/[A-Z]$/,'')+'. '+s.group}]}));
         if(s.groupNote) body.push(para({after:60, runs:[{text:s.groupNote, i:true, color:C.grey, sz:18}]}));
@@ -4436,8 +4475,9 @@ const DocxImport = (() => {
         let v=text; if(f.quote) v=v.replace(/^[“"]\s*/,'').replace(/\s*[”"]$/,'');
         d[f.id]=v; return; }
       case 'checks': {
-        const body=text.replace(/^\s*\d+\s*\/\s*\d+\s*positive\s*:?\s*/i,'');
-        const got=[]; body.split(/\s*[,;\n]\s*/).filter(Boolean).forEach(x=>{ const o=pick(f.o,x); if(o){ if(!got.includes(o)) got.push(o); } else miss.push(label+': '+x); });
+        let body=text.replace(/^\s*\d+\s*\/\s*\d+\s*positive\s*:?\s*/i,'');
+        const got=[]; f.o.filter(o=>o.includes(',')).sort((x,y)=>y.length-x.length).forEach(o=>{ if(body.includes(o)){ got.push(o); body=body.replace(o,''); } });   // choices such as "BUN, BUA, Crea" contain commas
+        body.split(/\s*[,;\n]\s*/).filter(Boolean).forEach(x=>{ const o=pick(f.o,x); if(o){ if(!got.includes(o)) got.push(o); } else miss.push(label+': '+x); });
         d[f.id]=f.o.filter(o=>got.includes(o)); return; }
       case 'radio': {
         let rest=text.trim(), v=null;
@@ -4538,7 +4578,7 @@ const DocxImport = (() => {
       return null;
     };
     const handleP = p => {
-      const t=paraText(p).trim(); const m=t.match(/^(A|B|\d{1,2}[A-G]?)\.\s+(.+)$/); if(!m) return;
+      const t=paraText(p).trim(); const m=t.match(/^(A|B|C|\d{1,2}[A-G]?)\.\s+(.+)$/); if(!m) return;
       // Sections were renumbered to follow the hospital's format, so match the title first
       const byTitle = SECS.find(s=>norm(s.title)===norm(m[2]));
       if(byTitle){ sec=byTitle; return; }
@@ -4815,7 +4855,7 @@ const DocxImport = (() => {
   function toast(t, act, fn){ document.querySelectorAll('.toast').forEach(x=>x.remove()); const el=document.createElement('div'); el.className='toast'; el.setAttribute('role','status'); el.textContent=t; if(act){ el.classList.add('act'); const b=document.createElement('button'); b.textContent=act; b.onclick=()=>{ el.remove(); fn(); }; el.appendChild(b); } document.body.appendChild(el); setTimeout(()=>el.remove(), act?15000:3600); }
   const R = () => store.cases[cur];
   const D = () => R().data;
-  const SECS = rec => { rec=rec||R(); return rec.kind==='op' ? opdSections(rec.data) : SCHEMAS[rec.kind].sections; };
+  const SECS = rec => { rec=rec||R(); return secsFor(rec.kind, rec.data); };
   const newId = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   const when = t => new Date(t).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'});
   const progress = rec => SECS(rec).filter(s=>sectionStarted(s,rec.data)).length;
@@ -4834,6 +4874,12 @@ const DocxImport = (() => {
   /* ----- What's new. Newest entry FIRST; id goes up by one each release (it is the key for the unseen badge).
      Add an entry on every release, with the cache number from sw.js as v. Types: feature (New), update (Improved), fix (Fixed). ----- */
   const CHANGELOG=[
+    {id:40, v:'v57', date:'2026-12-29', title:'ACIU admissions and referral messages', items:[
+      ['feature','ACIU admission, on Home: the case form with the ACIU details, draft admitting orders and reminders to check before signing. You can type it, or paste a write-up from Claude.'],
+      ['feature','Refer: writes a message for the ACIU senior, the consultant, the morning endorsement, or a unit such as GMS, HACT or MSW, and lists what is still missing. Copy it into Viber. The app sends nothing itself.'],
+      ['update','Referral messages use the patient’s full name. Templates and reminders follow the First Year Guide. Check every message and order before you use it.'],
+      ['fix','Opening an edited Word file: choices that contain a comma are read back correctly.']
+    ]},
     {id:39, v:'v56', date:'2026-12-29', title:'Google Docs for OPD notes', items:[
       ['feature','OPD notes and case summaries can be saved to Google Docs, like the other documents. Tap Export, then Google Docs. The privacy check still runs first.'],
       ['feature','Google account, in the ☰ menu: sign in, use another account or sign out. After each save, the app shows which Google account the file went to.']
@@ -5027,11 +5073,13 @@ const DocxImport = (() => {
   const STARTS=[
     {g:'During the admission'},
     {id:'new', k:'case', t:'New case', s:'Initial interview and MSE'},
+    {id:'newac', k:'ac', t:'ACIU admission', s:'History, admitting orders and referral'},
     {id:'newpn', k:'pn', t:'Progress note', s:'Follow-up visit'},
     {id:'newdc', k:'dc', t:'Discharge summary', s:'End of admission'},
     {g:'Outpatient (OPD)'},
     {id:'newop', k:'op', t:'OPD note', s:'Consult or follow-up; scan a chart page'},
     {g:'On call'},
+    {id:'newrf', k:'rf', t:'Referral message', s:'Viber text for a senior, consultant or unit'},
     {id:'newho', k:'ho', t:'Handover sheet', s:'Active inpatients on one page'},
     {g:'Documents for the patient'},
     {id:'newrx', k:'rx', t:'Prescription', s:'A5 PDF from the patient\'s medicines, with S2 sheets'},
@@ -5172,7 +5220,7 @@ const DocxImport = (() => {
     backup:'<path d="M12 4v10M8 10.5l4 4 4-4M5 15.5v3A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-3"/>'
   };
   const nic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${NAV_ICONS[n]}</svg>`;
-  const START_FN = { new:()=>newCase(), newpn:()=>chooseProgressSource(), newdc:()=>chooseDischargeSource(), newop:()=>chooseOPDSource(), newho:()=>newHandover(), newmc:()=>chooseCertSource(), newca:()=>chooseAbstractSource(), newpw:()=>choosePWSource(), newrx:()=>chooseRxSource(), newsp:()=>chooseSafetySource() };
+  const START_FN = { new:()=>newCase(), newac:()=>newAciuSheet(), newrf:()=>chooseReferSource(), newpn:()=>chooseProgressSource(), newdc:()=>chooseDischargeSource(), newop:()=>chooseOPDSource(), newho:()=>newHandover(), newmc:()=>chooseCertSource(), newca:()=>chooseAbstractSource(), newpw:()=>choosePWSource(), newrx:()=>chooseRxSource(), newsp:()=>chooseSafetySource() };
   /* what Search and the Records filter match: patient name, document type and MRN */
   const recSearchKey = c => (recTitle(c)+' '+recKind(c)+' '+str(c.data.mrn)).toLowerCase();
   const kindShort = c => recKind(c).split(',')[0];
@@ -5662,6 +5710,163 @@ const DocxImport = (() => {
     const id=newId();
     store.cases[id] = {id, kind:'case', created:Date.now(), updated:Date.now(), data:{ datetime:when(Date.now()), interviewer:store.last.interviewer||'', attending:store.last.attending||'', preparedBy:store.last.interviewer||'', supervisedBy:store.last.supervisedBy||'' }};
     persist(); openRec(id);
+  }
+
+  /* ----- ACIU admissions and referral messages (v56). The wording, units, orders and rules are in data/referrals.js, shared with Ward Kit;
+     here a record is turned into plain facts, and the screens are drawn. Messages carry the patient's full name (hospital practice). Nothing is sent by the app. ----- */
+  const canRefer = rec => ['case','pn','op'].includes(rec.kind);
+  const aciuDefaults = d => ({ aciu:true, ordDx:(d.ordDx||[]).length?d.ordDx:REFERRALS.DEFAULT_DX.slice(), ordPrec:(d.ordPrec||[]).length?d.ordPrec:REFERRALS.ORDERS.prec.slice() });
+  const NORMAL_MSE = ['Well-groomed','Appropriate clothing','Appears stated age','Eye contact appropriate','Rate normal','Volume normal','Normal fluency','No abnormal thought content elicited','Suicidal ideation','Homicidal / violent ideation','Stable level of consciousness'];
+  /* the abnormal or notable findings ticked in the MSE, in one line */
+  function pertinentMSE(d){
+    const pick = k => (Array.isArray(d[k])?d[k]:[]).filter(x=>!NORMAL_MSE.includes(x) && x!=='Other').map(lc), a=[];
+    const add = (label, items) => { const t=items.filter(Boolean).join(', '); if(t) a.push(label+t); };
+    add('', pick('appChecks')); add('speech and thought process: ', pick('speechChecks')); add('mood ', [str(d.mood)&&quoted(d.mood)]); add('affect ', pick('affectChecks'));
+    add('thought content: ', [...pick('tcChecks'), str(d.delusions)]); add('perception: ', [...pick('percChecks'), str(d.percNarr)]); add('sensorium: ', pick('cogChecks'));
+    if(d.insight) a.push('insight '+lc(d.insight)); if(d.judgment) a.push('judgment '+lc(d.judgment));
+    const t=a.join('; '); return t ? t[0].toUpperCase()+t.slice(1) : '';
+  }
+  /* "active, with plan, no intent": only what was ticked */
+  function riskWords(v, main){
+    v=v||{}; if(!v[main]) return '';
+    const more=Object.entries(v).filter(([k,x])=>k!==main && str(x)).map(([k,x])=>k.toLowerCase()+' '+x.toLowerCase());
+    return lc(v[main])+(v[main]==='Denied' && !more.some(x=>/present/.test(x)) ? '' : more.length?' ('+more.join(', ')+')':'');
+  }
+  function referFacts(rec){
+    const d=rec.data, k=rec.kind, join=(...a)=>a.map(str).filter(Boolean).join('\n'), lab=(l,v)=>str(v)?l+str(v):'';
+    const as=splitAgeSex(d.agesex), age=(str(d.agesex).match(/\d{1,3}/)||[])[0], sx=patientSexOf(d), vit=d.vitals||{};
+    const labs=k==='case' ? labsDone(d) : [], admit=k==='pn' ? str(d.admitDate) : k==='case' ? str(d.datetime).replace(/,?\s*\d{1,2}:\d{2}.*$/,'') : '';
+    const subst=(d.subTable||[]).filter(r=>r.some(c=>str(c))).map(r=>r.map(str).filter(Boolean).join(', ')).join('; ') || (d.subChecks||[]).join(', ');
+    const ana=[['Infancy and early childhood',d.anaInfancy],['Childhood',d.anaChild],['Adolescence',d.anaAdol],['Adulthood',d.anaAdult],['Current situation',d.living]].filter(x=>str(x[1])).map(x=>x[0]+': '+str(x[1])).join('\n');
+    const yes=(v,det)=>v==='Present' ? 'present'+(str(det)?', '+str(det):'') : v ? 'none noted' : '';
+    const parts=d.mseParts ? Object.entries(d.mseParts).filter(([,x])=>str(x)).map(([n,x])=>n+': '+str(x)).join('; ') : '';
+    return {
+      name:str(d.patient), mrn:str(d.mrn), age:age?+age:null, sex:sx==='U'?'':sx, agesex:as.age ? as.age+(as.sex?'/'+as.sex[0]:sx!=='U'?'/'+sx:'') : str(d.agesex),
+      unit:str(d.location)||str(d.acUnit), hd:k==='pn' ? (str(d.hday)||hdOn(admit,new Date())) : k==='case' && aciuOn(d) ? hdOn(admit,new Date()) : '',
+      address:str(d.acAddress), edu:str(d.acEdu), religion:str(d.religion), brought:str(d.acBrought)||str(d.companion), contact:str(d.acContact),
+      cc:str(d.cc), hpi:str(d.hpi), brief:str(d.acBrief), anamnesis:ana,
+      pastPsych:join(d.priorDx, lab('Admissions: ',d.hosp), lab('Medications tried: ',d.pastMeds), lab('Past attempts: ',d.pastAttempts), k==='op'?d.pastHx:''),
+      medical:join(d.medhx, lab('Allergies: ',d.allergies)), allergies:str(d.allergies), family:str(d.famhx), substance:subst||str(d.subst),
+      pregnancy:str(d.pregnant)||str(d.lmp)||(((d.labPanels||{}).preg)||''),
+      vs:[['BP','BP'],['HR','HR'],['PR','PR'],['RR','RR'],['Temp','T'],['SpO₂','O2 sat'],['O₂ sat','O2 sat']].filter(x=>str(vit[x[0]])).map(x=>x[1]+' '+str(vit[x[0]])).join(', '),
+      mse:k==='op' ? (str(d.mseNarr)||parts) : (pertinentMSE(d)||str(d.mseNarr)), si:riskWords(d.si,'SI'), hi:riskWords(d.hi,'HI'),
+      dx:str(d.primaryDx)||str(d.admitImp), meds:medsCompact(d.meds), goals:[...(d.goalsImm||[]),...(d.goalsShort||[])].map(str).filter(Boolean).join('; '),
+      escape:yes(d.acEscape,d.acEscape__d), assault:yes(d.acAssault,d.acAssault__d), senior:str(d.acSenior), seniorTold:d.acSeniorTold||'', seniorSaid:str(d.acSeniorTold__d),
+      changes:str(d.changes), readmitted:!!str(d.hosp) && !/^(none|no\b|n\/?a)/i.test(str(d.hosp)),
+      labs:labs.flatMap(p=>p.rows), cxr:str((d.labPanels||{}).cxr), otherLabs:join((d.labPanels||{}).other, k==='pn'?d.labs:'', d.objExtra),
+      orders:{ unit:d.acUnit||'', relatives:d.ordRel||'', diet:d.ordDiet||[], dx:d.ordDx||[], prec:d.ordPrec||[], other:str(d.ordOther) }
+    };
+  }
+  /* "Changes today" also holds diet, tests and referrals: only lines with a dose or a medicine on the list are medication adjustments */
+  const medChanges = (d, t) => { const names=(d.meds||[]).map(r=>str(r&&r[0]).replace(/\[check\]/gi,'').trim().split(/\s+/)[0].toLowerCase()).filter(x=>x.length>3);
+    return t.split(/[\n;]+/).map(str).filter(l=>/\d\s*(mg|mcg|g|ml|tabs?|caps?)\b/i.test(l) || names.some(n=>l.toLowerCase().includes(n))).join('; '); };
+  /* where a missing item is typed, per form: [section field] */
+  const FACT_FIELD = { name:'patient', agesex:'agesex', unit:'acUnit', cc:'cc', hpi:'hpi', mse:'mseNarr', si:'si', hi:'hi', vs:'vitals', allergies:'allergies', medical:'medhx', substance:'subTable', pastPsych:'priorDx', brought:'acBrought', dx:'primaryDx', meds:'meds',
+    pregnancy:'pregnant', seniorTold:'acSeniorTold', address:'acAddress', edu:'acEdu', religion:'religion', anamnesis:'anaInfancy', family:'famhx' };
+  const orderChecksHTML = rec => { const a=REFERRALS.checks(referFacts(rec)); return a.length ? `<h3 class="subhead small">Check before signing</h3><ul class="rf-hints">${a.map(x=>`<li${x.warn?' class="warn"':''}><span>${h(x.t)}</span>${x.add?`<button class="btn sm" data-oadd="${h(JSON.stringify(x.add))}">Add</button>`:''}</li>`).join('')}</ul>` : ''; };
+  async function copyText(t, ta){ try{ await navigator.clipboard.writeText(t); return true; }catch(e){ if(ta){ ta.focus(); ta.select(); } return false; } }
+  const shareBtn = id => navigator.share ? `<button class="btn" id="${id}">Share</button>` : '';
+  async function shareText(t){ try{ await navigator.share({text:t}); }catch(e){ if(!e || e.name!=='AbortError') toast('Sharing is not available here. Use Copy instead.'); } }
+  function copySheet(title, text, note){
+    sheet(`<h3>${h(title)}</h3><p class="rf-note">${h(note)}</p><textarea class="rf-msg" id="csText" aria-label="${h(title)}">${h(text)}</textarea>
+      <div class="tools"><button class="btn primary" id="csCopy">Copy</button>${shareBtn('csShare')}<button class="btn quiet" data-close>Close</button></div>`, (s2,close)=>{
+      const ta=s2.querySelector('#csText'); s2.querySelector('[data-close]').onclick=close; grow(ta);
+      s2.querySelector('#csCopy').onclick=async ()=>toast(await copyText(ta.value,ta) ? 'Copied.' : 'Text selected. Tap Copy.');
+      const sb=s2.querySelector('#csShare'); if(sb) sb.onclick=()=>shareText(ta.value);
+    }, 'wide');
+  }
+  /* The message window. Edited wording and the reason are kept with the record (rec.refer), never in the exported file. */
+  function referSheet(start){
+    const rec=R(), T=REFERRALS.TARGETS.filter(t=>t.group!=='New ACIU admission' || rec.kind==='case');
+    rec.refer=rec.refer||{};
+    let id = start || (T.some(t=>t.id===rec.refer.last) ? rec.refer.last : rec.kind==='case' && aciuOn(rec.data) ? 'senior' : rec.kind==='case' ? 'update' : 'gms');
+    const slot = () => rec.refer[id] = rec.refer[id] || {}, make = () => REFERRALS.build(id, referFacts(rec), slot());
+    const groups=[...new Set(T.map(t=>t.group))];
+    sheet(`<div class="sheet-head"><h3>Referral message</h3><button class="btn" style="min-height:44px" data-close>Close</button></div>
+      <label class="field" style="display:block"><span class="lab">Who is it for?</span><select id="rfTo">${groups.map(g=>`<optgroup label="${h(g)}">${T.filter(t=>t.group===g).map(t=>`<option value="${t.id}"${t.id===id?' selected':''}>${h(t.label)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+      <div id="rfBody"></div>`, (s2,close)=>{
+      const q=x=>s2.querySelector(x), body=q('#rfBody');
+      q('[data-close]').onclick=close;
+      const save=()=>{ queueSave(); };
+      const LBL={ update:{reason:'Question or decision needed', findings:'What changed, and when'}, reassess:{reason:'Medication changes, if any', findings:'MSE findings, if different from the record'}, urgent:{reason:'What kind of event', findings:'What happened', result:'What was done'}, msw:{reason:'Help needed with', findings:'Details, and by when'} };
+      const draw=()=>{
+        const f=referFacts(rec), x=slot(), t=REFERRALS.target(id), l=LBL[id]||{reason:'Reason', findings:'Pertinent findings', result:'Pertinent result'}, isNew=t.group==='New ACIU admission';
+        if(x.seen===undefined){ x.seen=1; if(id==='reassess') x.reason=medChanges(rec.data, f.changes); if(id==='update') x.findings=f.changes; }
+        const hints=isNew ? [] : REFERRALS.labHints(f).filter(z=>['update'].includes(id) || z.to===id || (id==='gms' && !z.to));
+        const m=make(), edited=typeof x.text==='string', miss=REFERRALS.missing(id, f, x), longHpi=(id==='senior'||id==='consultant') && !f.brief && f.hpi.length>500;
+        body.innerHTML=`${t.note?`<p class="${id==='urgent'||id==='hact'?'warn-box':'rf-note'}">${h(t.note)}</p>`:''}
+          ${id==='reassess'?`<div class="field" role="group" aria-label="Reassessed as"><span class="lab">Reassessed as</span><div class="seg">${REFERRALS.REASSESS.map(o=>`<button data-rs="${h(o)}" aria-pressed="${x.status===o}">${h(o)}</button>`).join('')}</div></div>`:''}
+          ${hints.length?`<ul class="rf-hints">${hints.map((z,i)=>`<li><span>${h(z.t)}</span><button class="btn sm" data-use="${i}">Use this result</button></li>`).join('')}</ul>`:''}
+          ${isNew?'':['reason','result','findings'].filter(k=>l[k]).map(k=>`<label class="field" style="display:block"><span class="lab">${h(l[k])}</span>${k==='reason' && REFERRALS.REASONS[id]?`<span class="chips" style="margin:4px 0 8px">${REFERRALS.REASONS[id].map(o=>`<button type="button" class="chip" data-why="${h(o)}" aria-pressed="${x.reason===o}">${h(o)}</button>`).join('')}</span>`:''}<textarea data-rx="${k}" rows="1">${h(x[k]||'')}</textarea></label>`).join('')}
+          <div class="rf-miss" id="rfMiss"></div>
+          ${longHpi?'<p class="rf-note">The HPI is long for a message. Fill in <strong>HPI in brief</strong> in section C to shorten it.</p>':''}
+          <label><span class="lab">Message</span><textarea class="rf-msg" id="rfMsg">${h(edited?x.text:m.text)}</textarea></label>
+          <p class="rf-note" id="rfState"></p>
+          <div class="tools"><button class="btn primary" id="rfCopy">Copy</button>${shareBtn('rfShare')}<button class="btn quiet" id="rfReset">Start over from the record</button></div>
+          <div id="rfSide"></div>`;
+        const ta=q('#rfMsg');
+        const state=()=>{ const on=typeof x.text==='string', now=make();
+          q('#rfReset').hidden=!on;
+          q('#rfState').textContent = on ? (x.base!==now.text ? 'You edited this message, and the details changed after that. Check it, or start over from the record.' : 'You edited this message. Your wording is kept with this record.') : 'Read it before you send it. The app does not send anything.';
+          q('#rfSide').innerHTML = now.side ? `<div class="rf-side"><strong>For your side notes:</strong> ${h(now.side)} <button class="btn sm" id="rfSideCopy">Copy</button></div>` : '';
+          const sc=q('#rfSideCopy'); if(sc) sc.onclick=async ()=>toast(await copyText(now.side) ? 'Side note copied.' : 'Could not copy. Select the text instead.');
+          const ms=REFERRALS.missing(id, referFacts(rec), x), F=FIELDS[rec.kind], where=k=>{ const fid=k==='unit' && !(aciuOn(rec.data) && rec.kind==='case') ? 'location' : k==='mse' && rec.kind==='case' ? 'appChecks' : FACT_FIELD[k]; const i=F[fid] ? SECS().findIndex(z=>z.fields.some(y=>y.id===fid)) : -1; return i<0 ? null : [i,fid]; };
+          const bx=q('#rfMiss'); bx.hidden=!ms.length; bx.innerHTML='<strong>Still missing:</strong> '+ms.map(z=>where(z.k)?`<button class="linkbtn" data-miss="${h(z.k)}">${h(z.t)}</button>`:h(z.t)).join(', ');
+          bx.querySelectorAll('[data-miss]').forEach(b=>b.onclick=()=>{ const w=where(b.dataset.miss); close(); goSec(w[0], w[1]); });
+        };
+        const rebuild=()=>{ if(typeof x.text!=='string'){ ta.value=make().text; grow(ta); } state(); save(); };
+        ta.oninput=()=>{ if(typeof x.text!=='string') x.base=make().text; x.text=ta.value; grow(ta); state(); save(); };
+        body.querySelectorAll('[data-rx]').forEach(e=>{ e.oninput=()=>{ x[e.dataset.rx]=e.value; grow(e); rebuild(); }; grow(e); });
+        body.querySelectorAll('[data-why]').forEach(b=>b.onclick=()=>{ x.reason = x.reason===b.dataset.why ? '' : b.dataset.why; save(); draw(); });
+        body.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{ x.status = x.status===b.dataset.rs ? '' : b.dataset.rs; save(); draw(); });
+        body.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{ const z=hints[+b.dataset.use]; if(id==='update') x.findings=[str(x.findings), z.result||z.reason].filter(Boolean).join('\n'); else { x.reason=z.reason; x.result=z.result; } save(); draw(); });
+        q('#rfReset').onclick=()=>{ if(!confirm('Discard your wording and rebuild the message from the record?')) return; delete x.text; delete x.base; save(); draw(); };
+        q('#rfCopy').onclick=async ()=>toast(await copyText(ta.value,ta) ? 'Copied. Paste it into Viber.' : 'Text selected. Tap Copy.');
+        { const sb=q('#rfShare'); if(sb) sb.onclick=()=>shareText(ta.value); }
+        grow(ta); state();
+      };
+      q('#rfTo').onchange=e=>{ id=e.target.value; rec.refer.last=id; save(); draw(); };
+      draw();
+    }, 'wide');
+  }
+  function chooseReferSource(){
+    const list=Object.values(store.cases).filter(c=>canRefer(c) && c.id!=='tour').sort((a,b)=>b.updated-a.updated);
+    sheet(`<h3>Referral message</h3><p>${list.length?'Choose the patient. The message is written from that record, and you can edit it before you copy it.':'Referral messages are written from a saved record. Start an ACIU admission or a progress note first.'}</p>
+      ${list.length?`<ul class="pick">${list.map(c=>`<li><button data-src="${c.id}"><strong>${h(recTitle(c))}</strong><span>${h(recKind(c))}${str(c.data.datetime)?'. '+h(str(c.data.datetime)):''}</span></button></li>`).join('')}</ul>`:''}
+      <div class="tools">${list.length?'':'<button class="btn primary" data-ac>New ACIU admission</button>'}<button class="btn quiet" data-close>Cancel</button></div>`, (s2,close)=>{
+      s2.querySelector('[data-close]').onclick=close; const a=s2.querySelector('[data-ac]'); if(a) a.onclick=()=>{ close(); newAciuSheet(); };
+      s2.querySelectorAll('[data-src]').forEach(b=>b.onclick=()=>{ close(); openRec(b.dataset.src); referSheet(); }); });
+  }
+  function newAciu(fill, left){
+    newCase(); const rec=R(), d=rec.data; Object.assign(d, aciuDefaults(d), fill||{}); if(left && left.length) d.acLeft=left.join('\n');
+    rec.at='aciu'; persist(); openRec(rec.id);
+  }
+  function newAciuSheet(){
+    sheet(`<h3>New ACIU admission</h3><p>The full case form, with the ACIU details, draft admitting orders and referral messages added.</p>
+      <ul class="pick"><li><button data-new><strong>Start typing</strong><span>Opens on the ACIU details.</span></button></li>
+        <li><button data-paste><strong>Paste a write-up from Claude</strong><span>Sorts a finished admission write-up into the sections.</span></button></li></ul>
+      <div class="tools"><button class="btn quiet" data-close>Cancel</button></div>`, (s2,close)=>{
+      s2.querySelector('[data-close]').onclick=close;
+      s2.querySelector('[data-new]').onclick=()=>{ close(); newAciu(); };
+      s2.querySelector('[data-paste]').onclick=()=>{ close(); pasteAciuSheet(); }; });
+  }
+  function pasteAciuSheet(){
+    sheet(`<h3>Paste an admission write-up</h3><p>In Claude, ask for an ACIU admission write-up, copy the whole reply and paste it here. Each heading goes to its section. Text the app cannot place is kept in section C for you to move.</p>
+      <textarea class="big" id="acPaste" aria-label="Admission write-up" placeholder="Identifying data&#10;Full name: …&#10;Chief complaint: …"></textarea>
+      <div class="tools"><button class="btn primary" id="acGo">Sort into sections</button><button class="btn quiet" data-close>Cancel</button></div>`, (s2,close)=>{
+      s2.querySelector('[data-close]').onclick=close;
+      s2.querySelector('#acGo').onclick=()=>{
+        const got=REFERRALS.parseWriteup(s2.querySelector('#acPaste').value), w=got.set, keys=Object.keys(w);
+        if(!keys.length){ toast('No headings were found. Copy the whole write-up, including headings such as Chief complaint.'); return; }
+        const d={}, put=(f,v)=>{ if(str(v)) d[f]=v; };
+        [['name','patient'],['mrn','mrn'],['agesex','agesex'],['address','acAddress'],['edu','acEdu'],['religion','religion'],['marital','marital'],['occupation','occupation'],['brought','acBrought'],['idsummary','idsummary'],['informant','informant'],['cc','cc'],['hpi','hpi'],
+          ['pastPsych','priorDx'],['medical','medhx'],['allergies','allergies'],['family','famhx'],['pe','peGen'],['mse','mseNarr'],['dx','admitImp'],['dx','primaryDx'],['anaInfancy','anaInfancy'],['anaChild','anaChild'],['anaAdol','anaAdol'],['anaAdult','anaAdult'],['living','living']].forEach(([a,f])=>put(f,w[a]));
+        if(w.substance) d.subTable=[['As written',w.substance.replace(/\n+/g,'; '),'','']];
+        if(w.goals) d.goalsImm=w.goals.split(/\n+/);
+        const v=REFERRALS.vitalsIn(w.pe||''); if(Object.keys(v).length) d.vitals=v;
+        close(); newAciu(d, got.left);
+        toast((got.left.length?'Sorted. Some text could not be placed: see the end of this section.':'Sorted into sections.')+' Check each one, and add medicines and SI/HI yourself.');
+      }; }, 'wide');
   }
 
   /* ----- progress notes ----- */
@@ -6485,9 +6690,10 @@ const DocxImport = (() => {
     sheet(`<h3>${h(recTitle(rec))}</h3>
       <p>${recs.length>1 ? recs.length+' documents are saved for this patient on this device. Tap one to open it.' : 'This is the only document saved for this patient on this device.'}</p>
       <ul class="pick">${recs.map(c=>`<li><button data-go="${c.id}"${c===rec?' aria-current="true"':''}><strong>${h(recKind(c))}</strong><span>${c===rec?'Open now. ':''}Edited ${h(when(c.updated))}</span></button></li>`).join('')}</ul>
-      <div class="tools">${src?'<button class="btn" id="dsPn">+ Progress note</button>':''}${rec.kind in RX_SRC?'<button class="btn" id="dsRx">+ Prescription</button>':''}<button class="btn quiet" data-close>Close</button></div>`,
+      <div class="tools">${src?'<button class="btn" id="dsPn">+ Progress note</button>':''}${canRefer(rec)?'<button class="btn" id="dsRf">Write a referral</button>':''}${rec.kind in RX_SRC?'<button class="btn" id="dsRx">+ Prescription</button>':''}<button class="btn quiet" data-close>Close</button></div>`,
     (s2, close)=>{ s2.querySelector('[data-close]').onclick=close;
       s2.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ close(); if(b.dataset.go!==cur){ persist(); openRec(b.dataset.go); } });
+      const rfb=s2.querySelector('#dsRf'); if(rfb) rfb.onclick=()=>{ close(); persist(); referSheet(); };
       const rxb=s2.querySelector('#dsRx'); if(rxb) rxb.onclick=()=>{ close(); persist(); createRx(rec); };
       const pn=s2.querySelector('#dsPn'); if(pn) pn.onclick=()=>{ close(); persist(); createProgress(src.data, src.kind, recTitle(src)+' ('+lc(recKind(src))+')'); }; });
   }
@@ -6501,6 +6707,7 @@ const DocxImport = (() => {
         <span class="status" id="status">Saved on this device</span>
         ${['mc','ca','pw','rx','ho','sp','op'].includes(rec.kind)?'':'<button class="btn hide-sm" id="rem">Reminders</button>'}
         <button class="btn quiet danger hide-sm" id="del">Delete</button>
+        ${canRefer(rec)?'<button class="btn hide-sm hide-md" id="refer">Refer</button>':''}
         ${rec.kind==='case'?'<button class="btn" id="pres" aria-label="Create presentation slides">Slides</button>':''}
         <button class="btn primary" id="export" aria-label="${rec.kind==='op'?'Export PDF, Word or text':rec.kind==='rx'?'Create the PDF':'Export Word file'}">Export<span class="x-long">${rec.kind==='op'?'':rec.kind==='rx'?' PDF':' Word file'}</span></button>
         <button class="btn ico hide-xs" id="aa" aria-label="Text size and theme">Aa</button>
@@ -6514,6 +6721,7 @@ const DocxImport = (() => {
     $('#del').onclick = ()=>{ if(confirm('Delete this record from this device? Export it first if you need a copy.')){ removeRec(cur); } };
     $('#export').onclick = exportDocx;
     if($('#pres')) $('#pres').onclick = presentationSheet;
+    if($('#refer')) $('#refer').onclick = ()=>referSheet();
     wireLook();
     renderRail(); renderSection();
   }
@@ -6779,14 +6987,20 @@ const DocxImport = (() => {
       ${s.id==='rxDoc' ? rxDocHTML(d) : ''}
       ${['op','pn','dc'].includes(rec.kind) && s.fields.some(f=>f.id==='meds'||f.id==='dcMeds') ? '<div class="tools"><button class="btn" id="medsRx">Write a prescription from this list</button></div>' : ''}
       ${s.id==='opScan'?scanToolsHTML(d):''}
+      ${s.id==='aciu'?`<p class="rf-note">${h(REFERRALS.target('senior').note)}</p><div class="tools"><button class="btn primary" data-refer="">Write the referral message</button></div>`:''}
+      ${s.id==='aciuOrd'?`<div id="acChecks">${orderChecksHTML(rec)}</div><div class="tools"><button class="btn primary" id="ordCopy">Copy orders</button></div>`:''}
+      ${s.id==='enc' && rec.kind==='case' && !aciuOn(d)?'<div class="tools"><button class="btn" id="aciuAdd">Add the ACIU admission sections</button></div>':''}
       <div class="pager">
         ${prev?`<button class="btn" id="prev">‹ ${h(prev.num)} ${h(prev.title)}</button>`:'<span></span>'}
-        ${next?`<button class="btn primary" id="next">${h(next.num)} ${h(next.title)} ›</button>`:`<span class="tools" style="margin:0">${rec.kind==='case'?'<button class="btn" id="donePres">Create slides</button>':''}<button class="btn primary" id="done">${rec.kind==='op'?'Export':rec.kind==='rx'?'Create PDF':'Export Word file'}</button></span>`}
+        ${next?`<button class="btn primary" id="next">${h(next.num)} ${h(next.title)} ›</button>`:`<span class="tools" style="margin:0">${canRefer(rec)?'<button class="btn" data-refer="">Refer</button>':''}${rec.kind==='case'?'<button class="btn" id="donePres">Create slides</button>':''}<button class="btn primary" id="done">${rec.kind==='op'?'Export':rec.kind==='rx'?'Create PDF':'Export Word file'}</button></span>`}
       </div>`;
     const go = i => goSec(i);
     if(prev) $('#prev').onclick=()=>go(secIdx-1);
     if(next) $('#next').onclick=()=>go(secIdx+1); else { $('#done').onclick=exportDocx; if($('#donePres')) $('#donePres').onclick=presentationSheet; }
     renderSide();
+    document.querySelectorAll('#main [data-refer]').forEach(b=>b.onclick=()=>referSheet());
+    { const oc=$('#ordCopy'); if(oc) oc.onclick=()=>copySheet('Admitting orders', REFERRALS.ordersText(referFacts(R())), 'Draft orders. Check every line before you write or sign them.');
+      const aa=$('#aciuAdd'); if(aa) aa.onclick=()=>{ Object.assign(d, aciuDefaults(d)); touch(); const i=SECS().findIndex(x=>x.id==='aciu'); renderRail(); goSec(i); }; }
     const rc=$('#rmChart'); if(rc) rc.onclick=()=>{ if(confirm('Remove the hospitalization timeline slide? You can send it again from the DSM app.')){ delete d.admChart; touch(); renderSection(); } };
     wireOwnLogo(); wireHeadExtras();
     if(rec.kind==='rx'){ wireRx(d); wireRxGo($('#main')); }
@@ -6845,7 +7059,7 @@ const DocxImport = (() => {
   let genoTimer=null;
   function refreshGeno(){ clearTimeout(genoTimer); genoTimer=setTimeout(()=>{ const g=$('#geno'); if(g && cur) g.innerHTML=genoBox(D()); }, 250); }
   function grow(ta){ ta.style.height='auto'; ta.style.height=(ta.scrollHeight+2)+'px'; }
-  function touch(){ R().updated=Date.now(); updateRailDots(); queueSave(); }
+  function touch(){ R().updated=Date.now(); updateRailDots(); queueSave(); { const c=$('#acChecks'); if(c) c.innerHTML=orderChecksHTML(R()); } }
   function setVal(id, k, val){
     const d=D();
     if(k==null) d[id]=val; else { d[id]=d[id]||{}; d[id][k]=val; }
@@ -6919,11 +7133,15 @@ const DocxImport = (() => {
     const b=e.target.closest('button'); if(!b || !cur) return;
     const d=D(), F=FIELDS[R().kind];
     if(R().kind==='rx' && rxTap(b, d)) return;
+    if(b.dataset.oadd){ const a=JSON.parse(b.dataset.oadd);   // a reminder's one-tap button in the admitting orders
+      if(a.dx) d.ordDx=F.ordDx.o.filter(x=>x===a.dx || (d.ordDx||[]).includes(x)); else if(a.other) d.ordOther=[str(d.ordOther), a.other].filter(Boolean).join('\n');
+      touch(); const y=window.scrollY; renderSection(); window.scrollTo(0,y); return; }
     if(b.dataset.chk){ const id=b.dataset.chk, o=b.dataset.o; const a=d[id]=d[id]||[];
       const i=a.indexOf(o); if(i>=0) a.splice(i,1); else a.push(o);
       const f=F[id]; d[id]=f.o.filter(x=>a.includes(x));
       b.setAttribute('aria-pressed', i<0); const sc=$('#sc-'+id); if(sc) sc.textContent=`${d[id].length}/${f.o.length} positive`; touch(); }
     else if(b.dataset.rad){ const id=b.dataset.rad, o=b.dataset.o; const was=d[id]; d[id] = d[id]===o ? null : o;
+      if(id==='acUnit' && d[id] && (!str(d.location) || /^ACIU\s*[12]?$/i.test(str(d.location)))) d.location=d[id];
       if(['mc','ca','pw','rx'].includes(R().kind) && (id==='headPreset'||id==='logo')){   // header picker: fill the lines from the chosen hospital, remember it, redraw
         if(id==='headPreset' && !d[id]) d[id]=o;   // tapping the chosen hospital again fills its lines again
         store.last[id]=d[id]; if(id==='headPreset' && HEADS[d[id]]) Object.entries(HEADS[d[id]]).forEach(([k,v])=>{ d[k]=v; store.last[k]=v; });
