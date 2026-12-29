@@ -4601,7 +4601,7 @@ const DocxImport = (() => {
 /* ---------- App ---------- */
 (function(){
   const KEY='psyCaseApp.v1';
-  const VERSION='December 24, 2026';
+  const VERSION='December 29, 2026';
   const $ = (s,el=document)=>el.querySelector(s);
   const h = s => String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const FIELDS = {}; Object.keys(SCHEMAS).forEach(k=>FIELDS[k]={});
@@ -4834,6 +4834,10 @@ const DocxImport = (() => {
   /* ----- What's new. Newest entry FIRST; id goes up by one each release (it is the key for the unseen badge).
      Add an entry on every release, with the cache number from sw.js as v. Types: feature (New), update (Improved), fix (Fixed). ----- */
   const CHANGELOG=[
+    {id:39, v:'v56', date:'2026-12-29', title:'Google Docs for OPD notes', items:[
+      ['feature','OPD notes and case summaries can be saved to Google Docs, like the other documents. Tap Export, then Google Docs. The privacy check still runs first.'],
+      ['feature','Google account, in the ☰ menu: sign in, use another account or sign out. After each save, the app shows which Google account the file went to.']
+    ]},
     {id:38, v:'v55', date:'2026-12-24', title:'A guided tour in How to use', items:[
       ['feature','How to use now has a short guided tour. Tap Start the quick tour, or Show me on a topic, and the app points to the real buttons one step at a time. It uses a made-up patient and never opens your own records.']
     ]},
@@ -5223,12 +5227,12 @@ const DocxImport = (() => {
       <ul class="mgroup">${it('home', nic('home'), 'Home', '', at==='#/'||!at)}${it('records', nic('list'), 'Records', '', at==='#/records')}</ul>
       <ul class="mgroup" aria-label="Start something new">${STARTS.filter(x=>!x.g).map(x=>`<li class="k-${x.k}"><button class="mi" data-start="${x.id}"><span class="dot" aria-hidden="true"></span><span>${h(x.t)}</span></button></li>`).join('')}</ul>
       <ul class="mgroup">${it('guide', ic('help'), 'How to use', '', at==='#/guide')}${it('news', ic('news'), "What's new", fresh?`<span class="badge" aria-label="${fresh} unread">${fresh}</span>`:'', at==='#/news')}${it('imp', ic('file'), 'Open Word file')}${it('keys', nic('kbd'), 'Keyboard shortcuts')}</ul>
-      <ul class="mgroup">${it('display', '<span class="aa" aria-hidden="true">Aa</span>', 'Display')}${it('backup', nic('backup'), 'Back up your data')}</ul>`,
+      <ul class="mgroup">${it('display', '<span class="aa" aria-hidden="true">Aa</span>', 'Display')}${it('backup', nic('backup'), 'Back up your data')}${gReady()?it('google', ic('file'), 'Google account'):''}</ul>`,
     (s2, close)=>{
       s2.classList.add('bottom');
       s2.querySelector('[data-close]').onclick=close;
       s2.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{ close(); START_FN[b.dataset.start](); });
-      const act={ home:()=>renderHub(), records:()=>renderRecords(), guide:()=>renderGuide(), news:()=>renderNews(), imp:()=>pickFile(importFile), keys:()=>shortcutsSheet(), display:()=>openDisplayPanel(),
+      const act={ home:()=>renderHub(), records:()=>renderRecords(), guide:()=>renderGuide(), news:()=>renderNews(), imp:()=>pickFile(importFile), keys:()=>shortcutsSheet(), display:()=>openDisplayPanel(), google:()=>gAccountSheet(),
         backup:()=>{ const bk=$('#bkCard'); if(location.hash==='#/records' && bk) toBackup(bk, true); else { backupJump=true; renderRecords(); } } };
       s2.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{ close(); act[b.dataset.act](); });
     }, 'msheet');
@@ -5770,9 +5774,12 @@ const DocxImport = (() => {
   }
   /* Export: this visit or the whole OPD course, as PDF (case summary layout), Word or copy-paste text.
      Initials by default; a privacy scan runs on the iPad before anything leaves it. */
+  const opdVisits = d => Object.values(store.cases).filter(c=>c.kind==='op' && samePt(c.data, d)).sort((a,b)=>{ const x=opdTime(a.data), y=opdTime(b.data); return x!=null && y!=null ? x-y : a.created-b.created; });
+  /* the notes to export (st.scope 'course' or 'one'), with the name shown as chosen (st.as) */
+  const opdList = (rec, st) => (st.scope==='course' ? opdVisits(rec.data) : [rec]).map(c=>{ const x={...c.data}; delete x.scanRaw; delete x.scanDone; return st.as!=='full' ? CaseSlides.deidentify(x, st.as).d : x; });
   function opdExportSheet(){
     persist();
-    const rec=R(), d=D(), visits=Object.values(store.cases).filter(c=>c.kind==='op' && samePt(c.data, d)).sort((a,b)=>{ const x=opdTime(a.data), y=opdTime(b.data); return x!=null && y!=null ? x-y : a.created-b.created; });
+    const rec=R(), d=D(), visits=opdVisits(d);
     const canHide = typeof CaseSlides!=='undefined' && !!str(d.patient), ini = canHide ? CaseSlides.deidentify(d,'initials').label : '';
     const checks = JSON.stringify(visits.map(c=>c.data)).includes('[check]');
     const st = { scope: visits.length>1 ? 'course' : 'one', as: canHide ? 'initials' : 'full' };   // initials every time: the full name is a deliberate choice
@@ -5785,6 +5792,7 @@ const DocxImport = (() => {
       <ul class="pick">
         <li><button data-fmt="pdf"><strong>PDF</strong><span>Case summary layout, ready to print or send.</span></button></li>
         <li><button data-fmt="docx"><strong>Word file</strong><span>Same layout, to edit first. Opens in this app again.</span></button></li>
+        ${gReady()?'<li><button data-fmt="gdocs"><strong>Google Docs</strong><span>Same layout, saved to your Google Drive. Sign in when asked.</span></button></li>':''}
         <li><button data-fmt="text"><strong>Copy as text</strong><span>Plain text for the chart or a message.</span></button></li>
       </ul>
       <p class="small">A privacy check runs first.</p>
@@ -5794,9 +5802,9 @@ const DocxImport = (() => {
       const seg = (attr, key) => s2.querySelectorAll('['+attr+']').forEach(b=>b.onclick=()=>{ st[key]=b.getAttribute(attr); s2.querySelectorAll('['+attr+']').forEach(x=>x.setAttribute('aria-pressed', x===b)); const w=s2.querySelector('#wmwarn'); if(w) w.hidden = st.as!=='full'; });
       seg('data-sc','scope'); seg('data-wm','as');
       s2.querySelectorAll('[data-fmt]').forEach(b=>b.onclick=()=>{
-        const list = (st.scope==='course' ? visits : [rec]).map(c=>{ const x={...c.data}; delete x.scanRaw; delete x.scanDone; return st.as!=='full' && canHide ? CaseSlides.deidentify(x, st.as).d : x; });
+        const list = opdList(rec, st);
         const flags = opdPrivacyScan(list.map(x=>({label: str(x.datetime)||'Undated visit', d:x})));
-        const go = () => opdMake(list, st, b.dataset.fmt, close, s2);
+        const go = () => { if(b.dataset.fmt==='gdocs'){ close(); gStart({ rec:rec.id, what:'opd', scope:st.scope, as:st.as }); } else opdMake(list, st, b.dataset.fmt, close, s2); };
         if(!flags.length) return go();
         s2.querySelector('.sheet').innerHTML = `<h3>Check before sharing</h3>
           <p>${flags.length} item${flags.length===1?'':'s'} may identify the patient or someone else. Change ${flags.length===1?'it':'them'} in the note (for example "her sister" instead of a name, "a barangay in Bataan" instead of the address), or export anyway if ${flags.length===1?'it is':'they are'} needed.</p>
@@ -5825,6 +5833,7 @@ const DocxImport = (() => {
       return;
     }
     const f = fmt==='pdf' ? { bytes: OpdPDF.make(J), name: name('pdf'), type:'application/pdf' } : { bytes: one ? DocxGen.build(list[0], 'op', { deid, preparedBy: by }) : DocxGen.course(list, { deid, preparedBy: by }), name: name('docx'), type: DOCX_TYPE };
+    if(!s2) return f;   // for Google Docs, which uploads the Word file
     s2.querySelector('.sheet').innerHTML = `<h3>${fmt==='pdf'?'PDF':'Word file'} ready</h3><p>${h(f.name)}</p><div class="tools"><button class="btn primary" id="wshare">Share</button><button class="btn quiet" data-close>Done</button></div>`;
     s2.querySelector('[data-close]').onclick=close;
     s2.querySelector('#wshare').onclick=async ()=>{ if(await saveFile(f.bytes, f.name, f.type, 'Created: '+f.name) && !deid && one) markExported(rid); };
@@ -6982,18 +6991,41 @@ const DocxImport = (() => {
   const sess = { get:k=>{ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }, set:(k,v)=>{ try{ v==null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k,v); }catch(e){} } };
   const keep = { get:k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set:(k,v)=>{ try{ v==null ? localStorage.removeItem(k) : localStorage.setItem(k,v); }catch(e){} } };
   function gToken(){ try{ const t=JSON.parse(sess.get(GK)||'null'); return t && t.exp>Date.now()+60000 ? t.token : null; }catch(e){ return null; } }
-  function gSignIn(intent){
+  const gEmail = () => keep.get(GK+'.email') || '';
+  function gSignIn(intent, choose){
     persist();
+    if(choose) sess.set(GK, null);
     keep.set(GK+'.pending', JSON.stringify({ ...intent, at:Date.now() }));
     const state = Math.random().toString(36).slice(2) + Date.now().toString(36);
     sess.set(GK+'.state', state); keep.set(GK+'.state', state);
     const redirect = location.origin + location.pathname.replace(/index\.html$/,'');
     location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id:GOOGLE_CLIENT_ID, redirect_uri:redirect, response_type:'token',
-      scope:'https://www.googleapis.com/auth/drive.file', state, include_granted_scopes:'true' });
+      scope:'https://www.googleapis.com/auth/drive.file', state, include_granted_scopes:'true',
+      ...(!choose && gEmail() ? { login_hint:gEmail() } : { prompt:'select_account' }) });
   }
   function gStart(intent){
     if(navigator.onLine===false){ toast('Connect to the internet to save to Google Drive.'); return; }
     const t = gToken(); if(t) gRun(intent, t, true); else gSignIn(intent);
+  }
+  /* the signed-in Gmail address, shown so that a file does not go to the wrong account */
+  async function gWho(token){
+    try{ const r = await fetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)', { headers:{ Authorization:'Bearer '+token } });
+      if(r.ok){ const j = await r.json(), e = j.user && j.user.emailAddress; if(e) keep.set(GK+'.email', e); } }catch(e){}
+    return gEmail();
+  }
+  function gAccountSheet(){
+    const live = !!gToken(), e = gEmail();
+    sheet(`<h3>Google account</h3>
+      <p>${live ? 'Signed in'+(e?' as <strong>'+h(e)+'</strong>':'')+'.' : e ? 'Last used: <strong>'+h(e)+'</strong>. Google asks again after about an hour, or when the app is closed.' : 'Not signed in. You only need this to save to Google Docs or Google Slides.'}</p>
+      <p class="small">The app can only see the files it creates in your Drive. On a shared device, sign out here when you finish, and sign out of Google in the browser too.</p>
+      <div class="tools">${live?'':'<button class="btn primary" id="gin">Sign in with Google</button>'}${live||e?`<button class="btn" id="gswitch">Use another account</button><button class="btn" id="gout">${live?'Sign out':'Forget this account'}</button>`:''}<button class="btn quiet" data-close>Close</button></div>`,
+    (s2, close)=>{
+      s2.querySelector('[data-close]').onclick=close;
+      const go = choose => { if(navigator.onLine===false){ toast('Connect to the internet to sign in.'); return; } gSignIn({ what:'signin' }, choose); };
+      const a=s2.querySelector('#gin'), b=s2.querySelector('#gswitch'), c=s2.querySelector('#gout');
+      if(a) a.onclick=()=>go(false); if(b) b.onclick=()=>go(true);
+      if(c) c.onclick=()=>{ sess.set(GK, null); keep.set(GK+'.email', null); close(); toast('Signed out of Google in this app.'); };
+    });
   }
   async function gFolder(token){
     const auth = { Authorization:'Bearer '+token };
@@ -7029,13 +7061,14 @@ const DocxImport = (() => {
     sheet(`<h3>Saving to ${what}</h3><p id="gstat">Creating the file…</p>`, (s,c)=>{ close=c; box=s; });
     const stat = t => { const el = box && box.querySelector('#gstat'); if(el) el.textContent = t; };
     try{
-      const f = slides ? await slidesFor(rec, intent.pres) : await docxFor(rec, intent.layout, intent.showAs);
+      const f = slides ? await slidesFor(rec, intent.pres) : intent.what==='opd' ? await opdMake(opdList(rec, intent), intent, 'docx') : await docxFor(rec, intent.layout, intent.showAs);
       stat('Uploading to your Google Drive…');
       const res = await gUpload(f.bytes, f.name, slides ? PPTX_TYPE : DOCX_TYPE, slides ? 'application/vnd.google-apps.presentation' : 'application/vnd.google-apps.document', token);
-      if(!slides && !(intent.showAs && intent.showAs!=='full')) markExported(rec.id);
-      box.querySelector('.sheet').innerHTML = `<h3>Saved to ${what}</h3><p><strong>${h(res.name||f.name)}</strong> is in the <strong>PsychInterview</strong> folder of your Google Drive. Check the layout there; ${slides?'Google Slides may swap fonts it does not have.':'Google Docs may move pictures a little.'}</p>
-        <div class="tools">${res.webViewLink ? `<a class="btn primary" href="${h(res.webViewLink)}" target="_blank" rel="noopener">Open in ${what}</a>` : ''}<button class="btn quiet" data-close>Done</button></div>`;
-      box.querySelector('[data-close]').onclick = close;
+      if(!slides && (intent.what==='opd' ? intent.as==='full' && intent.scope==='one' : !(intent.showAs && intent.showAs!=='full'))) markExported(rec.id);
+      const who = await gWho(token);
+      box.querySelector('.sheet').innerHTML = `<h3>Saved to ${what}</h3><p><strong>${h(res.name||f.name)}</strong> is in the <strong>PsychInterview</strong> folder of ${who ? h(who)+'’s' : 'your'} Google Drive. Check the layout there; ${slides?'Google Slides may swap fonts it does not have.':'Google Docs may move pictures a little.'}</p>
+        <div class="tools">${res.webViewLink ? `<a class="btn primary" href="${h(res.webViewLink)}" target="_blank" rel="noopener">Open in ${what}</a>` : ''}<button class="btn" id="gother">Save with another account</button><button class="btn quiet" data-close>Done</button></div>`;
+      box.querySelector('[data-close]').onclick = close; box.querySelector('#gother').onclick = () => gSignIn(intent, true);
       const a = box.querySelector('a.btn'); if(a) a.focus();
     }catch(err){
       close();
@@ -7059,6 +7092,7 @@ const DocxImport = (() => {
     if(!want || p.get('state')!==want){ toast('Google sign-in could not be confirmed. Try again.'); return; }
     const token = p.get('access_token'); if(!token) return;
     sess.set(GK, JSON.stringify({ token, exp: Date.now() + (+p.get('expires_in')||3600)*1000 }));
+    if(pending && pending.what==='signin'){ gWho(token).then(e=>toast(e ? 'Signed in to Google as '+e+'.' : 'Signed in to Google.')); return; }
     if(pending && Date.now()-pending.at < 15*60000 && store.cases[pending.rec]){ openRec(pending.rec); gRun(pending, token, false); }
     else toast('Signed in to Google. Tap the export again.');
   }
