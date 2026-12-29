@@ -746,6 +746,7 @@ function deidentify(d, mode){
   const scrub = s => { let t=s; subs.forEach(re=>{ t=t.replace(re, label); }); return t.replace(new RegExp('('+reEsc(label)+')(\\s+'+reEsc(label)+')+','g'),'$1'); };
   const walk = v => typeof v==='string' ? scrub(v) : Array.isArray(v) ? v.map(walk) : v && typeof v==='object' ? Object.fromEntries(Object.entries(v).map(([k,x])=>[k,walk(x)])) : v;
   const out = walk(d); out.patient = label; out.mrn = '';
+  ['acAddress','acContact','acBrought','acSenior','acSeniorTold__d','acLeft'].forEach(k=>{ delete out[k]; });   // ACIU admission: these identify the patient, relatives or staff
   return { d: out, label, mrn:'' };
 }
 
@@ -764,7 +765,7 @@ const longDate = dt => dt.toLocaleDateString('en-US',{ month:'long', day:'numeri
 
 /* Plan the deck: a list of slides { kind, title, blocks, notes, ... } */
 function plan(data, opts){
-  const secs = opts.sections || (typeof SECTIONS!=='undefined' ? SECTIONS : []);
+  const secs = (opts.sections || (typeof SECTIONS!=='undefined' ? SECTIONS : [])).filter(s=>!s.aciu);   // ACIU admission details and orders never go on slides
   const { d, label, mrn } = deidentify(data, opts.patientAs||'initials');
   const incl = id => !opts.include || opts.include.includes(id);
   const byId = Object.fromEntries(secs.map(s=>[s.id,s]));
@@ -1070,7 +1071,7 @@ async function generate(data, opts){
 
 /* Sections that have something to show, for the options sheet */
 function availableSections(d, secs){
-  secs = secs || SECTIONS;
+  secs = (secs || SECTIONS).filter(s=>!s.aciu);
   const out=[]; let mse=false;
   secs.forEach(s=>{ if(s.id==='enc') return; if(s.id==='pres'){ if(asList(d.objectives).length) out.push({ id:'pres', num:s.num, title:'Objectives' }); return; } const on=s.fields.some(f=>filled(f,d));
     if(s.group){ if(!mse && secs.filter(x=>x.group).some(x=>x.fields.some(f=>filled(f,d)))){ out.push({ id:'mse', num:s.num.replace(/[A-Z]$/,''), title:s.group }); mse=true; } return; }

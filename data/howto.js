@@ -30,6 +30,18 @@ window.HOWTO = {
       ]
     },
     {
+      id: 'aciu', title: 'Admit to the ACIU and refer', summary: 'Orders, reminders and Viber messages',
+      body: [
+        'An **ACIU admission** is the case form with two more sections: the ACIU details (C) and draft admitting orders (28B).',
+        { steps: ['Tap **ACIU admission** on Home, then type, or paste a write-up from Claude.', 'Check the orders and the reminders under them.', 'Tap **Refer**, choose who it is for, and check what is still missing.', 'Tap **Copy** and paste the message into Viber.'] },
+        { note: 'Referral messages use the patient’s full name. The app never sends a message and never suggests a dose.' }
+      ],
+      tour: [
+        { home: true, target: '#newac', title: 'Admit to the ACIU', text: 'Opens the case form with the ACIU details, draft orders and referral messages added.' },
+        { home: true, target: '#newrf', title: 'Write a referral', text: 'Writes a message for a senior, consultant or unit from a saved record. You copy it into Viber yourself.' }
+      ]
+    },
+    {
       id: 'export', title: 'Export a file or slides', summary: 'Word file and case presentation',
       body: ['**Export** makes a Word file. You choose how the patient’s name is shown: full name, initials or “Patient A”.', '**Slides** builds a case presentation from the same record.', { note: 'Initials and “Patient A” replace only the patient’s name and MRN. Names of relatives, schools or employers that you typed into the text stay, so read the file before sharing it.' }],
       tour: [
